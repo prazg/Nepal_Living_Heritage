@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use Dharohar Nepal (code, maps, or curated cultural heritage datasets) in research, teaching, or policy, please cite it as below."
+title: "Dharohar Nepal: Nepal Living Heritage Observatory"
+type: software
+version: "1.0.0"
+date-released: "2026-04-01"
+license: MIT
+repository-code: "https://github.com/prazg/Nepal_Living_Heritage"
+url: "https://prazg.github.io/Nepal_Living_Heritage/"
+abstract: >-
+  Dharohar Nepal (Nepal Living Heritage Observatory) is a flagship zero-build,
+  open-access digital humanities observatory documenting cultural heritage inside
+  Nepal across all 7 provinces, 77 districts, 753 local levels, and 22 protected
+  areas. It integrates Hiti/Pokhari water architecture (KVWSMB 2019), UNESCO World
+  Heritage and 15 Tentative List sites, 2,300 years of epigraphy, 14 scripts,
+  NSO Census 2021 124 mother tongues, Nepal Sambat & Bikram Sambat festival calendars,
+  living crafts, traditional instruments, in-situ repatriation records, indigenous
+  commons institutions, sacred landscapes, a 753-Palika Heritage Register Builder,
+  and a 39-source Open Archives & Browser CORS API Workbench.
+authors:
+  - family-names: "Ghimire"
+    given-names: "Prajwal"
+    alias: "prazg"
+keywords:
+  - nepal
+  - cultural-heritage
+  - digital-humanities
+  - hiti
+  - dhunge-dhara
+  - unesco
+  - epigraphy
+  - nepal-sambat
+  - endangered-languages
+  - repatriation
+  - open-science
+  - gis
+references:
+  - type: website
+    title: "Nepal Heritage Catalogue (Diaspora & Repatriation Counterpart)"
+    url: "https://prazg.github.io/Nepal_Heritage_Catalogue/"
+  - type: website
+    title: "DANAM — Digital Archive of Nepalese Arts and Monuments"
+    url: "https://danam.cats.uni-heidelberg.de/"
+  - type: website
+    title: "Documenta Nepalica"
+    url: "https://nepalica.hadw-bw.de/"

@@ -1,0 +1,47 @@
+{
+  "title": "Dharohar Nepal: Nepal Living Heritage Observatory",
+  "description": "Flagship zero-build open-access digital humanities observatory documenting living cultural heritage inside Nepal across all 7 provinces, 77 districts, 753 local levels, and 22 protected areas: Hiti/Pokhari water architecture (KVWSMB 2019), UNESCO and 15 Tentative sites, 2,300-year epigraphy, 14 scripts, NSO Census 2021 124 mother tongues, Nepal Sambat festivals, living crafts, instruments, in-situ repatriation records, indigenous commons, sacred landscapes, and an open 753-Palika Heritage Register.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.0.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Ghimire, Prajwal",
+      "affiliation": "Dharohar Nepal · Open Nepal Heritage Ecosystem"
+    }
+  ],
+  "keywords": [
+    "Nepal",
+    "Cultural Heritage",
+    "Digital Humanities",
+    "Hiti",
+    "Dhunge Dhara",
+    "UNESCO World Heritage",
+    "Epigraphy",
+    "Nepal Sambat",
+    "Endangered Languages",
+    "Repatriation",
+    "Open Science",
+    "GeoJSON"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/prazg/Nepal_Living_Heritage",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://prazg.github.io/Nepal_Living_Heritage/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://prazg.github.io/Nepal_Heritage_Catalogue/",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Source code is released under the MIT License (LICENSE). Curated heritage datasets under data/ are released under CC-BY-4.0 (LICENSE-DATA) with upstream open-data attributions detailed in DATA_SOURCES.md."
+}

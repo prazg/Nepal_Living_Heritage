@@ -1,0 +1,283 @@
+{
+  "meta": {
+    "title": "Nepal Architectural Typologies, 2015 Gorkha Earthquake Audit & 2024 Thame GLOF Heritage Dossier",
+    "titleNe": "नेपालको वास्तुशैली वर्गीकरण, २०७२ भूकम्प पुनःनिर्माण र २०८१ थामे हिमताल विस्फोटन अध्ययन",
+    "lastVerified": "2026-04",
+    "sources": [
+      "Department of Archaeology (DoA) & National Reconstruction Authority (NRA) Post-2015 Cultural Heritage Progress Reports (2021–2024)",
+      "Kathmandu Valley Preservation Trust (KVPT) & Kasthamandap Reconstruction Committee Technical Records",
+      "ICIMOD / DHM / Khumbu Pasang Lhamu Rural Municipality Preliminary Assessments of the Aug 16, 2024 Thame GLOF",
+      "UNESCO Kathmandu Office & UNESCO Heritage Emergency Fund (HEF) Living Heritage Recovery Briefing (2024–2025)"
+    ]
+  },
+  "typologies": [
+    {
+      "id": "pagoda",
+      "name": "Pagoda / Dega",
+      "nameNe": "प्यागोडा / देगः शैली",
+      "ecologicalBelt": "Kathmandu Valley & Mid-Hills (1,200–2,200 m)",
+      "regions": "Kathmandu, Lalitpur, Bhaktapur, Panauti, Gorkha, Nuwakot, Tansen",
+      "materials": "Tapered glazed/terracotta dachi-appa brick, sun-dried inner bricks, mud mortar, interlocking sal timber ring-beams, carved tundal struts, jhingati tiles or gilded copper roofs",
+      "resilienceTraits": [
+        "Stepped brick plinths broaden the footprint and attenuate seismic rocking",
+        "Horizontal timber wall-plates and mortise-tenon joints (chukul) absorb lateral shear without brittle snap",
+        "Deep overhanging eaves shield mud-mortared masonry from intense monsoon driving rain"
+      ],
+      "examples": [
+        "Nyatapola Temple (Bhaktapur, 1702 CE — 5 tiers)",
+        "Changu Narayan & Indreshwar Mahadev (Panauti, 1294 CE)",
+        "Taleju Bhawani & Kumbheshwar (Patan)"
+      ]
+    },
+    {
+      "id": "shikhara",
+      "name": "Shikhara / Granthakuta",
+      "nameNe": "शिखर / ग्रन्थकूट शैली",
+      "ecologicalBelt": "Kathmandu Valley & Historic Hill Bazaars",
+      "regions": "Patan, Bhaktapur, Kathmandu, Bungamati, Rani Pokhari",
+      "materials": "Dressed carved sandstone/grey stone blocks or molded terracotta relief tiles, corbelled masonry tower, gilded gajur pinnacle",
+      "resilienceTraits": [
+        "Thick load-bearing double-shell walls and interlocking stone cramps resist compressive crushing",
+        "Curvilinear tapering profile lowers mass at upper elevations",
+        "Monolithic stone plinths and carved lintels resist biological decay and fire"
+      ],
+      "examples": [
+        "Krishna Mandir (Patan Durbar, 1637 CE)",
+        "Mahabuddha Terracotta Temple (Patan)",
+        "Vatsala Durga (Bhaktapur) & Balgopaleshwor (Rani Pokhari)"
+      ]
+    },
+    {
+      "id": "stupa",
+      "name": "Stupa / Chaitya",
+      "nameNe": "स्तूप / चैत्य शैली",
+      "ecologicalBelt": "Pan-Nepal (Tarai Plains to 4,000 m+ Trans-Himalaya)",
+      "regions": "Kathmandu Valley, Rupandehi, Nawalparasi, Solukhumbu, Mustang, Dolpa",
+      "materials": "Solid earthen/brick hemispherical dome (garbha), lime-surkhi plaster, central timber axis pole (yasti), square harmika, 13-step spire (bhumi)",
+      "resilienceTraits": [
+        "Solid hemispherical masonry geometry delivers an exceptionally low center of gravity",
+        "Radial compression rings distribute seismic shaking evenly without weak corner openings",
+        "Breathable lime wash reflects UV radiation and resists monsoon moisture entrapment"
+      ],
+      "examples": [
+        "Swayambhunath & Boudhanath Mahachaityas",
+        "Ramagrama Relic Stupa (Nawalparasi West)",
+        "Four Ashoka Stupas of Patan & Khumbu Chortens"
+      ]
+    },
+    {
+      "id": "baha",
+      "name": "Baha / Bahi Courtyard",
+      "nameNe": "बहाः / बही विहार चोक शैली",
+      "ecologicalBelt": "Kathmandu Valley Urban Cores",
+      "regions": "Patan (~166–167), Kathmandu (~106–107), Bhaktapur (~23), Outlying Newar Towns (~67)",
+      "materials": "Two-storey brick quadrangle, carved torana tympanums, latticed ankhi-jhyal windows, timber-colonaded ground arcade (dalan), paved inner chuka courtyard",
+      "resilienceTraits": [
+        "Closed four-sided box plan braces orthogonal walls against torsional seismic collapse",
+        "Central open chuka serves simultaneously as solar heat trap in winter, ventilated court in summer, and immediate emergency assembly space during earthquakes",
+        "Connected neighborhood lanes create resilient social and firebreak corridors"
+      ],
+      "examples": [
+        "Hiranya Varna Mahavihara / Kwa Baha (Golden Temple, Patan)",
+        "Jana Baha & Itum Baha (Kathmandu)",
+        "Chusya Baha & Oku Baha"
+      ]
+    },
+    {
+      "id": "deval",
+      "name": "Khas Malla Deval",
+      "nameNe": "खस मल्ल देवल शैली",
+      "ecologicalBelt": "Western Mid-Hills & Karnali Basin (1,000–2,800 m)",
+      "regions": "Dailekh, Jumla (Sinja), Achham, Surkhet, Kalikot, Doti, Dadeldhura",
+      "materials": "Precision-dressed dry-laid local phyllite/sandstone ashlar blocks without lime or cement mortar, carved lotus friezes, fluted amalaka capstones",
+      "resilienceTraits": [
+        "Dry-stone interlocking blocks accommodate minor differential settling and freeze-thaw expansion without cracking mortar joints",
+        "Compact square sanctums with massive corner quoins resist overturning",
+        "Locally quarried stone enables anastylosis reassembly after major western Himalayan quakes"
+      ],
+      "examples": [
+        "Bhurti 22 Devals (Dailekh)",
+        "Panchadewal Binayak (Achham)",
+        "Kakrebihar (Surkhet) & Dullu Devals"
+      ]
+    },
+    {
+      "id": "gomba",
+      "name": "Trans-Himalayan Gomba",
+      "nameNe": "हिमाली गुम्बा (रयाम्ड-अर्थ र ढुङ्गा) शैली",
+      "ecologicalBelt": "High Himalaya & Rain-Shadow Trans-Himalaya (3,200–4,400 m)",
+      "regions": "Mustang (Lo Manthang), Dolpa (Shey), Solukhumbu (Thame, Tengboche), Manang, Humla",
+      "materials": "Battered rammed-earth (gyang) or thick dry-stone walls, poplar/juniper timber column grids, flat compacted clay-and-brushwood roofs, small recessed windows",
+      "resilienceTraits": [
+        "Thick inward-sloping (battered) earth/stone walls provide massive thermal flywheel insulation against sub-zero alpine nights and high winds",
+        "Historic ridge-top and cliff-ledge siting places sanctuaries safely above glacial valley-floor GLOF paths (demonstrated at Thame Gompa in Aug 2024)",
+        "Timber interior colonnades isolate roof loads from perimeter walls"
+      ],
+      "examples": [
+        "Thubchen & Chode Gombas (Lo Manthang, Mustang)",
+        "Shey Gompa (Dolpa)",
+        "Thame & Tengboche Monasteries (Solukhumbu)"
+      ]
+    },
+    {
+      "id": "gadhi",
+      "name": "Mid-Hill Gadhi Fort",
+      "nameNe": "मध्यपहाडी गढी किल्ला शैली",
+      "ecologicalBelt": "Siwalik & Mahabharat Strategic Ridges (900–2,100 m)",
+      "regions": "Sindhuli, Makwanpur, Gorkha, Nuwakot, Palpa, Dadeldhura, Ilam",
+      "materials": "Courser dry-stone retaining bastions, defensive moat ditches, lime-plastered watchtowers, brick-and-timber command palaces, stone rainwater cisterns",
+      "resilienceTraits": [
+        "Terraced dry-stone perimeter bastions stabilize steep ridgeline soils and drain monsoon runoff via weep gaps",
+        "Self-contained hillside cisterns and spring channels ensured siege-time water security",
+        "Commanding 360-degree sightlines over river valleys and trans-Himalayan passes"
+      ],
+      "examples": [
+        "Sindhuligadhi (Sindhuli) & Makwanpurgadhi (Makwanpur)",
+        "Gorkha Durbar & Nuwakot Saat Talle Durbar",
+        "Ajayamerukot & Amargadhi (Dadeldhura)"
+      ]
+    },
+    {
+      "id": "tharu",
+      "name": "Tharu Barkha Ghar Longhouse",
+      "nameNe": "थारू बर्खा घर परम्परागत वास्तुकला",
+      "ecologicalBelt": "Western & Far-Western Tarai Plains (100–350 m)",
+      "regions": "Dang-Deukhuri, Bardiya, Kailali, Banke, Kanchanpur",
+      "materials": "Sal hardwood post-and-beam armature, woven bamboo/reed wattle walls plastered in clay-rice-husk-dung mix, deep khar grass thatch or clay tile roof, freestanding sculpted clay dehri granaries",
+      "resilienceTraits": [
+        "Breathable earth-plaster envelope and ventilated shaded verandah passively cool interiors by 6–10 °C during 42 °C Tarai heatwaves",
+        "Lightweight ductile timber frame resists catastrophic collapse during seismic shaking",
+        "Sacrificial earth-plaster skirt and elevated plinth allow low-cost post-monsoon flood repair using local mud and thatch"
+      ],
+      "examples": [
+        "Dalla & Thakurbaba Community Homestays (Bardiya)",
+        "Bhada Traditional Tharu Village (Kailali)",
+        "Dang-Deukhuri Joint-Family Barkha Ghars"
+      ]
+    }
+  ],
+  "quake2015": {
+    "eventTitle": "2015 Gorkha Earthquake Heritage Audit",
+    "eventTitleNe": "२०७२ गोरखा भूकम्प (Mw ७.८) सम्पदा क्षति र पुनःनिर्माण अनुगमन",
+    "dateAd": "2015-04-25",
+    "dateBs": "12 Baisakh 2072 BS",
+    "magnitude": "Mw 7.8 (mainshock Apr 25) + Mw 7.3 Dolakha aftershock (May 12, 2015)",
+    "totalDamaged": 920,
+    "affectedDistricts": 20,
+    "nraHandoverEnd2021": {
+      "dateLabel": "End-2021 (NRA Handover to DoA)",
+      "rebuiltCount": 500,
+      "rebuiltDisplay": "~500 rebuilt (~54.3%)",
+      "note": "Upon closure of the National Reconstruction Authority (NRA) in December 2021, roughly 500 of the 920 damaged monuments had been reconstructed and remaining works transferred to the Department of Archaeology."
+    },
+    "doaProgressMid2024": {
+      "dateLabel": "Mid-2024 (DoA Progress Audit)",
+      "rebuiltApprox": 775,
+      "rebuiltRangeDisplay": "~770–780+ rebuilt (~84%+)",
+      "remainingApprox": 145,
+      "percentApprox": 84.2,
+      "note": "By mid-2024, DoA reported ~770–780+ monuments (>84% of the 920 damaged baseline) reconstructed, with remaining multi-year conservation focused on major palace courtyards, remote high-hill gombas, and intricate historic temples."
+    },
+    "milestones": [
+      {
+        "id": "ms_boudhanath",
+        "yearLabel": "Nov 2016",
+        "shortLabel": "Boudhanath",
+        "title": "Boudhanath Stupa Completed",
+        "titleNe": "बौद्धनाथ महाचैत्य पुनःनिर्माण सम्पन्न",
+        "district": "Kathmandu",
+        "approach": "Community-funded traditional lime-surkhi & new timber yasti restoration",
+        "details": "First major UNESCO World Heritage monument rebuilt after the 2015 earthquake, funded overwhelmingly by local and Himalayan Buddhist community donations using traditional materials and 31 kg of gold gilding.",
+        "color": "#1e5f4b"
+      },
+      {
+        "id": "ms_charnarayan",
+        "yearLabel": "Jan 2020",
+        "shortLabel": "Char Narayan",
+        "title": "Char Narayan Temple (Patan) Reopened",
+        "titleNe": "चारनारायण मन्दिर (पाटन) पुनःस्थापना",
+        "district": "Lalitpur",
+        "approach": "KVPT-led traditional brick-timber anastylosis reusing salvaged carvings",
+        "details": "Collapsed completely in April 2015; rebuilt by Kathmandu Valley Preservation Trust (KVPT) and DoA reusing original rescued wooden struts (tundals), traditional dachi-appa brick, and hidden seismic timber tying.",
+        "color": "#a67212"
+      },
+      {
+        "id": "ms_nyatapola",
+        "yearLabel": "2020",
+        "shortLabel": "Nyatapola",
+        "title": "Nyatapola Temple Conservation (Bhaktapur)",
+        "titleNe": "न्यातपोल मन्दिर संरक्षण (भक्तपुर)",
+        "district": "Bhaktapur",
+        "approach": "Municipality & community shramadaan (volunteer labour) conservation",
+        "details": "Nepal's tallest 5-tiered pagoda (1702 CE) withstood the 2015 mainshock with upper-roof damage; Bhaktapur Municipality mobilized thousands of local volunteers to repair the top tier using traditional timber and jhingati roof tiles.",
+        "color": "#9e3528"
+      },
+      {
+        "id": "ms_ranipokhari",
+        "yearLabel": "Oct 2020",
+        "shortLabel": "Rani Pokhari",
+        "title": "Rani Pokhari Traditional Rebuild",
+        "titleNe": "रानीपोखरी परम्परागत पुनःनिर्माण",
+        "district": "Kathmandu",
+        "approach": "Civic heritage victory replacing concrete with kālo māto clay & Granthakuta Shikhara",
+        "details": "After citizen heritage campaigns halted concrete retaining walls, traditional specialists from Bhaktapur restored the pond bed with black clay (kālo māto) and rebuilt Balgopaleshwor temple in its original 17th-century Granthakuta (Shikhara) form.",
+        "color": "#243c7a"
+      },
+      {
+        "id": "ms_kasthamandap",
+        "yearLabel": "Apr 4, 2022",
+        "shortLabel": "Kasthamandap",
+        "title": "Kasthamandap Citizen-Led Traditional Timber Rebuild",
+        "titleNe": "काष्ठमण्डप सामुदायिक परम्परागत पुनःनिर्माण",
+        "district": "Kathmandu",
+        "approach": "Citizen Reconstruction Committee using 100% traditional sal timber, brick & mud mortar",
+        "details": "Inaugurated April 4, 2022 following a landmark citizen-led traditional reconstruction without steel or cement, honoring the 7th-century archaeological foundations uncovered during post-2015 excavations.",
+        "color": "#1e5f4b"
+      },
+      {
+        "id": "ms_dharahara",
+        "yearLabel": "Sept 2024",
+        "shortLabel": "Dharahara",
+        "title": "Dharahara Complex Opened",
+        "titleNe": "धरहरा परिसर उद्घाटन",
+        "district": "Kathmandu",
+        "approach": "Modern RCC 22-storey replica tower beside preserved 1832 earthquake stump",
+        "details": "Opened to the public in September 2024 adjacent to the conserved stump of Bhimsen Thapa's 1832 tower; its subterranean parking and plaza design also sparked vital urban-heritage debate over protecting the adjacent Sundhara (Lu Hiti) aquifer.",
+        "color": "#b8293d"
+      }
+    ]
+  },
+  "thameGlof2024": {
+    "eventTitle": "August 16, 2024 Thame GLOF — Climate Hazard & Living Heritage Dossier",
+    "eventTitleNe": "२०८१ साउन ३२ (अगस्ट १६, २०२४) थामे हिमताल विस्फोटन — जलवायु जोखिम र जीवन्त सम्पदा",
+    "dateAd": "2024-08-16",
+    "dateBs": "32 Shrawan 2081 BS",
+    "timeLocal": "~1:30 PM NPT",
+    "location": "Thame Village, Khumbu Pasang Lhamu Rural Municipality, Solukhumbu District, Koshi Province",
+    "lat": 27.8315,
+    "lon": 86.6478,
+    "mechanism": "Cascading Glacial Lake Outburst Flood (GLOF) triggered by breach of Upper and Lower Ngole Cho moraine/supraglacial lakes in the Thyanbo basin above Thame.",
+    "mechanismNe": "थ्यान्बो जलाधार क्षेत्रका माथिल्लो र तल्लो ङोले छो हिमतालहरू क्रमिक रूपमा फुट्दा थामे बस्तीमा विनाशकारी बाढी आएको।",
+    "impacts": {
+      "fatalities": 0,
+      "displacedPeople": 135,
+      "homesImpactedDisplay": "7–20 homes (destroyed / severely damaged across municipal & ICIMOD assessments)",
+      "lodgesImpacted": 5,
+      "publicInfrastructure": [
+        "1 community school (Shree Thame Basic School)",
+        "1 health clinic",
+        "Local micro-hydro power station (severing village electricity)"
+      ]
+    },
+    "heritageResilience": {
+      "survived": "Thame Gompa (Thame Dechen Chokhorling, 17th c.) — historically sited on an elevated rocky ridge above the Bhote Koshi valley floor — survived completely intact.",
+      "damaged": "Lower-village carved mani walls, chortens, prayer-wheel shrines, and traditional Sherpa stone-and-timber homesteads situated along the flood terrace were swept away or buried under boulders and glacial sediment.",
+      "lesson": "Indigenous trans-Himalayan monastic siting on elevated bedrock spurs reflects centuries of empirical valley-hazard memory, whereas modern tourism lodges, schools, and settlements expanded onto active alluvial flood fans."
+    },
+    "unescoResponse": {
+      "mechanism": "UNESCO Heritage Emergency Fund (HEF)",
+      "focus": "Rapid cultural damage assessment & Intangible Cultural Heritage (ICH) living-heritage recovery response supporting Sherpa elders, craft knowledge, sacred landscape documentation, and community-led resilient rebuilding.",
+      "focusNe": "युनेस्को सम्पदा आपत्कालीन कोष (HEF) मार्फत शेर्पा समुदायको अमूर्त सांस्कृतिक सम्पदा (ICH), पवित्र भू-परिदृश्य अभिलेखीकरण र जीवन्त पुनःस्थापनामा सहयोग।"
+    }
+  }
+}

@@ -1,0 +1,95 @@
+name: "Monument Seismic / Urban Hazard Report (स्मारक जोखिम प्रतिवेदन)"
+description: "Log structural damage, seismic vulnerability, timber decay, encroachment, or conservation milestones for a historic monument."
+title: "[Monument Hazard] "
+labels: ["citizen-science", "architecture-hazards"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report physical hazards, post-earthquake recovery status (2015 Gorkha / 2023 Jajarkot / GLOF corridors), or municipal conservation milestones for monuments across Nepal.
+        **Safety Notice:** Do NOT publish exact GPS coordinates for isolated, unguarded shrines vulnerable to antiquity theft; use ward or settlement level instead.
+
+  - type: input
+    id: site_name
+    attributes:
+      label: Monument / Complex Name
+      placeholder: "e.g., Char Narayan Temple / Sinja Valley Stone Temple"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: province
+    attributes:
+      label: Province
+      options:
+        - Koshi
+        - Madhesh
+        - Bagmati
+        - Gandaki
+        - Lumbini
+        - Karnali
+        - Sudurpashchim
+    validations:
+      required: true
+
+  - type: input
+    id: district
+    attributes:
+      label: District
+      placeholder: "e.g., Jumla / Bhaktapur / Mustang"
+    validations:
+      required: true
+
+  - type: input
+    id: palika
+    attributes:
+      label: Palika / Local Level & Ward
+      placeholder: "e.g., Sinja Gaunpalika, Ward 2"
+    validations:
+      required: true
+
+  - type: input
+    id: coordinates
+    attributes:
+      label: Coordinates (WGS 84 — blur to ward level if vulnerable/unguarded)
+      placeholder: "e.g., 29.2740, 82.0620"
+
+  - type: dropdown
+    id: condition
+    attributes:
+      label: Structural Condition
+      options:
+        - "Intact / Flowing"
+        - "Seasonal / Needs Repair"
+        - "Threatened / Encroached"
+        - "Lost / Empty Pedestal"
+    validations:
+      required: true
+
+  - type: input
+    id: danam_id
+    attributes:
+      label: DANAM / DoA / UNESCO Reference ID (Optional)
+      placeholder: "e.g., LAL1350, KAT0410, or WHC ID 121"
+
+  - type: input
+    id: observation_date
+    attributes:
+      label: Observation Date (AD / BS / NS)
+      placeholder: "e.g., 2026-04-01 AD"
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Hazard Details, Typology & Sources
+      placeholder: "Describe architectural typology (Newar pagoda, shikhara, Khasa deval, rammed-earth gompa), observed cracks, flood/GLOF risk, road widening, or retrofit status."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Stewardship & License Confirmation
+      options:
+        - label: "I confirm this report contains no coordinates that endanger unguarded sacred objects and may be published under CC-BY-4.0."
+          required: true

@@ -1,0 +1,367 @@
+{
+  "metadata": {
+    "title": "Nepal 124-Language Vitality & NSO Census 2021 Dataset",
+    "titleNe": "नेपालका १२४ मातृभाषा र जीवन्तता — राष्ट्रिय जनगणना २०७८ (२०२१)",
+    "totalPopulation": 29164578,
+    "totalLanguages": 124,
+    "censusYear": 2021,
+    "censusYearBs": 2078,
+    "lastVerified": "2026-04-01",
+    "sources": [
+      "National Statistics Office (NSO), National Population and Housing Census 2021 — Caste/Ethnicity and Mother Tongue Report (2023)",
+      "Language Commission of Nepal (भाषा आयोग), Provincial Official Language Recommendations Report (Sept 2021 / Bhadra 2078 BS)",
+      "UNESCO Atlas of the World's Languages in Danger & Ethnologue EGIDS Assessments",
+      "Endangered Languages Archive (ELAR), CNRS-LACITO Pangloss Collection, and DoBeS (MPI Nijmegen) Nepal Field Corpora"
+    ],
+    "methodologyCaution": "Census 2021 mother-tongue figures capture household self-reported heritage or ancestral language identity rather than verified L1 oral fluency. For critically endangered languages (such as Dura—whose last fluent L1 speaker passed away in 2008—Baram, Tilung, Hayu, and Kusunda), field linguistics confirms substantially smaller fluent L1 speaker bases than census self-reporting."
+  },
+  "families": [
+    {
+      "id": "indo-european",
+      "name": "Indo-European",
+      "nameNe": "भारोपेली",
+      "languagesCount": 47,
+      "speakers": 24227411,
+      "sharePct": 83.07,
+      "color": "#9e3528",
+      "examples": "Nepali, Maithili, Bhojpuri, Tharu, Bajjika, Avadhi, Doteli, Urdu, Magahi, Baitadeli, Danuwar, Majhi, Bote"
+    },
+    {
+      "id": "sino-tibetan",
+      "name": "Sino-Tibetan",
+      "nameNe": "भोट-बर्मेली (चिनियाँ-तिब्बती)",
+      "languagesCount": 72,
+      "speakers": 4837808,
+      "sharePct": 16.59,
+      "color": "#243c7a",
+      "examples": "Tamang, Nepalbhasha, Magar Dhut, Yakthung/Limbu, Gurung, Bantawa, Sherpa, Chepang, Thangmi, Sunuwar, Baram, Surel, Raute, Dura"
+    },
+    {
+      "id": "austroasiatic",
+      "name": "Austroasiatic (Munda)",
+      "nameNe": "आग्नेय (मुण्डा)",
+      "languagesCount": 3,
+      "speakers": 55916,
+      "sharePct": 0.19,
+      "color": "#1e5f4b",
+      "examples": "Santali (53,677), Munda (2,107), Khariya (132)"
+    },
+    {
+      "id": "dravidian",
+      "name": "Dravidian",
+      "nameNe": "द्रविड",
+      "languagesCount": 1,
+      "speakers": 38873,
+      "sharePct": 0.13,
+      "color": "#a67212",
+      "examples": "Uranw / Kurukh (38,873 — Jhapa, Morang, Sunsari)"
+    },
+    {
+      "id": "isolate",
+      "name": "Language Isolate",
+      "nameNe": "एकाकी भाषा (कुसुण्डा)",
+      "languagesCount": 1,
+      "speakers": 23,
+      "sharePct": 0.0001,
+      "color": "#b8293d",
+      "examples": "Kusunda (23 — genetically unrelated to any other known language family on Earth)"
+    },
+    {
+      "id": "sign-other-not-stated",
+      "name": "Sign Language, Others & Not Stated",
+      "nameNe": "साङ्केतिक भाषा, अन्य र नखुलेको",
+      "languagesCount": 0,
+      "speakers": 4547,
+      "sharePct": 0.02,
+      "color": "#4b5563",
+      "examples": "Nepali Sign Language (1,184), Foreign/Other unspecified, and Not Stated (reconciles strictly to 29,164,578)"
+    }
+  ],
+  "top15MotherTongues": [
+    { "rank": 1, "name": "Nepali", "nameNe": "नेपाली", "family": "Indo-European", "speakers": 13084457, "sharePct": 44.86 },
+    { "rank": 2, "name": "Maithili", "nameNe": "मैथिली", "family": "Indo-European", "speakers": 3222389, "sharePct": 11.05 },
+    { "rank": 3, "name": "Bhojpuri", "nameNe": "भोजपुरी", "family": "Indo-European", "speakers": 1820795, "sharePct": 6.24 },
+    { "rank": 4, "name": "Tharu", "nameNe": "थारू", "family": "Indo-European", "speakers": 1714091, "sharePct": 5.88 },
+    { "rank": 5, "name": "Tamang", "nameNe": "तामाङ", "family": "Sino-Tibetan", "speakers": 1423075, "sharePct": 4.88 },
+    { "rank": 6, "name": "Bajjika", "nameNe": "बज्जिका", "family": "Indo-European", "speakers": 1133764, "sharePct": 3.89 },
+    { "rank": 7, "name": "Avadhi", "nameNe": "अवधी", "family": "Indo-European", "speakers": 864276, "sharePct": 2.96 },
+    { "rank": 8, "name": "Nepalbhasha (Newar)", "nameNe": "नेपालभाषा (नेवार)", "family": "Sino-Tibetan", "speakers": 863380, "sharePct": 2.96 },
+    { "rank": 9, "name": "Magar Dhut", "nameNe": "मगर ढुट", "family": "Sino-Tibetan", "speakers": 810315, "sharePct": 2.78 },
+    { "rank": 10, "name": "Doteli", "nameNe": "डोटेली", "family": "Indo-European", "speakers": 494864, "sharePct": 1.70 },
+    { "rank": 11, "name": "Urdu", "nameNe": "उर्दू", "family": "Indo-European", "speakers": 413785, "sharePct": 1.42 },
+    { "rank": 12, "name": "Yakthung / Limbu", "nameNe": "याक्थुङ / लिम्बू", "family": "Sino-Tibetan", "speakers": 350436, "sharePct": 1.20 },
+    { "rank": 13, "name": "Gurung", "nameNe": "गुरुङ", "family": "Sino-Tibetan", "speakers": 328074, "sharePct": 1.12 },
+    { "rank": 14, "name": "Magahi", "nameNe": "मगही", "family": "Indo-European", "speakers": 230117, "sharePct": 0.79 },
+    { "rank": 15, "name": "Baitadeli", "nameNe": "बैतडेली", "family": "Indo-European", "speakers": 152666, "sharePct": 0.52 }
+  ],
+  "endangeredLanguages": [
+    {
+      "id": "kusunda",
+      "name": "Kusunda",
+      "nameNe": "कुसुण्डा",
+      "speakers2021": 23,
+      "family": "Language Isolate",
+      "coreDistricts": ["Dang", "Pyuthan", "Rolpa", "Tanahu"],
+      "province": "Lumbini",
+      "lat": 28.005,
+      "lon": 82.486,
+      "unescoStatus": "Critically Endangered",
+      "statusCategory": "critical",
+      "egids": "8b (Nearly Extinct)",
+      "dataCaution": "Census 2021 reports 23 mother-tongue speakers, but linguistic fieldwork (Watters 2006; Bodt & Ager 2019–2024) confirms only 1–2 elderly fluent L1 speakers (notably Kamala Khatri/Sen in Dang following Gyani Maiya Sen's passing in 2020), alongside active community revitalization cohorts supported by the Language Commission.",
+      "archiveLinks": ["ELAR", "Language Commission"]
+    },
+    {
+      "id": "bankariya",
+      "name": "Bankariya",
+      "nameNe": "बन्करिया",
+      "speakers2021": 86,
+      "family": "Sino-Tibetan (Chepangic)",
+      "coreDistricts": ["Makawanpur"],
+      "province": "Bagmati",
+      "lat": 27.49,
+      "lon": 84.845,
+      "unescoStatus": "Critically Endangered",
+      "statusCategory": "critical",
+      "egids": "8a (Moribund)",
+      "dataCaution": "Highly localized forest-edge community in Handikhola/Manahari (Makawanpur). Census return (86) closely matches community size, yet younger speakers are rapidly shifting to Nepali and Chepang.",
+      "archiveLinks": ["Language Commission"]
+    },
+    {
+      "id": "surel",
+      "name": "Surel",
+      "nameNe": "सुरेल",
+      "speakers2021": 174,
+      "family": "Sino-Tibetan (Sunuwaric / Kiranti)",
+      "coreDistricts": ["Dolakha"],
+      "province": "Bagmati",
+      "lat": 27.768,
+      "lon": 86.178,
+      "unescoStatus": "Critically Endangered",
+      "statusCategory": "critical",
+      "egids": "7–8a (Shifting / Moribund)",
+      "dataCaution": "Concentrated in Suri village (Gaurishankar Rural Municipality, Dolakha). Closely affiliated with Sunuwar (Kõits) while maintaining distinct lexical and ritual traits; fluent daily use is contracting among school-age youth.",
+      "archiveLinks": ["Language Commission"]
+    },
+    {
+      "id": "raute",
+      "name": "Raute (Khamchi)",
+      "nameNe": "राउटे (खाम्ची)",
+      "speakers2021": 741,
+      "family": "Sino-Tibetan (Raute–Raji)",
+      "coreDistricts": ["Dailekh", "Surkhet", "Dadeldhura", "Darchula"],
+      "province": "Karnali",
+      "lat": 28.844,
+      "lon": 81.71,
+      "unescoStatus": "Severely Endangered",
+      "statusCategory": "severe",
+      "egids": "6b–7 (Threatened / Shifting)",
+      "dataCaution": "Census count (741) pools ~140 nomadic Karnali forest-dwelling Raute (who maintain vital child acquisition of Khamchi) together with settled Sudurpaschim Raute settlements experiencing steep shift to Doteli and Nepali.",
+      "archiveLinks": ["Language Commission", "ELAR"]
+    },
+    {
+      "id": "hayu",
+      "name": "Hayu (Vayu)",
+      "nameNe": "हायु (वायु)",
+      "speakers2021": 1133,
+      "family": "Sino-Tibetan (Kiranti / West Himalayish)",
+      "coreDistricts": ["Ramechhap", "Sindhuli"],
+      "province": "Bagmati",
+      "lat": 27.325,
+      "lon": 86.085,
+      "unescoStatus": "Severely Endangered",
+      "statusCategory": "severe",
+      "egids": "7–8a (Shifting / Moribund)",
+      "dataCaution": "Notable heritage-vs-fluency divergence: while 1,133 reported Hayu in Census 2021, field documentation (Boyd Michailovsky; Language Commission) finds active fluent L1 competence largely limited to elders in Ramechhap and Sindhuli.",
+      "archiveLinks": ["Pangloss", "Language Commission"]
+    },
+    {
+      "id": "baram",
+      "name": "Baram",
+      "nameNe": "बराम",
+      "speakers2021": 1539,
+      "family": "Sino-Tibetan (Baramic)",
+      "coreDistricts": ["Gorkha"],
+      "province": "Gandaki",
+      "lat": 28.04,
+      "lon": 84.635,
+      "unescoStatus": "Critically Endangered",
+      "statusCategory": "critical",
+      "egids": "8a (Moribund)",
+      "dataCaution": "Sharp contrast between Census 2021 heritage returns (1,539) and fluent L1 count: Tribhuvan University's ELAR/DoBeS Baram Documentation Project documented fewer than ~150 elderly fluent speakers centered in Dandagaun and Takukot (Gorkha).",
+      "archiveLinks": ["ELAR", "DoBeS"]
+    },
+    {
+      "id": "tilung",
+      "name": "Tilung",
+      "nameNe": "तिलुङ",
+      "speakers2021": 1969,
+      "family": "Sino-Tibetan (Kiranti)",
+      "coreDistricts": ["Khotang"],
+      "province": "Koshi",
+      "lat": 27.185,
+      "lon": 86.605,
+      "unescoStatus": "Critically Endangered",
+      "statusCategory": "critical",
+      "egids": "8a (Moribund)",
+      "dataCaution": "Despite 1,969 self-reported mother-tongue returns in 2021, Kiranti field research (Opgenort 2011; TU linguistic surveys) identified only a few dozen elderly fluent L1 speakers in Khotang, with most community members speaking Nepali or Chamling.",
+      "archiveLinks": ["ELAR", "Language Commission"]
+    },
+    {
+      "id": "dura",
+      "name": "Dura",
+      "nameNe": "दुरा",
+      "speakers2021": 1991,
+      "family": "Sino-Tibetan (West-Central Himalayish)",
+      "coreDistricts": ["Lamjung"],
+      "province": "Gandaki",
+      "lat": 28.176,
+      "lon": 84.375,
+      "unescoStatus": "Dormant / Revitalizing (Last L1 speaker passed 2008)",
+      "statusCategory": "dormant",
+      "egids": "9 (Dormant — Heritage Revitalization)",
+      "dataCaution": "CRITICAL CENSUS CAUTION: Census 2021 logs 1,991 self-reported Dura mother-tongue speakers, yet field documentation (Nicolas Schorer 2016) confirms the last fluent L1 speaker, Soma Devi Dura, passed away in 2008. The 2021 count reflects proud ethnic-heritage reporting and ongoing community L2/song revitalization.",
+      "archiveLinks": ["ELAR", "Language Commission"]
+    },
+    {
+      "id": "chhintang",
+      "name": "Chhintang",
+      "nameNe": "छिन्ताङ",
+      "speakers2021": 2564,
+      "family": "Sino-Tibetan (Eastern Kiranti)",
+      "coreDistricts": ["Dhankuta"],
+      "province": "Koshi",
+      "lat": 26.942,
+      "lon": 87.176,
+      "unescoStatus": "Definitely Endangered",
+      "statusCategory": "vulnerable",
+      "egids": "6b (Threatened)",
+      "dataCaution": "Still acquired by children in core Sahidbhumi/Chhintang villages (Dhankuta) and celebrated in the Chhintang & Puma Documentation Project (DoBeS / Univ. of Zurich & Tribhuvan University), though near-universal bilingualism in Bantawa and Nepali puts long-term transmission under pressure.",
+      "archiveLinks": ["DoBeS", "ELAR"]
+    },
+    {
+      "id": "puma",
+      "name": "Puma",
+      "nameNe": "पुमा",
+      "speakers2021": 6763,
+      "family": "Sino-Tibetan (Central Kiranti)",
+      "coreDistricts": ["Khotang", "Udayapur"],
+      "province": "Koshi",
+      "lat": 27.08,
+      "lon": 86.78,
+      "unescoStatus": "Definitely Endangered",
+      "statusCategory": "vulnerable",
+      "egids": "6b–7 (Threatened / Shifting)",
+      "dataCaution": "Extensively archived alongside Chhintang via CPDP (DoBeS). Intergenerational fluency remains strongest in core Khotang ridge settlements (Diplung, Mauwabote), while younger migrants shift rapidly to Nepali and Bantawa.",
+      "archiveLinks": ["DoBeS", "Pangloss"]
+    },
+    {
+      "id": "thangmi",
+      "name": "Thangmi (Thami)",
+      "nameNe": "थामी",
+      "speakers2021": 26805,
+      "family": "Sino-Tibetan (Baramic)",
+      "coreDistricts": ["Dolakha", "Sindhupalchok"],
+      "province": "Bagmati",
+      "lat": 27.745,
+      "lon": 85.965,
+      "unescoStatus": "Vulnerable / Definitely Endangered",
+      "statusCategory": "vulnerable",
+      "egids": "6b (Threatened)",
+      "dataCaution": "Closest linguistic relative of critically endangered Baram (documented by Mark Turin 2012). Sustains rich shamanic (guru) oral chants in Dolakha and Sindhupalchok, though Nepali-medium education and urban migration erode youth fluency.",
+      "archiveLinks": ["ELAR", "Pangloss"]
+    }
+  ],
+  "provincialRecommendations": [
+    {
+      "province": "Koshi",
+      "provinceNe": "कोशी प्रदेश",
+      "recommendedLanguages": ["Maithili", "Yakthung / Limbu"],
+      "additionalRegional": "Bantawa, Tamang, Magar, Tharu, Chamling, Rajbanshi",
+      "status": "Recommended (Pending Act)",
+      "enacted": false,
+      "notes": "Language Commission (Sept 2021) prioritized Maithili and Limbu as province-wide official languages alongside Nepali."
+    },
+    {
+      "province": "Madhesh",
+      "provinceNe": "मधेश प्रदेश",
+      "recommendedLanguages": ["Maithili", "Bhojpuri", "Bajjika"],
+      "additionalRegional": "Urdu, Tharu, Magahi",
+      "status": "Recommended (Legislative Review)",
+      "enacted": false,
+      "notes": "Highest concentration of major Indo-Aryan mother tongues; provincial assembly has actively debated multi-language official status."
+    },
+    {
+      "province": "Bagmati",
+      "provinceNe": "बागमती प्रदेश",
+      "recommendedLanguages": ["Tamang", "Nepalbhasha (Newar)"],
+      "additionalRegional": "Magar, Tharu, Chepang, Danuwar, Thangmi, Sunuwar",
+      "status": "Enacted & Implemented (2080/2081 BS)",
+      "enacted": true,
+      "notes": "First province in Nepal to enact the Provincial Official Language Act (2080 BS), bringing Tamang (Tamyig/Devanāgarī) and Nepalbhasha (Prachalit/Devanāgarī) into formal provincial use from May 2024 (Baisakh 24, 2081 BS)."
+    },
+    {
+      "province": "Gandaki",
+      "provinceNe": "गण्डकी प्रदेश",
+      "recommendedLanguages": ["Magar (Dhut)", "Gurung (Tamu Kyi)"],
+      "additionalRegional": "Bhojpuri (Nawalparasi East), Tharu, Kumal, Baram, Dura",
+      "status": "Enacted (2081 BS / 2024–25)",
+      "enacted": true,
+      "notes": "Gandaki Provincial Assembly enacted Magar and Gurung as official provincial languages alongside Nepali, supporting Gurung Khema (Unicode 16.0) and Magar Akkha/Devanāgarī revitalization."
+    },
+    {
+      "province": "Lumbini",
+      "provinceNe": "लुम्बिनी प्रदेश",
+      "recommendedLanguages": ["Tharu", "Avadhi"],
+      "additionalRegional": "Magar, Bhojpuri, Urdu, Kusunda (special protection)",
+      "status": "Recommended (Pending Act)",
+      "enacted": false,
+      "notes": "Language Commission recommended Tharu and Avadhi for provincial official business alongside targeted protection for the Kusunda isolate in Dang."
+    },
+    {
+      "province": "Karnali",
+      "provinceNe": "कर्णाली प्रदेश",
+      "recommendedLanguages": ["Magar (Kham / Dhut)"],
+      "additionalRegional": "Jumli/Khas Nepali dialects, Dolpo/Tibetan varieties, Raute (special protection)",
+      "status": "Recommended (Under Review)",
+      "enacted": false,
+      "notes": "Over 94% Nepali/Khas mother-tongue share; Commission highlighted Magar alongside heritage protection for Sinjālī/Khas dialects, Dolpo Tibetan, and nomadic Raute."
+    },
+    {
+      "province": "Sudurpaschim",
+      "provinceNe": "सुदूरपश्चिम प्रदेश",
+      "recommendedLanguages": ["Doteli", "Tharu"],
+      "additionalRegional": "Baitadeli, Achhami, Bajhangi, Rana Tharu, Byansi",
+      "status": "Recommended (Pending Act)",
+      "enacted": false,
+      "notes": "Recommended Doteli and Tharu as official provincial working languages under Constitution Article 7(2)."
+    }
+  ],
+  "openArchives": [
+    {
+      "name": "ELAR — Endangered Languages Archive",
+      "scope": "Audio/video field deposits for Kusunda, Baram, Thangmi, Chhintang, and Himalayan mother tongues",
+      "url": "https://www.elararchive.org/"
+    },
+    {
+      "name": "CNRS-LACITO Pangloss Collection",
+      "scope": "Open-access time-aligned audio & glossed transcripts of Hayu, Thangmi, Limbu, Tamang, and Kiranti languages",
+      "url": "https://pangloss.cnrs.fr/"
+    },
+    {
+      "name": "DoBeS Archive (MPI Nijmegen)",
+      "scope": "Chhintang & Puma Documentation Project (CPDP) and Baram multimedia field corpora",
+      "url": "https://dobes.mpi.nl/"
+    },
+    {
+      "name": "Documenta Nepalica / NGMCP (Heidelberg & Hamburg)",
+      "scope": "180,000+ microfilmed Nepali manuscripts & pre-modern royal charters in Sanskrit, Nepal Bhasa, Maithili & Old Nepali",
+      "url": "https://www.hadw-bw.de/en/research/research-center/documents-history-religion-and-law-pre-modern-nepal"
+    },
+    {
+      "name": "Language Commission of Nepal (भाषा आयोग)",
+      "scope": "Constitutional reports, Provincial Official Language Recommendations (Sept 2021), and Kusunda/Tilung/Baram revitalization classes",
+      "url": "https://languagecommission.gov.np/"
+    }
+  ]
+}

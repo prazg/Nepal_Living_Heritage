@@ -1,0 +1,87 @@
+name: "Language & Oral Tradition Record (मातृभाषा र मौखिक परम्परा)"
+description: "Contribute linguistic vitality updates, fluent speaker notes, script/font resources, or open archive references for Nepal's 124+ mother tongues."
+title: "[Language / Oral Record] "
+labels: ["citizen-science", "languages-epigraphy"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Help maintain accurate, community-informed documentation of Nepal's 124 Census 2021 mother tongues and oral traditions (*Mundhum*, *Deuda*, *Gandharba* ballads, *Mithila* folk songs, *Tamang* *Hwaai*).
+        Please clearly distinguish **Census 2021 self-reported heritage counts** from **fluent L1 speaker estimates** (e.g., Kusunda, Dura, Tilung, Bankariya).
+
+  - type: input
+    id: site_name
+    attributes:
+      label: Language / Dialect / Oral Tradition Name (including Autonym & ISO 639-3)
+      placeholder: "e.g., Kusunda (कुसुन्डा · ISO: kgg) / Kirat Bantawa (बान्तावा · ISO: bap)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: province
+    attributes:
+      label: Primary Province
+      options:
+        - Koshi
+        - Madhesh
+        - Bagmati
+        - Gandaki
+        - Lumbini
+        - Karnali
+        - Sudurpashchim
+    validations:
+      required: true
+
+  - type: input
+    id: district
+    attributes:
+      label: Core District(s)
+      placeholder: "e.g., Dang / Rolpa / Bhojpur"
+    validations:
+      required: true
+
+  - type: input
+    id: palika
+    attributes:
+      label: Palika / Local Level(s)
+      placeholder: "e.g., Ghorahi Upamahanagarpalika"
+
+  - type: dropdown
+    id: condition
+    attributes:
+      label: Intergenerational Vitality Status
+      options:
+        - "Intact / Flowing"
+        - "Seasonal / Needs Repair"
+        - "Threatened / Encroached"
+        - "Lost / Empty Pedestal"
+    validations:
+      required: true
+
+  - type: input
+    id: coordinates
+    attributes:
+      label: General District/Valley Coordinates (WGS 84, optional)
+      placeholder: "e.g., 28.0500, 82.4900"
+
+  - type: input
+    id: observation_date
+    attributes:
+      label: Survey / Verification Date
+      placeholder: "e.g., 2026-04-01 AD"
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Vitality Details, Orthography, Revitalization Initiatives & Archive Links
+      placeholder: "Provide Language Commission of Nepal reports, ELAR / CNRS Pangloss links, mother-tongue school initiatives, Unicode/SIL OFL fonts, or fluent speaker notes."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: CARE Principles & Open Licensing
+      options:
+        - label: "I confirm community respect (no unauthorized personal elder data) and release this metadata under CC-BY-4.0."
+          required: true

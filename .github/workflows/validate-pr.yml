@@ -1,0 +1,37 @@
+name: Validate Pull Request & Heritage QA Gate
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  qa-gate:
+    name: JSON Schema, Nepal BBox, Reconciliation & Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Dharohar Nepal QA Validator
+        run: python scripts/validate.py
+
+      - name: Run Python Stdlib Unit Test Suite
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Dry-Run Heritage Sync Pipelines
+        run: |
+          python scripts/sync_wikidata_heritage.py --dry-run
+          python scripts/sync_unesco_nepal.py --dry-run
+          python scripts/sync_osm_hiti.py --dry-run

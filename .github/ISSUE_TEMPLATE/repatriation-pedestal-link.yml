@@ -1,0 +1,95 @@
+name: "Repatriation & Empty Pedestal Link (सम्पदा फिर्ता र खाली पेडेस्टल)"
+description: "Link an in-situ empty shrine pedestal or reinstalled deity in Nepal to archival photographs, DANAM IDs, or foreign museum records."
+title: "[Repatriation / Pedestal] "
+labels: ["citizen-science", "repatriation-insitu"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Document empty shrine pedestals (*pīṭha*), returned and reinstalled deities (such as the Patko Tole Vasudeva-Kamalaja / Laxmi-Narayan reinstalled Dec 4–5, 2021), or verified provenance cross-links with **Nepal Heritage Catalogue** (`prazg/Nepal_Heritage_Catalogue`), **Nepal Heritage Recovery Campaign (NHRC)**, and **Lost Arts of Nepal**.
+        Please report only verifiable public provenance and accurately distinguish **Reinstalled In-Situ**, **Returned to Museum Custody**, and **Repatriation Pending** (e.g., Taleju Necklace AIC 130700 remains PENDING as of 2026).
+
+  - type: input
+    id: site_name
+    attributes:
+      label: Deity / Architectural Fragment & Original Shrine Name
+      placeholder: "e.g., Standing Uma-Maheshwar — Gahiti Shrine, Patan"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: province
+    attributes:
+      label: Province (Origin Shrine in Nepal)
+      options:
+        - Koshi
+        - Madhesh
+        - Bagmati
+        - Gandaki
+        - Lumbini
+        - Karnali
+        - Sudurpashchim
+    validations:
+      required: true
+
+  - type: input
+    id: district
+    attributes:
+      label: District (Origin Shrine)
+      placeholder: "e.g., Lalitpur / Kathmandu / Bhaktapur"
+    validations:
+      required: true
+
+  - type: input
+    id: palika
+    attributes:
+      label: Palika / Local Level & Tole/Bahal
+      placeholder: "e.g., Lalitpur Mahanagarpalika, Patko Tole"
+    validations:
+      required: true
+
+  - type: input
+    id: coordinates
+    attributes:
+      label: Shrine Coordinates (WGS 84 — omit exact coords if other unprotected deities remain at risk)
+      placeholder: "e.g., 27.6738, 85.3250"
+
+  - type: dropdown
+    id: condition
+    attributes:
+      label: Current Custody / Pedestal Status
+      options:
+        - "Intact / Flowing"
+        - "Seasonal / Needs Repair"
+        - "Threatened / Encroached"
+        - "Lost / Empty Pedestal"
+    validations:
+      required: true
+
+  - type: input
+    id: museum_ref
+    attributes:
+      label: Foreign Museum Accession / IIIF / Nepal Heritage Catalogue Reference
+      placeholder: "e.g., AIC 130700, Met Accession No., or NHRC / Lost Arts of Nepal post URL"
+
+  - type: input
+    id: observation_date
+    attributes:
+      label: Verification / Reinstallation Date
+      placeholder: "e.g., 2021-12-04 AD (reinstalled) or 2026-04-01 AD (pending check)"
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Provenance Evidence, Archival Match & Community Guthi Notes
+      placeholder: "Cite Bangdel (1989), von Schroeder, DANAM ID, DoA press releases, NHRC dossiers, or local Guthi reinstallation security measures."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Ethical Verification & License
+      options:
+        - label: "I have verified all factual dates/status claims against public scholarly/institutional sources and agree to CC-BY-4.0 release."
+          required: true

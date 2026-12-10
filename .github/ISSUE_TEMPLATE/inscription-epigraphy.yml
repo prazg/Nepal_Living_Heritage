@@ -1,0 +1,103 @@
+name: "Inscription & Epigraphy Record (शिलालेख तथा अभिलेख)"
+description: "Contribute stone inscription, copperplate (tamrapatra), wooden beam, or bell epigraphy records with era conversions."
+title: "[Epigraphy] "
+labels: ["citizen-science", "epigraphy-scripts"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit documented stone inscriptions (*śilālekha*), copperplates (*tāmrapatra*), royal charters (*lālmohara*), or pillar records from Nepal (Licchavi, Malla, Khasa Malla, Sen, Shah, or community eras).
+        Please cite scholarly editions (Documenta Nepalica, Vajrācārya, Regmi, Gnoli, Pant) when available.
+
+  - type: input
+    id: site_name
+    attributes:
+      label: Inscription Title & Hosting Monument
+      placeholder: "e.g., Changu Narayan Pillar Inscription of Manadeva I (464 CE)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: province
+    attributes:
+      label: Province
+      options:
+        - Koshi
+        - Madhesh
+        - Bagmati
+        - Gandaki
+        - Lumbini
+        - Karnali
+        - Sudurpashchim
+    validations:
+      required: true
+
+  - type: input
+    id: district
+    attributes:
+      label: District
+      placeholder: "e.g., Bhaktapur"
+    validations:
+      required: true
+
+  - type: input
+    id: palika
+    attributes:
+      label: Palika / Local Level
+      placeholder: "e.g., Changunarayan Nagarpalika"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: script_used
+    attributes:
+      label: Primary Script
+      options:
+        - "Brahmi (Ashokan)"
+        - "Licchavi (Late Gupta)"
+        - "Bhujimol"
+        - "Ranjana (Lantsa)"
+        - "Nepal Lipi (Prachalit)"
+        - "Devanagari"
+        - "Tirhuta (Mithilakshar)"
+        - "Kirat Sirijonga (Limbu)"
+        - "Tibetan (Uchen / Ume)"
+        - "Other / Mixed"
+    validations:
+      required: true
+
+  - type: input
+    id: era_date
+    attributes:
+      label: Inscribed Date & Era (Saka, Manadeva, Nepal Sambat, Bikram Sambat, CE)
+      placeholder: "e.g., NS 769 / 1649 CE or Saka 386 / 464 CE"
+    validations:
+      required: true
+
+  - type: input
+    id: coordinates
+    attributes:
+      label: Monument Coordinates (WGS 84, optional)
+      placeholder: "e.g., 27.7163, 85.4279"
+
+  - type: input
+    id: observation_date
+    attributes:
+      label: Verification / Field Date
+      placeholder: "e.g., 2026-04-01 AD"
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Diplomatic Summary, Transcription & Archival Citations
+      placeholder: "Include language (Sanskrit, Classical Newar, Nepali/Khas, Maithili, Tibetan), key ruler/donor names, physical condition (weathering/limewash), and Documenta Nepalica / DANAM / NGMCP references."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Open-Access Release
+      options:
+        - label: "I confirm community/institutional permission for unpublished inscriptions and release this metadata under CC-BY-4.0."
+          required: true

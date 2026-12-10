@@ -1,0 +1,39 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Curated Cultural Heritage Datasets License
+Dharohar Nepal · Nepal Living Heritage Observatory
+https://github.com/prazg/Nepal_Living_Heritage
+
+Unless explicitly noted otherwise in DATA_SOURCES.md or in a file's embedded
+metadata object, all original curated dataset compilations and structured JSON
+tables under the `data/` directory of this repository are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+To view the complete canonical legal code of this license, visit:
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Summary of Terms (Human-Readable Deed):
+
+You are free to:
+  - Share — copy and redistribute the datasets in any medium or format for any
+    purpose, even commercially.
+  - Adapt — remix, transform, and build upon the datasets for any purpose,
+    even commercially.
+
+Under the following terms:
+  - Attribution — You must give appropriate credit to Dharohar Nepal · Nepal
+    Living Heritage Observatory (see CITATION.cff) AND preserve upstream source
+    attributions documented in DATA_SOURCES.md, provide a link to the license,
+    and indicate if changes were made.
+  - No additional restrictions — You may not apply legal terms or technological
+    measures that legally restrict others from doing anything the license permits.
+
+Upstream License Preservation Notice:
+  - OpenStreetMap Overpass snapshots (`data/architecture/live_osm_hiti_snapshot.json`)
+    are licensed under the Open Database License (ODbL 1.0): © OpenStreetMap contributors.
+  - Administrative boundaries (`data/geo/`) incorporate UN OCHA COD-AB (CC BY-IGO)
+    and Government of Nepal National Geoportal local unit names.
+  - UNESCO World Heritage Open Data records (`whc001`) are licensed under CC BY-SA 3.0 IGO.
+  - DANAM, Documenta Nepalica, and Wikipedia references are licensed under CC BY-SA 4.0.
+  - Wikidata SPARQL, BDRC bibliographic metadata, Art Institute of Chicago metadata,
+    and The Met Open Access records are CC0 1.0 Public Domain.

@@ -1,0 +1,91 @@
+name: "Hiti & Pokhari Condition Log (हिति र पोखरी अवस्था)"
+description: "Report stone spout (hiti / dhunge dhara), recharge pond (pokhari), or rajkulo canal flow status and threats."
+title: "[Hiti Condition] "
+labels: ["citizen-science", "hiti-water-commons"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for documenting Nepal's traditional water architecture (*Hiti / Dhunge Dhara*, *Pokhari*, *Rajkulo*, *Phalcha*).
+        Records reviewed here extend the KVWSMB 2019 Valley baseline (573 hitis, 233 pokharis) and capture water commons across all 7 provinces.
+
+  - type: input
+    id: site_name
+    attributes:
+      label: Hiti / Pokhari Name (English & Local Script)
+      description: Include Newar / Nepali / local name if known.
+      placeholder: "e.g., Manga Hiti (मङ्ग: हिति)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: province
+    attributes:
+      label: Province
+      options:
+        - Koshi
+        - Madhesh
+        - Bagmati
+        - Gandaki
+        - Lumbini
+        - Karnali
+        - Sudurpashchim
+    validations:
+      required: true
+
+  - type: input
+    id: district
+    attributes:
+      label: District
+      placeholder: "e.g., Lalitpur"
+    validations:
+      required: true
+
+  - type: input
+    id: palika
+    attributes:
+      label: Palika / Local Level & Ward (with P-code if known)
+      placeholder: "e.g., Lalitpur Mahanagarpalika, Ward 16 (NP0325301)"
+    validations:
+      required: true
+
+  - type: input
+    id: coordinates
+    attributes:
+      label: WGS 84 Coordinates (Latitude, Longitude)
+      description: Must fall inside Nepal (26.35–30.45°N, 80.06–88.20°E).
+      placeholder: "e.g., 27.67335, 85.32528"
+
+  - type: dropdown
+    id: condition
+    attributes:
+      label: Observed Water Flow & Physical Condition
+      options:
+        - "Intact / Flowing"
+        - "Seasonal / Needs Repair"
+        - "Threatened / Encroached"
+        - "Lost / Empty Pedestal"
+    validations:
+      required: true
+
+  - type: input
+    id: observation_date
+    attributes:
+      label: Observation Date (AD / BS / NS)
+      placeholder: "e.g., 2026-04-01 AD (2082-12-18 BS · NS 1146)"
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Hydrological & Conservation Notes (Spout count, Rajkulo/Pokhari links, DANAM ID)
+      placeholder: "Describe flow rate (perennial/monsoon-only/dry), deep-boring or construction impacts, drainage status, and any DANAM ID or photo links."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Open-Data Licensing & Attribution
+      options:
+        - label: "I agree to release this non-sensitive field observation under CC-BY-4.0 for Dharohar Nepal."
+          required: true

@@ -1,0 +1,301 @@
+{
+  "schemaVersion": "1.0.0",
+  "dataset": "Dharohar Nepal — 12 Living Crafts (Shilpa) & Custodial Guilds Across All 7 Provinces",
+  "license": "CC-BY-4.0",
+  "openObservatoryBridge": {
+    "name": "Nepal Open Observatory",
+    "url": "https://prazg.github.io/Nepal_Open_Observatory/",
+    "note": "Botanical fibers (Daphne bholua, Girardinia diversifolia, Saccharum bengalense), timber species (Shorea robusta), lacustrine clays, and alpine sheep pastures connect living craft lineages directly to Nepal's biodiversity and watershed conservation."
+  },
+  "crafts": [
+    {
+      "id": "patan-lost-wax-bronze",
+      "name": "Patan Lost-Wax Bronze Casting (Madhuchista Vidhana)",
+      "nepali": "पाटनको मैनढलाइ धातुकला (मधुच्छिष्ट विधान)",
+      "province": "Bagmati",
+      "secondaryProvinces": [],
+      "district": "Lalitpur",
+      "hub": "Oku Bahal & Patan Courtyards, Lalitpur (WCC World Craft City 2018)",
+      "lat": 27.6710,
+      "lon": 85.3270,
+      "custodians": "Shakya and Tamrakar hereditary metalworking guilds of Patan",
+      "materialCategory": "Metal & Alloy",
+      "materials": [
+        "Copper, brass & sacred panchadhatu alloy",
+        "Himalayan beeswax & Sal tree resin (Shorea robusta)",
+        "Fine Kathmandu Valley clay & rice husk investment mold",
+        "Traditional fire-gilding & cold-chasing pigments"
+      ],
+      "ecologicalLink": {
+        "species": "Shorea robusta (Sal resin) & Apis cerana beeswax",
+        "ecosystem": "Siwalik/mid-hill sal forests & native Himalayan honeybee foraging zones",
+        "url": "https://prazg.github.io/Nepal_Open_Observatory/"
+      },
+      "techniques": "Sculpting hollow or solid figures in beeswax-resin blend (Madhuchista Vidhana), encasing in layered fine clay and rice-husk molds, melting out the wax, pouring molten bronze/copper, followed by painstaking cold-chasing (thwike), repoussé (thobhwaye), and stone-setting."
+    },
+    {
+      "id": "bhaktapur-pottery",
+      "name": "Bhaktapur Traditional Pottery",
+      "nepali": "भक्तपुरको परम्परागत माटोको भाँडाकला (कुम्हाः ज्या)",
+      "province": "Bagmati",
+      "secondaryProvinces": [],
+      "district": "Bhaktapur",
+      "hub": "Bolachhen (Pottery Square), Talako & Suryamadhi, Bhaktapur; Madhyapur Thimi",
+      "lat": 27.6703,
+      "lon": 85.4268,
+      "custodians": "Prajapati (Kumha) hereditary potter communities of Bolachhen, Bhaktapur & Thimi",
+      "materialCategory": "Clay & Ceramic",
+      "materials": [
+        "Black lacustrine alluvial clay (Dyo-cha)",
+        "Red iron-rich slip clay (Rato mato)",
+        "Rice straw, husk & ash for open clamp kilns (Awa)"
+      ],
+      "ecologicalLink": {
+        "species": "Kathmandu paleolake lacustrine clay beds (Kalimati formation)",
+        "ecosystem": "Valley alluvial clay terraces increasingly pressured by peri-urban concrete expansion",
+        "url": "https://prazg.github.io/Nepal_Open_Observatory/"
+      },
+      "techniques": "Spinning heavy hand-driven wooden flywheels, paddle-and-anvil (thapna) beating to compact vessels such as Ghyampo water jars, Juju Dhau curd bowls, Pala oil lamps, and Khutruke coin banks, finished in open-air straw-and-ash slow clamp kilns (Awa)."
+    },
+    {
+      "id": "bhaktapur-bungamati-woodcarving",
+      "name": "Bhaktapur & Bungamati Woodcarving",
+      "nepali": "भक्तपुर र बुङ्गमतीको काष्ठकला",
+      "province": "Bagmati",
+      "secondaryProvinces": [],
+      "district": "Bhaktapur / Lalitpur",
+      "hub": "Dattatreya Square (Bhaktapur) & Bungamati (Lalitpur)",
+      "lat": 27.6736,
+      "lon": 85.4348,
+      "custodians": "Silpakar, Barahi, and Tuladhar master woodcarvers (Sikahmi)",
+      "materialCategory": "Timber & Wood",
+      "materials": [
+        "Seasoned Sal / Agrakh hardwood (Shorea robusta)",
+        "Himalayan cedar (Cedrus deodara) & Champ (Magnolia champaca)",
+        "Walnut (Okhar) for fine relief panels"
+      ],
+      "ecologicalLink": {
+        "species": "Shorea robusta (Sal / Agrakh) & Magnolia champaca",
+        "ecosystem": "Subtropical & mid-hill broadleaved forests providing decay-resistant structural heritage timber",
+        "url": "https://prazg.github.io/Nepal_Open_Observatory/"
+      },
+      "techniques": "Nail-free mortise-and-tenon (chukul) seismic interlocking joinery, pierced-lattice Ankhi Jhyal & Mayur Jhyal (peacock windows), multi-tiered temple struts (Tundal), and deeply undercut Torana doorway tympana."
+    },
+    {
+      "id": "thimi-sacred-masks",
+      "name": "Thimi Sacred Masks (Navadurga Cycle)",
+      "nepali": "थिमी र भक्तपुरको पवित्र मुखुण्डो कला (ख्वाःपाः)",
+      "province": "Bagmati",
+      "secondaryProvinces": [],
+      "district": "Bhaktapur",
+      "hub": "Madhyapur Thimi & Navadurga Dyo Chhen, Bhaktapur",
+      "lat": 27.6805,
+      "lon": 85.3879,
+      "custodians": "Chitrakar (Pun) hereditary mask painters & Prajapati clay sculptors",
+      "materialCategory": "Clay & Paper",
+      "materials": [
+        "Fine black Valley clay (Gathi cha)",
+        "Handmade Lokta paper (Daphne bholua) layers",
+        "Unbleached cotton cloth & wheat-flour paste",
+        "Mineral & natural polychrome pigments"
+      ],
+      "ecologicalLink": {
+        "species": "Daphne bholua (Lokta bast fiber) & Valley alluvial clay",
+        "ecosystem": "Mid-hill temperate understory forests & Kathmandu Valley clay beds",
+        "url": "https://prazg.github.io/Nepal_Open_Observatory/"
+      },
+      "techniques": "Hand-molding clay positives, building lightweight papier-mâché shells from Lokta paper and cloth for hours-long ritual dances, and applying canonical tantric iconography—renewing Bhaktapur's 13-mask Navadurga cycle annually from Gathamuga to Bhagasti."
+    },
+    {
+      "id": "paubha-thangka-scrolls",
+      "name": "Paubha & Thangka Scroll Iconography",
+      "nepali": "पौभा र थाङ्का चित्रकला",
+      "province": "Bagmati",
+      "secondaryProvinces": [],
+      "district": "Kathmandu",
+      "hub": "Itum Bahal, Patan & Boudha, Kathmandu Valley",
+      "lat": 27.7215,
+      "lon": 85.3620,
+      "custodians": "Newar Chitrakar (Paubha) lineages & Tamang, Sherpa and Tibetan Thangka masters",
+      "materialCategory": "Mineral Pigment & Textile",
+      "materials": [
+        "Stretched cotton canvas burnished with chalk (kamero) & hide glue",
+        "Ground lapis lazuli (deep blue) & malachite (emerald green)",
+        "Cinnabar / Hingul (vermilion red) & orpiment (gold yellow)",
+        "24-karat beaten gold leaf & shell gold"
+      ],
+      "ecologicalLink": {
+        "species": "Mineral pigments (lapis, malachite, cinnabar) & Indigofera tinctoria dye plants",
+        "ecosystem": "Trans-Himalayan mineral trade networks & subtropical botanical indigo cultivation",
+        "url": "https://prazg.github.io/Nepal_Open_Observatory/"
+      },
+      "techniques": "Strict iconometric proportional grids (Talamana), stone-burnished gesso preparation, micro-fine dry-brush shading (tika), gilded brocade linework, silk mounting, and ritual eye-opening consecration (Prana Pratishtha)."
+    },
+    {
+      "id": "mithila-painting",
+      "name": "Mithila (Maithil) Painting",
+      "nepali": "मिथिला चित्रकला",
+      "province": "Madhesh",
+      "secondaryProvinces": [],
+      "district": "Dhanusha",
+      "hub": "Kuwa & Janakpurdham, Dhanusha (Janakpur Women's Development Center)",
+      "lat": 26.7271,
+      "lon": 85.9407,
+      "custodians": "Maithil women artists; Janakpur Women's Development Center (JWDC, initiated 1989 / formally registered 1992)",
+      "materialCategory": "Pigment & Folk Art",
+      "materials": [
+        "Mud-plastered walls (Bhitti Chitra), handmade Lokta paper & cotton cloth",
+        "Turmeric, lampblack (kajal), indigo, vermilion & crushed flower extracts",
+        "Split bamboo twig nibs & cotton-wrapped matchsticks"
+      ],
+      "ecologicalLink": {
+        "species": "Bambusa (bamboo pens), Curcuma longa (turmeric) & Terai floodplain clays",
+        "ecosystem": "Eastern Terai agro-biodiversity & wetland botanical dye traditions",
+        "url": "https://prazg.github.io/Nepal_Open_Observatory/"
+      },
+      "techniques": "Double-outline geometric borders using Kachni (fine cross-hatching) and Bharni (vibrant flat fills), sacred nuptial Kohbar chamber murals, Aripan courtyard rice-paste diagrams, and modern civic narrative works on paper and ceramics."
+    },
+    {
+      "id": "lokta-handmade-paper",
+      "name": "Lokta Handmade Paper (Nepali Kagaj)",
+      "nepali": "लोक्ता हाते कागज (नेपाली कागज)",
+      "province": "Gandaki",
+      "secondaryProvinces": ["Bagmati", "Koshi"],
+      "district": "Baglung",
+      "hub": "Baglung (Gandaki) & Dolakha / Solukhumbu mid-hills",
+      "lat": 28.2719,
+      "lon": 83.5897,
+      "custodians": "Mid-hill Magar, Tamang, Sherpa & community forest user group paper-makers (Baglung & Dolakha)",
+      "materialCategory": "Botanical Fiber",
+      "materials": [
+        "Inner bast bark of Daphne bholua & Daphne papyracea (Lokta)",
+        "Hardwood ash lye (Kharani)",
+        "Clear Himalayan spring water"
+      ],
+      "ecologicalLink": {
+        "species": "Daphne bholua & Daphne papyracea (2,000–3,500 m temperate shrub)",
+        "ecosystem": "Regenerative Himalayan oak-rhododendron understory; selective stem coppicing regenerates in 4–6 years without uprooting",
+        "url": "https://prazg.github.io/Nepal_Open_Observatory/"
+      },
+      "techniques": "Selective coppice harvesting of bark, alkaline boiling in wood-ash lye, wooden-mallet pulping to preserve extra-long resilient fibers, floating deckle-frame couching, and sun-drying—producing naturally termite- and silverfish-resistant archival paper historically used for royal Lalmohar decrees and legal deeds."
+    },
+    {
+      "id": "dhaka-handloom",
+      "name": "Dhaka Handloom Weaving",
+      "nepali": "ढाका तान बुनाइ (पाल्पाली र तेह्रथुमे ढाका)",
+      "province": "Lumbini",
+      "secondaryProvinces": ["Koshi"],
+      "district": "Palpa",
+      "hub": "Tansen, Palpa (Lumbini) & Myanglung, Tehrathum (Koshi)",
+      "lat": 27.8673,
+      "lon": 83.5467,
+      "custodians": "Palpali weavers (revitalized c. 1958 by Ganesh Man Maharjan in Tansen) & Tehrathum Limbu women master weavers",
+      "materialCategory": "Botanical Fiber & Textile",
+      "materials": [
+        "Fine mercerized cotton & raw silk warp/weft yarns",
+        "Polychrome supplementary-weft geometric yarns"
+      ],
+      "ecologicalLink": {
+        "species": "Gossypium (cotton fibers) & mid-hill cottage dye plants",
+        "ecosystem": "Terraced mid-hill artisan economies connecting Palpa (Lumbini) and Tehrathum (Koshi)",
+        "url": "https://prazg.github.io/Nepal_Open_Observatory/"
+      },
+      "techniques": "Hand-picked supplementary-weft (inlay) weaving on wooden treadle and pit looms forming crisp, reversible geometric motifs (Dangur, Ankhi Jhyal, Chautara, diamond medallions) tailored into Dhaka Topi, shawls, Cholo blouses, and ceremonial Limbu attire."
+    },
+    {
+      "id": "allo-nettle-textile",
+      "name": "Allo Himalayan Nettle Textile",
+      "nepali": "अल्लो कपडा बुनाइ",
+      "province": "Koshi",
+      "secondaryProvinces": ["Gandaki", "Lumbini"],
+      "district": "Sankhuwasabha",
+      "hub": "Bala, Sisuwa & Khandbari, Sankhuwasabha (Makalu-Barun corridor)",
+      "lat": 27.3761,
+      "lon": 87.2076,
+      "custodians": "Kulung Rai women weavers of Sankhuwasabha (with allied Magar & Gurung western-hill lineages)",
+      "materialCategory": "Botanical Fiber",
+      "materials": [
+        "Inner bast fiber of Girardinia diversifolia (Himalayan Giant Nettle / Allo)",
+        "Wood ash (Kharani) for degumming",
+        "White micaceous clay (Kamero) for fiber softening & bleaching"
+      ],
+      "ecologicalLink": {
+        "species": "Girardinia diversifolia (Allo, 1,200–3,000 m moist temperate forest)",
+        "ecosystem": "Makalu-Barun National Park buffer-zone non-timber forest product (NTFP) sustaining community forestry",
+        "url": "https://prazg.github.io/Nepal_Open_Observatory/"
+      },
+      "techniques": "Autumn harvesting of stinging nettle stems, bark stripping, ash-lye boiling, river washing and wooden-baton beating, Kamero clay coating, drop-spindle (Katwa) hand-spinning, and backstrap or frame-loom weaving into lustrous coats, Bhangra sashes, and ritual cloth."
+    },
+    {
+      "id": "bhojpur-aran-metalwork",
+      "name": "Bhojpur Khukuri, Chainpur Karuwa & Aran Metalwork",
+      "nepali": "भोजपुर खुकुरी, चैनपुर करुवा र आरन धातुकला",
+      "province": "Koshi",
+      "secondaryProvinces": [],
+      "district": "Bhojpur",
+      "hub": "Bhojpur Bazaar (Khukuri) & Chainpur, Sankhuwasabha (Brass Karuwa)",
+      "lat": 27.1715,
+      "lon": 87.0499,
+      "custodians": "Bishwakarma (Kami) master Aran forge smiths & Chainpur Shakya/Tamrakar brass-casters",
+      "materialCategory": "Metal & Alloy",
+      "materials": [
+        "High-carbon forged steel for Bhojpure & Sirupate Khukuri blades",
+        "Brass & bell-metal (Kansa) for Chainpure Karuwa spouted pitchers",
+        "Hardwood charcoal (Angar), water-buffalo horn & Sisau wood handles"
+      ],
+      "ecologicalLink": {
+        "species": "Dalbergia sissoo (Sisau) & Quercus (oak forge charcoal)",
+        "ecosystem": "Eastern mid-hill community agro-forestry supporting traditional charcoal smithies",
+        "url": "https://prazg.github.io/Nepal_Open_Observatory/"
+      },
+      "techniques": "Hand-bellows charcoal forge (Aran) hammering, differential water-quenching along the recurved blade spine and cutting edge, symbolic Kaudi notch filing, and seamless lathe-turned brass pouring pitchers (Chainpure Karuwa)."
+    },
+    {
+      "id": "radi-pakhi-wool",
+      "name": "Radi / Pakhi Mountain Wool Weaving",
+      "nepali": "राडी / पाखी हिमाली ऊन बुनाइ",
+      "province": "Karnali",
+      "secondaryProvinces": ["Gandaki", "Lumbini"],
+      "district": "Jumla",
+      "hub": "Jumla (Karnali) & Rukum / Rolpa / Mustang high pastures",
+      "lat": 29.2747,
+      "lon": 82.1838,
+      "custodians": "Khas, Magar, Gurung & Karnali transhumant pastoralist women weavers",
+      "materialCategory": "Pastoral Wool & Textile",
+      "materials": [
+        "Indigenous high-altitude Bhyanglung & Baruwal sheep wool",
+        "Walnut husk (Okhar), Himalayan madder (Majitho) & turmeric dyes"
+      ],
+      "ecologicalLink": {
+        "species": "Bhyanglung & Baruwal native sheep; Juglans regia & Rubia manjith natural dyes",
+        "ecosystem": "Sub-alpine Kharka transhumant rangelands (2,500–4,500 m) of Karnali & Dhaulagiri",
+        "url": "https://prazg.github.io/Nepal_Open_Observatory/"
+      },
+      "techniques": "Hand-carding and drop-spindle spinning of raw lanolin-rich fleece, horizontal backstrap-loom weaving, and warm-water hand-felting/fulling (Madne) to produce rain-shedding Radi floor rugs, Pakhi winter shawls, and Bakkhu wraps."
+    },
+    {
+      "id": "tharu-dhakiya-asthimki",
+      "name": "Tharu Basketry (Dhakiya) & Asthimki Mud Reliefs",
+      "nepali": "थारू ढकिया बुनाइ र अष्टिम्की भित्तेचित्र",
+      "province": "Sudurpashchim",
+      "secondaryProvinces": ["Lumbini"],
+      "district": "Kailali / Bardiya / Dang",
+      "hub": "Dhangadhi (Kailali), Thakurbaba (Bardiya) & Dang Valley",
+      "lat": 28.7014,
+      "lon": 80.5898,
+      "custodians": "Tharu women artisans across Dang, Bardiya, Kailali, and Kanchanpur",
+      "materialCategory": "Botanical Fiber & Folk Art",
+      "materials": [
+        "Munj (Saccharum bengalense) & Kans (Saccharum spontaneum) riverine grasses",
+        "Riverbank clay, rice husk & cowdung wall plaster",
+        "Charcoal, red earth, turmeric & wild leaf pigments"
+      ],
+      "ecologicalLink": {
+        "species": "Saccharum bengalense (Munj) & Saccharum spontaneum (Kans) floodplain grasses",
+        "ecosystem": "Terai Arc riparian wetlands & community grasslands (Bardiya–Shuklaphanta corridor)",
+        "url": "https://prazg.github.io/Nepal_Open_Observatory/"
+      },
+      "techniques": "Tight coil-stitching with an iron awl (Suiya) binding dyed Munj fibers over Kans grass cores into geometric ceremonial Dhakiya baskets, alongside Asthimki (Krishna Janmashtami) creation-myth murals and sculpted clay Dehari grain granaries."
+    }
+  ]
+}

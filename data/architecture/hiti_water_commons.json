@@ -1,0 +1,406 @@
+{
+  "meta": {
+    "title": "Kathmandu Valley Hiti Water Commons, Rajkulo Canals & Monastic Urbanism",
+    "titleNe": "काठमाडौं उपत्यकाको हिति जल सम्पदा, राजकुलो र विहार शहरीकरण",
+    "lastVerified": "2026-04",
+    "sources": [
+      {
+        "id": "kvwsmb_2019",
+        "citation": "Kathmandu Valley Water Supply Management Board (KVWSMB), Stone Spouts and Ponds of Kathmandu Valley: Status Mapping (2019, 10-Municipality Survey)",
+        "url": "https://kvwsmb.org.np/"
+      },
+      {
+        "id": "ngofuws_baseline",
+        "citation": "NGO Forum for Urban Water and Sanitation (NGOFUWS), Traditional Stone Spouts Enumeration across 5 Historic Municipalities of Kathmandu Valley (400-spout baseline)",
+        "url": "https://danam.cats.uni-heidelberg.de/"
+      },
+      {
+        "id": "joshi_2022",
+        "citation": "Padma Sunder Joshi, Hiti Pranali (Publication Nepalaya, July 2022)",
+        "url": "https://nepalaya.com.np/"
+      },
+      {
+        "id": "shrestha_hiti",
+        "citation": "Sushil Shrestha, Conservation and Hydrological Documentation of Traditional Stone Spouts (Hitis) of Patan & Kathmandu Valley",
+        "url": "https://danam.cats.uni-heidelberg.de/"
+      },
+      {
+        "id": "locke_1985",
+        "citation": "John K. Locke, S.J., Buddhist Monasteries of Nepal: A Survey of the Bāhās and Bahīs of the Kathmandu Valley (Sahayogi Press, 1985)",
+        "url": "https://danam.cats.uni-heidelberg.de/"
+      }
+    ]
+  },
+  "kvwsmb2019": {
+    "surveyScope": "10 Municipalities of Kathmandu Valley",
+    "surveyScopeNe": "काठमाडौं उपत्यकाका १० नगरपालिका",
+    "reportTitle": "Stone Spouts and Ponds of Kathmandu Valley: Status Mapping 2019",
+    "hitis": {
+      "total": 573,
+      "activelyFlowing": 224,
+      "activelyFlowingPct": 39.1,
+      "estimatedYieldMLD": 2.4,
+      "seasonalDryNonFunctional": 255,
+      "seasonalDryPct": 44.5,
+      "vanishedPerished": 94,
+      "vanishedPct": 16.4
+    },
+    "pokharis": {
+      "total": 233,
+      "remaining": 193,
+      "remainingPct": 82.8,
+      "perished": 40,
+      "perishedPct": 17.2
+    }
+  },
+  "ngofuws5Muni": {
+    "totalSpouts": 400,
+    "note": "5-municipality historic core baseline separating natural aquifer flow from municipal (NWSC) piped supplementation, dry spouts, and lost spouts.",
+    "noteNe": "उपत्यकाका ५ ऐतिहासिक नगरपालिकामा प्राकृतिक प्रवाह, खानेपानी जडान, सुकेका र लोप भएका हितिको आधारभूत तथ्याङ्क।",
+    "municipalities": [
+      {
+        "municipality": "Kathmandu",
+        "municipalityNe": "काठमाडौं",
+        "total": 176,
+        "natural": 106,
+        "nwsc": 3,
+        "dry": 34,
+        "lost": 33
+      },
+      {
+        "municipality": "Bhaktapur",
+        "municipalityNe": "भक्तपुर",
+        "total": 87,
+        "natural": 33,
+        "nwsc": 35,
+        "dry": 18,
+        "lost": 1
+      },
+      {
+        "municipality": "Madhyapur Thimi",
+        "municipalityNe": "मध्यपुर थिमी",
+        "total": 66,
+        "natural": 49,
+        "nwsc": 6,
+        "dry": 8,
+        "lost": 3
+      },
+      {
+        "municipality": "Lalitpur",
+        "municipalityNe": "ललितपुर",
+        "total": 58,
+        "natural": 47,
+        "nwsc": 0,
+        "dry": 4,
+        "lost": 7
+      },
+      {
+        "municipality": "Kirtipur",
+        "municipalityNe": "कीर्तिपुर",
+        "total": 13,
+        "natural": 10,
+        "nwsc": 0,
+        "dry": 0,
+        "lost": 3
+      }
+    ]
+  },
+  "crossSectionStages": [
+    {
+      "id": "rajkulo",
+      "order": 1,
+      "name": "Foothill Intake & Rajkulo Canal",
+      "nameNe": "मुहान र राजकुलो नहर प्रणाली",
+      "newarTerm": "Rājakulo / Kulo",
+      "engineering": "Gravity-graded earthen and brick-lined state canals channel perennial spring and stream water from surrounding Mahabharat and Shivapuri foothills across agricultural terraces directly into urban recharge ponds and palace complexes.",
+      "engineeringNe": "उपत्यकावरपरका पहाडी मुहानबाट गुरुत्वाकर्षण प्रविधिद्वारा सिँचाइ र सहरका पोखरी पुनर्भरणका लागि ल्याइएका राजकीय नहरहरू।",
+      "stewardship": "Historically maintained through royal charters and coordinated village-to-city labour obligations (jhārā) and local water-sharing guthi committees.",
+      "threats": [
+        "Road widening and peri-urban housing plotting physically severing open canal channels",
+        "Upstream sand mining and deforestation reducing dry-season foothill baseflow",
+        "Stormwater sewer cross-contamination turning gravity channels into urban drains"
+      ],
+      "remedies": [
+        "Palika-level canal corridor right-of-way protection and daylighting of blocked reaches",
+        "Watershed springshed recharge ponds and community forest conservation in foothill headwaters"
+      ]
+    },
+    {
+      "id": "pokhari",
+      "order": 2,
+      "name": "Pokhari Recharge & Retention Pond",
+      "nameNe": "पोखरी पुनर्भरण जलाशय",
+      "newarTerm": "Pukhu / Pokharī",
+      "engineering": "Strategically excavated urban ponds lined with selective layers of local black clay (kālo māto) and permeable perimeter beds store monsoon runoff and Rajkulo inflows, releasing slow vertical seepage into shallow unconfined aquifers while providing firefighting and ritual reserves.",
+      "engineeringNe": "कालीमाटी र परम्परागत तहद्वारा निर्मित पोखरीहरूले वर्षा र राजकुलोको पानी संकलन गरी सतही जलभण्डार पुनर्भरण गर्छन्।",
+      "stewardship": "Cleaned annually on Sithi Nakha (late May / early June) before monsoon onset; fish and aquatic vegetation help maintain biological clarity.",
+      "threats": [
+        "40 of 233 valley ponds already perished (KVWSMB 2019) through encroachment, municipal construction, and parking-lot conversion",
+        "Replacement of permeable traditional clay beds with impermeable RCC concrete floors blocking aquifer recharge",
+        "Asphalt and concrete paving of surrounding courtyards eliminating rainwater infiltration"
+      ],
+      "remedies": [
+        "Strict prohibition of concrete pond liners in favor of traditional kālo māto clay puddling (as restored at Rani Pokhari & Pimbahal)",
+        "Reconnecting rooftop rainwater harvesting and perimeter bioswales into surviving 193 pokharis"
+      ]
+    },
+    {
+      "id": "filter",
+      "order": 3,
+      "name": "Shallow Unconfined Aquifer & Filter Pit",
+      "nameNe": "सतही जलभण्डार र प्राकृतिक छनौट खाल्डो",
+      "newarTerm": "Gāḥ / Filter Chamber",
+      "engineering": "Subsurface water percolating through alluvial sand-gravel lenses is intercepted by underground brick collection galleries and passed through stratified gravel, coarse sand, and charcoal filter beds before entering terracotta or brick delivery conduits.",
+      "engineeringNe": "बालुवा, गिट्टी र कोइलाको बहुस्तरीय प्राकृतिक छनौट कक्ष हुँदै सफा पानी हिति नलीमा प्रवेश गर्छ।",
+      "stewardship": "Shallow water tables were historically kept unpolluted through spatial zoning separating agricultural manuring fields, wells (tun), and sacred intake zones.",
+      "threats": [
+        "Unregulated commercial deep boring (tube wells) rapidly depressing shallow valley water tables",
+        "Deep RCC building basements and underground parking excavations severing historic shallow aquifer channels",
+        "Leaking municipal sewer lines and septic soak pits introducing nitrates and coliform contamination"
+      ],
+      "remedies": [
+        "Municipal aquifer protection zones restricting deep pumping and deep basement excavation within hiti recharge catchments",
+        "Community recharge wells (as demonstrated in Lalitpur's Alko Hiti revival) replenishing local shallow lenses"
+      ]
+    },
+    {
+      "id": "spout",
+      "order": 4,
+      "name": "Terracotta/Brick Conduit & Sunken Hiti Pit",
+      "nameNe": "ईंटा नली र गहिरो हिति (ढुङ्गेधारा) मकरमुख",
+      "newarTerm": "Hiti / Lwahã Hiti / Lu Hiti",
+      "engineering": "Because shallow groundwater lies meters below street level, builders excavated stepped sunken stone-and-brick pits (hiti-gāḥ) so gravity could deliver continuous year-round flow through carved stone or gilded-bronze Makara (mythical aquatic creature) spouts resting over Bhagiratha reliefs.",
+      "engineeringNe": "सडक सतहभन्दा तल खनिएको सिँढीयुक्त खाल्डोमा मकरमुखी ढुङ्गे वा सुनौला धारामार्फत निरन्तर गुरुत्वाकर्षण प्रवाह हुन्छ।",
+      "stewardship": "Maintained by neighbourhood tole committees and Guthis; Sithi Nakha rituals cleanse spouts, niches, and subterranean intake mouths ahead of the monsoon.",
+      "threats": [
+        "255 of 573 valley hitis are now seasonal, dry, or non-functional and 94 have vanished (KVWSMB 2019)",
+        "Road-raising projects burying stepped approaches and accelerating stormwater backflow",
+        "Theft of ancient carved Makara spouts and Licchavi-Malla niche sculptures"
+      ],
+      "remedies": [
+        "Archaeological tracing and restoration of severed brick conduits (e.g., Patan community initiatives)",
+        "Comprehensive inventorying (DANAM / Palika registers) and community-led guardianship of historic stone iconography"
+      ]
+    },
+    {
+      "id": "drain",
+      "order": 5,
+      "name": "Subsurface Drain & Adjacent Phalcha Commons",
+      "nameNe": "भूमिगत निकास र संलग्न फल्चा / पाटी",
+      "newarTerm": "Dhala & Phalcā / Pāti",
+      "engineering": "No drop was wasted: overflow from the sunken hiti pit exits through a grated stone drain (dhala) beneath the pavement into downstream ponds, laundry basins, or irrigated rice terraces, while an open arcaded timber-and-brick Phalcā pavilion overlooks the pit for rest, bhajan singing, and civic exchange.",
+      "engineeringNe": "हितिबाट बगेको अतिरिक्त पानी भूमिगत निकास हुँदै तलका पोखरी वा खेतमा पुग्छ; छेउको फल्चा सामाजिक विश्राम, भजन र सामुदायिक संवादको केन्द्र हो।",
+      "stewardship": "More than 400 phalcās/pātis are mapped across Lalitpur and Bhaktapur (~176 in Bhaktapur core alone), historically endowed with guthi land for roof and timber upkeep.",
+      "threats": [
+        "Blocked or severed subsurface drains causing sunken hiti pits to flood during heavy monsoon cloudbursts",
+        "Encroachment of public phalcās for commercial storefronts or demolition during road expansion",
+        "Loss of traditional guthi endowment revenues supporting routine timber and tile maintenance"
+      ],
+      "remedies": [
+        "Clearing and mapping historic subsurface outfall drains to restore monsoon drainage capacity",
+        "Municipal heritage bylaws protecting phalcās as open civic commons alongside living hiti courtyards"
+      ]
+    }
+  ],
+  "rajkuloNetworks": [
+    {
+      "id": "tikabhairab_patan",
+      "name": "Tikabhairab → Patan Rajkulo",
+      "nameNe": "टीकाभैरव → पाटन राजकुलो",
+      "intake": "Lele & Nallu River foothills (Tikabhairab, Lalitpur)",
+      "terminus": "Lagankhel Ponds (Saptapatal, Pimbahal) & Patan Hitis",
+      "approxLengthKm": 16,
+      "status": "Partially restored in rural upper reaches; heavily fragmented inside Ring Road urban zone",
+      "significance": "Backbone of Patan's renowned medieval hydraulic network feeding Lagankhel recharge basins and historic stone spouts."
+    },
+    {
+      "id": "bageshwori_bhaktapur",
+      "name": "Bageshwori → Bhaktapur Rajkulo",
+      "nameNe": "बागेश्वरी → भक्तपुर राजकुलो",
+      "intake": "Mahadev Khola / Bageshwori foothills (northeast Bhaktapur)",
+      "terminus": "Kamal Binayak, Siddha Pokhari, Bhaktapur Durbar & Lu Hiti",
+      "approxLengthKm": 6,
+      "status": "Intermittent; Bhaktapur Municipality & heritage groups actively restoring linked pokharis",
+      "significance": "Expanded under King Jitamitra Malla (17th c.) with inscribed stone charters prescribing community repair penalties and water equity."
+    },
+    {
+      "id": "budhanilkantha_kathmandu",
+      "name": "Budhanilkantha → Kathmandu Rajkulo",
+      "nameNe": "बूढानीलकण्ठ → काठमाडौं राजकुलो",
+      "intake": "Shivapuri southern foothills (Budhanilkantha)",
+      "terminus": "Maharajgunj, Rani Pokhari & Kathmandu urban aquifers",
+      "approxLengthKm": 11,
+      "status": "Severely disrupted by dense urbanization, road paving, and deep groundwater extraction",
+      "significance": "Historically linked northern foothill springs to Kathmandu core ponds and central valley recharge zones."
+    }
+  ],
+  "landmarkHitis": [
+    {
+      "id": "manga_hiti",
+      "name": "Manga Hiti",
+      "nameNe": "मङ्गः हिति (पाटन)",
+      "city": "Patan (Lalitpur)",
+      "district": "Lalitpur",
+      "province": "Bagmati",
+      "dateDisplay": "570 CE (Licchavi)",
+      "yearApprox": 570,
+      "patron": "Bharavi (Licchavi inscription dated Samvat 492 / 570 CE)",
+      "spouts": 3,
+      "status": "Actively Flowing",
+      "lat": 27.673,
+      "lon": 85.325,
+      "significance": "Oldest continuously operating stone water spout in Nepal, anchored directly north of Patan Durbar Square.",
+      "significanceNe": "नेपालको निरन्तर सञ्चालनमा रहेको सबैभन्दा पुरानो ढुङ्गेधारा (लिच्छविकालीन, सन् ५७०)।"
+    },
+    {
+      "id": "nagbahal_hiti",
+      "name": "Nagbahal Hiti",
+      "nameNe": "नागबहाल हिति (पाटन)",
+      "city": "Patan (Lalitpur)",
+      "district": "Lalitpur",
+      "province": "Bagmati",
+      "dateDisplay": "~8th century CE",
+      "yearApprox": 750,
+      "patron": "Late Licchavi / Transitional Period",
+      "spouts": 2,
+      "status": "Flowing / Managed",
+      "lat": 27.672,
+      "lon": 85.325,
+      "significance": "Ancient monastic-quarter hiti adjoining Nagbahal courtyard near Hiranya Varna Mahavihara, known for finely carved stone reliefs.",
+      "significanceNe": "हिरण्यवर्ण महाविहारनजिकैको प्राचीन विहार क्षेत्रको ऐतिहासिक ढुङ्गेधारा।"
+    },
+    {
+      "id": "thahiti",
+      "name": "Thahiti",
+      "nameNe": "थहिति (काठमाडौं)",
+      "city": "Kathmandu",
+      "district": "Kathmandu",
+      "province": "Bagmati",
+      "dateDisplay": "Pre-1207 CE (Stupa 1432 CE)",
+      "yearApprox": 1200,
+      "patron": "Early Medieval Newar Urban Commons (adjacent Dharmadhatu stupa dated 1432 CE)",
+      "spouts": 2,
+      "status": "Seasonal / Urban-Stressed",
+      "lat": 27.7125,
+      "lon": 85.309,
+      "significance": "Historic northern crossroads water commons on the trans-Himalayan trade spine connecting Thamel and Asan.",
+      "significanceNe": "काठमाडौंको उत्तरी व्यापारिक मार्गमा अवस्थित मध्यकालीन जल तथा सांस्कृतिक चोक।"
+    },
+    {
+      "id": "alko_hiti",
+      "name": "Alko Hiti",
+      "nameNe": "आल्को हिति (पाटन)",
+      "city": "Patan (Lalitpur)",
+      "district": "Lalitpur",
+      "province": "Bagmati",
+      "dateDisplay": "~1415 CE (Early Malla)",
+      "yearApprox": 1415,
+      "patron": "Early Malla Neighbourhood Commons",
+      "spouts": 5,
+      "status": "Actively Flowing (Community Revived)",
+      "lat": 27.674,
+      "lon": 85.328,
+      "significance": "Exemplar of modern community-led hiti revitalization using rainwater recharge pits, storage tanks, and local committee governance.",
+      "significanceNe": "वर्षाको पानी पुनर्भरण र सामुदायिक व्यवस्थापनमार्फत पुनर्जीवित पाटनको नमूना ढुङ्गेधारा।"
+    },
+    {
+      "id": "tusha_hiti",
+      "name": "Tusha Hiti (Sundari Chowk)",
+      "nameNe": "तुषा हिति (सुन्दरी चोक, पाटन दरबार)",
+      "city": "Patan Durbar Square",
+      "district": "Lalitpur",
+      "province": "Bagmati",
+      "dateDisplay": "17th century CE (c. 1647)",
+      "yearApprox": 1647,
+      "patron": "King Siddhinarasimha Malla",
+      "spouts": 1,
+      "status": "Conserved Royal Monument",
+      "lat": 27.672,
+      "lon": 85.325,
+      "significance": "Masterpiece of Newar sunken royal bath architecture ringed by 72 carved stone and metal miniature deity niches and twin stone serpents.",
+      "significanceNe": "राजा सिद्धिनरसिंह मल्लद्वारा निर्मित ७२ देवमूर्ति र नागशिल्पयुक्त राजकीय स्नानगृह।"
+    },
+    {
+      "id": "bhaktapur_lu_hiti",
+      "name": "Bhaktapur Lu Hiti (Golden Spout)",
+      "nameNe": "भक्तपुर लुँ हिति (सुनधारा)",
+      "city": "Bhaktapur Durbar Square",
+      "district": "Bhaktapur",
+      "province": "Bagmati",
+      "dateDisplay": "1678–1688 CE",
+      "yearApprox": 1683,
+      "patron": "King Jitamitra Malla",
+      "spouts": 1,
+      "status": "Conserved Royal Monument",
+      "lat": 27.6719,
+      "lon": 85.4281,
+      "significance": "Gilded copper royal spout inside Bhaktapur's Nag Pokhari / Mulchowk precinct historically supplied via the Bageshwori Rajkulo.",
+      "significanceNe": "राजा जितामित्र मल्लको पालामा बागेश्वरी राजकुलोसँग जोडिएको स्वर्णमकरयुक्त राजकीय धारा।"
+    },
+    {
+      "id": "kathmandu_sundhara",
+      "name": "Kathmandu Sundhara (Lu Hiti)",
+      "nameNe": "काठमाडौं सुनधारा (लुँ हिति)",
+      "city": "Sundhara, Kathmandu",
+      "district": "Kathmandu",
+      "province": "Bagmati",
+      "dateDisplay": "1825–1828 CE",
+      "yearApprox": 1828,
+      "patron": "Prime Minister Bhimsen Thapa / Queen Lalit Tripura Sundari",
+      "spouts": 5,
+      "status": "Dry / Severed by Deep Urban Basements",
+      "lat": 27.7005,
+      "lon": 85.3115,
+      "significance": "Monumental Shah-era gilded five-spout sunken complex beside Dharahara; emblematic cautionary case of severed historic underground conduits.",
+      "significanceNe": "भीमसेन थापाकालीन पाँच स्वर्णधारायुक्त ऐतिहासिक सम्पदा, जुन आधुनिक गहिरा भवन जगले अवरुद्ध भएको छ।"
+    }
+  ],
+  "urbanCommons": {
+    "phalchaMapping": {
+      "mappedCountDisplay": ">400",
+      "bhaktapurCoreCount": 176,
+      "scope": "Lalitpur & Bhaktapur historic towns",
+      "description": "Open arcaded public rest-pavilions (phalcā / pāti) paired with hitis, ponds, and crossroads as everyday civic, musical (dāphā bhajan), and traveler shelters.",
+      "descriptionNe": "हिति, पोखरी र चोकहरूसँग जोडिएका ४०० भन्दा बढी खुला पाटी/फल्चाहरू (भक्तपुर मूल सहरमै करिब १७६)।"
+    },
+    "locke1985Bahas": {
+      "author": "John K. Locke, S.J. (1985)",
+      "total": 363,
+      "breakdown": [
+        {
+          "city": "Patan (Lalitpur)",
+          "cityNe": "पाटन (ललितपुर)",
+          "count": 166,
+          "displayRange": "~166–167 (18 main Mahāvihāras + ~148 branch)",
+          "mainViharas": 18,
+          "branchViharas": 148
+        },
+        {
+          "city": "Kathmandu",
+          "cityNe": "काठमाडौं",
+          "count": 107,
+          "displayRange": "~106–107",
+          "mainViharas": 18,
+          "branchViharas": 89
+        },
+        {
+          "city": "Outlying Valley Towns",
+          "cityNe": "उपत्यकाका बाहिरी बस्तीहरू",
+          "count": 67,
+          "displayRange": "~67 (Kirtipur, Thimi, Sankhu, Panauti, Bungamati, etc.)",
+          "mainViharas": null,
+          "branchViharas": null
+        },
+        {
+          "city": "Bhaktapur",
+          "cityNe": "भक्तपुर",
+          "count": 23,
+          "displayRange": "~23",
+          "mainViharas": null,
+          "branchViharas": null
+        }
+      ]
+    },
+    "scholarshipNote": "Synthesizes Padma Sunder Joshi (Hiti Pranali, Publication Nepalaya, July 2022), Sushil Shrestha's hiti documentation, KVWSMB (2019), NGOFUWS 5-municipality survey, and John K. Locke (1985) monastic census."
+  }
+}

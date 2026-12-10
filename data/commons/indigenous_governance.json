@@ -1,0 +1,125 @@
+{
+  "metadata": {
+    "title": "Indigenous Heritage & Commons Governance Institutions of Nepal",
+    "institutionCount": 7,
+    "license": "CC-BY-4.0",
+    "note": "Customary and statutory institutions through which Nepal's communities steward monuments, water commons, forests, oral archives, and ritual cycles across all ecological belts."
+  },
+  "institutions": [
+    {
+      "id": "guthi",
+      "name": "Guthi System",
+      "nepali": "गुठी व्यवस्था",
+      "community": "Newar (Kathmandu Valley & historic trade towns) & Hill communities",
+      "provinces": ["Bagmati", "Gandaki", "Koshi", "Lumbini"],
+      "subTypes": [
+        "Raj Guthi (State-administered trusts)",
+        "Chhut Guthi (Semi-autonomous royal endowments)",
+        "Niji Guthi (Private / lineage trusts)",
+        "Si Guthi (Funeral & death-ritual mutual aid)",
+        "Sanah Guthi (Cremation & mourning brotherhoods)"
+      ],
+      "heritageRole": "Backbone of Kathmandu Valley living heritage since Licchavi inscriptions (5th c. CE): organizes and finances chariot festivals (Rato Machhindranath, Indra Jatra, Biska Jatra), daily temple liturgies, restoration of temples, sattals, and phalchas, and intergenerational transmission of Dapha/Dhimay music.",
+      "ecologicalRole": "Historically maintained Rajkulo foothill canals, Pokhari recharge ponds, and sunken Hiti stone spouts through annual Sithi Nakha communal cleaning rituals—sustaining urban shallow-aquifer hydrology for over a millennium.",
+      "legalStatus": "Partially nationalized under the Guthi Sansthan Act 1964 / 1976 (Raj Guthis); Niji, Si, and Sanah Guthis persist customarily. Historic June 2019 civic mobilization halted the proposed Guthi Bill to safeguard community land-and-ritual trusts.",
+      "legalCategory": "National Statutory & Customary"
+    },
+    {
+      "id": "nawa",
+      "name": "Nawa System (Shingi Nawa & Lhotok Nawa)",
+      "nepali": "नावा प्रणाली (सिङ्गी नावा र ल्होतोक नावा)",
+      "community": "Sherpa (Khumbu / Solukhumbu)",
+      "provinces": ["Koshi"],
+      "subTypes": [
+        "Shingi Nawa (Forest & sacred-grove guardians)",
+        "Lhotok Nawa / Osho Nawa (Transhumant grazing & crop wardens)"
+      ],
+      "heritageRole": "Rotational village-appointed elders safeguarding community harmony across sacred Beyul Khumbu settlements (Khumjung, Kunde, Pangboche, Phortse, Thame), coordinating Dumje/Mani Rimdu monastic festivals, trail stewardship, and Buddhist ethical norms.",
+      "ecologicalRole": "Enforces seasonal transhumant yak-grazing calendars (Di system), bans felling green timber in sacred village forests (Lu-shing), protects alpine wildlife, and stabilizes fragile glacial slopes inside Sagarmatha National Park (UNESCO WHS).",
+      "legalStatus": "Customary institution revitalized within Sagarmatha National Park Buffer Zone co-management after 1976 park establishment initially displaced traditional authority.",
+      "legalCategory": "Co-Management & Customary"
+    },
+    {
+      "id": "barghar",
+      "name": "Barghar / Badghar System",
+      "nepali": "बरघर / बडघर प्रणाली",
+      "community": "Tharu (Western & Far-Western Tarai)",
+      "provinces": ["Lumbini", "Sudurpashchim", "Karnali"],
+      "subTypes": [
+        "Barghar / Badghar / Mahatawa (Annually elected village head)",
+        "Guruwa (Traditional healer & village ritual priest)",
+        "Chaukidar (Community messenger & mobilization warden)",
+        "Kulo Chaudhari (Irrigation canal chief)"
+      ],
+      "heritageRole": "Elected democratically each year during the Maghi (Maghe Sankranti) village assembly (Khel); arbitrates community disputes, stewards village shrines (Bhuihyar Than), and coordinates Sakhiya, Maghauta, and Barkimar oral-epic festivals.",
+      "ecologicalRole": "Mobilizes collective maintenance (Begari / Desawar) of earthen river-diversion irrigation canals (Kulo), manages Tarai wetland fisheries, and ensures equitable water distribution across floodplain commons.",
+      "legalStatus": "Landmark statutory recognition: Barbardiya Municipality enacted the Badghar System Operation Act in January 2021—followed by Thakurbaba, Rajapur, and neighboring Tarai local levels—formally recognizing Barghar governance in municipal law.",
+      "legalCategory": "Municipal Statutory Act"
+    },
+    {
+      "id": "bheja",
+      "name": "Bheja System",
+      "nepali": "भेजा प्रणाली",
+      "community": "Magar (Western Mid-Hills: Palpa, Syangja, Myagdi, Baglung, Rolpa, Rukum)",
+      "provinces": ["Gandaki", "Lumbini", "Karnali"],
+      "subTypes": [
+        "Susupak Bheja (Ritual, welfare & solidarity assembly)",
+        "Bhume Puja Stewardship Committee (Earth-deity festival custodians)",
+        "Bheja Mukhiya / Convener (Rotational coordinator)"
+      ],
+      "heritageRole": "Multi-purpose Magar socio-religious institution organizing Bhume Puja (earth worship), Sorathi, Kaura, and Ghatu dance-dramas, ancestral shrine upkeep, and reciprocal household solidarity for weddings, funerals, and emergencies.",
+      "ecologicalRole": "Governs shared hill-slope fodder forests, spring-source protection, terrace footpath repairs, and cooperative grain/credit safety nets across rugged mid-hill watersheds.",
+      "legalStatus": "Customary community institution operating de facto alongside Community Forest User Groups (CFUGs) and Ward Committees without a dedicated federal statute.",
+      "legalCategory": "Customary (De Facto)"
+    },
+    {
+      "id": "mukhiya-ghempa",
+      "name": "Mukhiya / Ghempa System",
+      "nepali": "मुखिया / घेम्पा प्रणाली",
+      "community": "Thakali, Lowa (Upper Mustang), Baragaunle & Dolpo-pa",
+      "provinces": ["Gandaki", "Karnali"],
+      "subTypes": [
+        "Ghempa / Ghenpa (Elected Mustang / Lowa village chief)",
+        "Thirteen Mukhiya Council (Thak Khola / Panchgaon)",
+        "Chhowa / Mir (Executive deputies & dispute officers)"
+      ],
+      "heritageRole": "Administers walled trans-Himalayan settlements (Lo Manthang, Kagbeni, Marpha, Upper Dolpo), upholds traditional rammed-earth architectural rules, sponsors Tiji and Yartung monastic festivals, and resolves local civil disputes.",
+      "ecologicalRole": "Enforces strict glacial-meltwater irrigation rotations in arid rain-shadow valleys, protects high-altitude rangelands, and regulates seasonal firewood and medicinal-herb harvesting.",
+      "legalStatus": "Active customary authority operating in informal coordination with Mustang and Dolpa Rural Municipalities and Annapurna Conservation Area Project (ACAP); not codified in federal law.",
+      "legalCategory": "Customary (De Facto)"
+    },
+    {
+      "id": "kipat",
+      "name": "Kipat System (Historical Ancestral Commons)",
+      "nepali": "किपट प्रणाली (ऐतिहासिक भूमि व्यवस्था)",
+      "community": "Kirat (Limbu / Yakthung, Rai, Sunuwar, Yakkha) & select Tamang/Chepang lineages",
+      "provinces": ["Koshi", "Bagmati"],
+      "subTypes": [
+        "Subba / Amal (Limbuwan customary revenue & judicial authorities)",
+        "Jimmawal / Majhiya (Kirat & hill lineage stewards)",
+        "Thari / Rai (Local clan arbiters)"
+      ],
+      "heritageRole": "Historically fused ancestral territory (Limbuwan, Khambuwan) with Mundhum oral scripture, sacred peaks (Mukkumlung), clan burial groves, and Sakela/Chabrung liturgical cycles—embedding heritage directly into collective land tenure.",
+      "ecologicalRole": "Stewarded inalienable clan forests, headwater springs, and rotational mountain agriculture as collective ecological commons prior to privatization into taxable Raikar tenure.",
+      "legalStatus": "Historically abolished via the 1968 (2025 BS) Second Amendment to the Lands Act 1964 (2021 BS), which converted Kipat lands to Raikar; remains a living cultural-identity and indigenous land-rights discourse under ILO Convention 169.",
+      "legalCategory": "Historically Abolished (1968)"
+    },
+    {
+      "id": "choho-tamba",
+      "name": "Choho & Tamba Institutions",
+      "nepali": "चोहो र ताम्बा संस्था",
+      "community": "Tamang (Tamsaling / Central & Eastern Mid-Hills)",
+      "provinces": ["Bagmati", "Koshi", "Gandaki"],
+      "subTypes": [
+        "Choho (Customary village chief & community arbiter)",
+        "Tamba (Oral historian, genealogist & ceremonial philosopher)",
+        "4 Thims (Four pillars of Tamang customary jurisprudence)",
+        "Hwai (Oral historical, cosmological & ethical songs)"
+      ],
+      "heritageRole": "Sustains Tamang oral histories (Hwai), clan genealogies (Rui), the four Thims of customary justice, Damphu drumming, and Sonam Lhosar rites in dialogue with Lama and Bombo ritual specialists.",
+      "ecologicalRole": "Reinforces reverential stewardship of sacred peaks and lakes (Langtang, Gosaikunda, Sailung), community forest care, and reciprocal farming labor (Parma) across terraced hill villages.",
+      "legalStatus": "Customary institution without formal national legislation; actively documented and revitalized by Nepal Tamang Ghedung and several Bagmati palikas in local heritage education.",
+      "legalCategory": "Customary (De Facto)"
+    }
+  ]
+}

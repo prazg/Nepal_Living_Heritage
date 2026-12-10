@@ -1,0 +1,11 @@
+{
+  "name": "Dharohar Nepal · Nepal Living Heritage Observatory",
+  "short_name": "Dharohar Nepal",
+  "description": "Flagship open-access observatory of living cultural heritage inside Nepal across all 7 provinces, 77 districts, and 753 local levels.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8f4ec",
+  "theme_color": "#9e3528",
+  "lang": "en",
+  "categories": ["education", "culture", "reference", "travel"]
+}

@@ -1,0 +1,79 @@
+name: Weekly Heritage Open-API Snapshot Sync
+
+on:
+  schedule:
+    # Weekly on Sunday at 02:17 UTC (08:02 NPT)
+    - cron: "17 2 * * 0"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run sync pipelines in --dry-run mode without writing snapshots"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-heritage-data
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    name: Sync Wikidata, UNESCO & OSM Hiti Snapshots
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync Wikidata SPARQL Nepal Heritage
+        continue-on-error: true
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python scripts/sync_wikidata_heritage.py --dry-run
+          else
+            python scripts/sync_wikidata_heritage.py --limit 250
+          fi
+
+      - name: Sync UNESCO Open Data v2.1 Nepal WHS
+        continue-on-error: true
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python scripts/sync_unesco_nepal.py --dry-run
+          else
+            python scripts/sync_unesco_nepal.py
+          fi
+
+      - name: Sync OSM Overpass Nepal Hiti & Historic Layer
+        continue-on-error: true
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python scripts/sync_osm_hiti.py --dry-run
+          else
+            python scripts/sync_osm_hiti.py --limit 1500
+          fi
+
+      - name: Validate Updated Datasets
+        run: python scripts/validate.py
+
+      - name: Run Unit Tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Commit updated snapshots if changed
+        if: inputs.dry_run != true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/archives/live_wikidata_snapshot.json data/architecture/live_unesco_snapshot.json data/architecture/live_osm_hiti_snapshot.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): weekly open heritage API snapshot sync"
+            git push
+          else
+            echo "No snapshot changes to commit."
+          fi

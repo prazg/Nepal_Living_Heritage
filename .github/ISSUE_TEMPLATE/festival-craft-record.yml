@@ -1,0 +1,98 @@
+name: "Festival, Ritual & Living Craft Record (जात्रा, पर्व र शिल्प)"
+description: "Document local festivals (jatras/parvas), guthi lineages, traditional crafts (shilpa), or folk instrument (baja) ensembles."
+title: "[Living Heritage] "
+labels: ["citizen-science", "living-traditions"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Document Nepal's intangible living heritage across all 7 provinces: lunar/solar festivals (*Jatra*, *Sakela*, *Chhath*, *Gaura*, *Lhosar*, *Maghi*, *Yartung*), living craft workshops (*Paubha*, *Mithila art*, *Allo*, *Lokta*, *Lost-wax bronze*, *Thimi pottery*), and musical traditions (*Dapa*, *Panche Baja*, *Sarangi*, *Dhime*, *Tungna*).
+
+  - type: input
+    id: site_name
+    attributes:
+      label: Festival / Craft / Ensemble Name (EN & Local Script)
+      placeholder: "e.g., Rato Machhindranath Jatra / Thimi Prajapati Pottery"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Intangible Heritage Domain
+      options:
+        - "Festival / Jatra / Seasonal Ritual"
+        - "Traditional Craft (Shilpa)"
+        - "Traditional Music / Instrument (Baja)"
+        - "Guthi / Indigenous Commons Institution"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: province
+    attributes:
+      label: Province
+      options:
+        - Koshi
+        - Madhesh
+        - Bagmati
+        - Gandaki
+        - Lumbini
+        - Karnali
+        - Sudurpashchim
+    validations:
+      required: true
+
+  - type: input
+    id: district
+    attributes:
+      label: District
+      placeholder: "e.g., Bhaktapur / Dhanusha / Sankhuwasabha"
+    validations:
+      required: true
+
+  - type: input
+    id: palika
+    attributes:
+      label: Palika / Local Level & Community
+      placeholder: "e.g., Madhyapur Thimi Nagarpalika"
+    validations:
+      required: true
+
+  - type: input
+    id: coordinates
+    attributes:
+      label: Approximate Settlement Coordinates (WGS 84, optional)
+      placeholder: "e.g., 27.6795, 85.3870"
+
+  - type: input
+    id: observation_date
+    attributes:
+      label: Calendar Window (Nepal Sambat / Bikram Sambat / Tithi / Gregorian)
+      placeholder: "e.g., Bachhala–Tachhala (Baisakh–Jestha)"
+
+  - type: dropdown
+    id: condition
+    attributes:
+      label: Transmission Vitality
+      options:
+        - "Intact / Flowing"
+        - "Seasonal / Needs Repair"
+        - "Threatened / Encroached"
+        - "Lost / Empty Pedestal"
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Ritual / Craft Details, Guild / Guthi Stewardship & Sources
+      placeholder: "Describe practicing communities, intergenerational transmission challenges, raw materials or instruments used, and references (Music Museum of Nepal, EMKP, KU Music, etc.)."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Community Consent & Licensing
+      options:
+        - label: "I respect sacred/restricted ritual knowledge (do not disclose esoteric secrets) and release this public summary under CC-BY-4.0."
+          required: true

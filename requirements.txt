@@ -1,0 +1,4 @@
+# Dharohar Nepal · Nepal Living Heritage Observatory
+# Zero external Python dependencies required!
+# All heritage sync pipelines (scripts/sync_*.py), QA gates (scripts/validate.py),
+# and unit tests (tests/test_heritage.py) run strictly on Python 3.12+ standard library.
