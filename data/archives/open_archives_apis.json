@@ -36,7 +36,7 @@
       "name_ne": "नेपाल सम्पदा अभिलेखीकरण परियोजना (NHDP)",
       "category": "Monuments & Architecture",
       "institution": "Heidelberg University (HCTS) / Arcadia Fund",
-      "url": "https://www.hcts.uni-heidelberg.de/en/nhdp",
+      "url": "https://www.hcts.uni-heidelberg.de/en/research",
       "api_endpoint": null,
       "license": "CC BY-SA 4.0",
       "access_type": "Research Programme Portal",
@@ -406,7 +406,7 @@
       "access_type": "Browser CORS API",
       "cors_browser_ready": true,
       "coverage": "Encyclopedic abstracts, coordinates, and lead thumbnails for Nepalese monuments, festivals, scripts & languages",
-      "highlights": "Fast CDN-backed CORS `*` JSON summaries for instant contextual verification (e.g., Patan_Durbar_Square, Changu_Narayan, Lo_Manthang)."
+      "highlights": "Fast CDN-backed CORS `*` JSON summaries for instant contextual verification (e.g., Patan_Durbar_Square, Changu_Narayan_Temple, Boudha_Stupa)."
     },
     {
       "id": "wikimedia-commons-api",
@@ -443,7 +443,7 @@
       "category": "Open Heritage APIs & GIS",
       "institution": "The Metropolitan Museum of Art, New York",
       "url": "https://metmuseum.github.io/",
-      "api_endpoint": "https://collectionapi.metmuseum.org/public/collection/v1/search?q=Nepal",
+      "api_endpoint": "https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=Nepal",
       "license": "CC0 1.0 Public Domain",
       "access_type": "Browser CORS API",
       "cors_browser_ready": true,
@@ -462,7 +462,7 @@
       "access_type": "CI Batch API (ODbL)",
       "cors_browser_ready": false,
       "coverage": "Crowdsourced Nepal historic=*, heritage=*, amenity=drinking_water/hiti, temples, stupas & pokharis",
-      "highlights": "CI-recommended via scripts/sync_osm_hiti.py to respect Overpass rate limits while updating weekly spatial snapshots."
+      "highlights": "Queried once a week by scripts/sync_osm_hiti.py, never from visitors' browsers, to respect Overpass rate limits."
     },
     {
       "id": "hdx-ocha-codab",
@@ -499,7 +499,7 @@
       "category": "Open Heritage APIs & GIS",
       "institution": "Open Knowledge Nepal",
       "url": "https://opendatanepal.com/",
-      "api_endpoint": "https://opendatanepal.com/api/3/action/package_search?q=heritage",
+      "api_endpoint": "https://api.opendatanepal.com/api/3/action/package_search?q=heritage",
       "license": "CC BY 4.0 / Open Data",
       "access_type": "CKAN Data Catalogue",
       "cors_browser_ready": false,

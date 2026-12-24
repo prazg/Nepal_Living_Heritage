@@ -1,185 +1,167 @@
 #!/usr/bin/env python3
-"""
-Dharohar Nepal · OpenStreetMap Overpass Hiti & Historic Heritage Sync (Python 3.12 stdlib only)
+"""Weekly snapshot of hitis and historic sites mapped in OpenStreetMap (ODbL 1.0).
 
-Executes a bounded Overpass QL query for Nepal historic=*, heritage=*, and traditional
-Hiti / Dhunge Dhara water spout nodes & ways, validates all coordinates strictly inside
-Nepal's bounding box, and writes data/architecture/live_osm_hiti_snapshot.json.
+    python scripts/sync_osm_hiti.py [--dry-run]
 
-Recommended for scheduled GitHub Actions CI runs rather than direct browser polling
-so Overpass public servers remain unburdened.
-
-Usage:
-    python scripts/sync_osm_hiti.py --dry-run
-    python scripts/sync_osm_hiti.py --limit 1500
+Written to data/architecture/live_osm_hiti_snapshot.json. Run once a week in GitHub Actions
+so visitors' browsers never query the public Overpass servers. Those servers are often
+busy, so the request is split into small parts and several servers are tried for each. A part
+that fails keeps its records from the last time it worked, and the script then exits 1.
 """
 
 from __future__ import annotations
 
 import argparse
-import json
+import re
 import sys
-import urllib.error
-import urllib.parse
-import urllib.request
+import time
 from datetime import datetime, timezone
-from pathlib import Path
+from typing import Any
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_OUTPUT = REPO_ROOT / "data" / "architecture" / "live_osm_hiti_snapshot.json"
-OVERPASS_ENDPOINT = "https://overpass-api.de/api/interpreter"
-USER_AGENT = "DharoharNepalObservatory/1.0 (+https://github.com/prazg/Nepal_Living_Heritage)"
+from nepal_common import (
+    NEPAL_EAST, NEPAL_NORTH, NEPAL_SOUTH, NEPAL_WEST, REPO_ROOT, district_of, fetch_json, read_json,
+    write_if_changed,
+)
 
-NEPAL_LAT_MIN = 26.25
-NEPAL_LAT_MAX = 30.55
-NEPAL_LON_MIN = 79.95
-NEPAL_LON_MAX = 88.32
-DEFAULT_BBOX = "26.347,80.058,30.447,88.201"
+ENDPOINTS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+]
+ROUNDS = 4
+OUTPUT = REPO_ROOT / "data" / "architecture" / "live_osm_hiti_snapshot.json"
 
-
-def build_overpass_ql(bbox: str = DEFAULT_BBOX, timeout: int = 55) -> str:
-    """Build Overpass QL querying Nepal hiti/dhunge dhara, heritage=*, and historic=* elements."""
-    return f"""
-[out:json][timeout:{int(timeout)}];
-(
-  node["heritage"]({bbox});
-  way["heritage"]({bbox});
-  node["historic"~"monument|archaeological_site|palace|fort|ruins|wayside_shrine|memorial"]({bbox});
-  way["historic"~"monument|archaeological_site|palace|fort|ruins"]({bbox});
-  node["amenity"="drinking_water"]["name"~"hiti|dhara|हिति|धारा",i]({bbox});
-  way["amenity"="drinking_water"]["name"~"hiti|dhara|हिति|धारा",i]({bbox});
-  node["historic"~"hiti|dhunge_dhara|waterspout",i]({bbox});
-  node["water_source"~"dhunge_dhara|hiti",i]({bbox});
-);
-out center qt;
-""".strip()
-
-
-def is_inside_nepal(lat: float, lon: float) -> bool:
-    return NEPAL_LAT_MIN <= lat <= NEPAL_LAT_MAX and NEPAL_LON_MIN <= lon <= NEPAL_LON_MAX
+WATER_NAME = "hiti|dhunge ?dhara|dhara|हिति|हिटी|धारा|धारो"
+BOX = f"{NEPAL_SOUTH},{NEPAL_WEST},{NEPAL_NORTH},{NEPAL_EAST}"
+# One small query each. A busy server refuses one large query long before it refuses these,
+# and a refusal then costs one part, not the whole answer.
+PARTS = {
+    "named water taps and fountains": f'nwr["amenity"~"^(drinking_water|fountain|water_point)$"]["name"~"{WATER_NAME}",i]',
+    "named springs": f'nwr["natural"="spring"]["name"~"{WATER_NAME}",i]',
+    "hitis tagged historic": 'nwr["historic"~"^(hiti|dhunge_dhara|waterspout)$"]',
+    "listed heritage": 'nwr["heritage"]["name"]',
+    "historic sites": (
+        'nwr["historic"~"^(monument|archaeological_site|palace|castle|fort|ruins|temple|monastery|city_gate|building|manor)$"]'
+        '["name"]'
+    ),
+}
+_WATER = re.compile(WATER_NAME, re.IGNORECASE)
 
 
-def classify_element(tags: dict) -> str:
-    name = str(tags.get("name", "") or "").lower()
-    historic = str(tags.get("historic", "") or "").lower()
-    water_src = str(tags.get("water_source", "") or "").lower()
-    if (
-        "hiti" in name
-        or "dhara" in name
-        or "हिति" in name
-        or "धारा" in name
-        or historic in {"hiti", "dhunge_dhara", "waterspout"}
-        or water_src in {"hiti", "dhunge_dhara"}
-    ):
-        return "hiti_water"
-    if tags.get("heritage"):
-        return "heritage_designated"
-    return "historic_monument"
+def classify(tags: dict[str, str]) -> str:
+    is_water = tags.get("amenity") in {"drinking_water", "fountain", "water_point"} or tags.get("natural") == "spring"
+    names = " ".join(tags.get(k, "") for k in ("name", "name:en", "name:ne"))
+    if re.search("hiti|dhunge_dhara|waterspout", tags.get("historic", ""), re.IGNORECASE) or (is_water and _WATER.search(names)):
+        return "hiti"
+    return "heritage" if tags.get("heritage") else "historic"
 
 
-def fetch_overpass(ql: str, timeout: int = 60) -> dict:
-    payload = urllib.parse.urlencode({"data": ql}).encode("utf-8")
-    req = urllib.request.Request(
-        OVERPASS_ENDPOINT,
-        data=payload,
-        method="POST",
-        headers={
-            "Accept": "application/json",
-            "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
-            "User-Agent": USER_AGENT,
-        },
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+def build_query(part: str) -> str:
+    return f"[out:json][timeout:90][maxsize:268435456][bbox:{BOX}];{part};out center tags;"
 
 
-def normalize_elements(raw_json: dict, limit: int = 1500) -> tuple[list[dict], dict[str, int], int]:
-    elements = raw_json.get("elements", [])
-    records: list[dict] = []
-    counts = {"hiti_water": 0, "heritage_designated": 0, "historic_monument": 0}
-    dropped = 0
-    seen: set[str] = set()
-
-    for el in elements:
-        osm_key = f"{el.get('type', 'node')}/{el.get('id')}"
-        if osm_key in seen:
-            continue
-        seen.add(osm_key)
-
-        lat = el.get("lat")
-        lon = el.get("lon")
-        if (lat is None or lon is None) and isinstance(el.get("center"), dict):
-            lat = el["center"].get("lat")
-            lon = el["center"].get("lon")
-        if not isinstance(lat, (int, float)) or not isinstance(lon, (int, float)):
-            continue
-        if not is_inside_nepal(float(lat), float(lon)):
-            dropped += 1
-            continue
-
+def normalize(raw: dict[str, Any], part: str = "") -> tuple[list[dict[str, Any]], int]:
+    records, outside = {}, 0
+    for el in raw.get("elements", []):
         tags = el.get("tags") or {}
-        cat = classify_element(tags)
-        counts[cat] = counts.get(cat, 0) + 1
-        records.append({
-            "osm_id": osm_key,
-            "category": cat,
-            "name": tags.get("name:en") or tags.get("name") or f"Unnamed {cat}",
+        centre = el.get("center") or el
+        lat, lon = centre.get("lat"), centre.get("lon")
+        if lat is None or lon is None:
+            continue
+        place = district_of(lat, lon)
+        if place is None:
+            outside += 1
+            continue
+        osm_id = f"{el['type']}/{el['id']}"
+        records[osm_id] = {
+            "osm_id": osm_id,
+            "part": part,
+            "category": classify(tags),
+            "name": tags.get("name:en") or tags.get("name") or "Unnamed hiti",
             "name_ne": tags.get("name:ne") or None,
-            "historic": tags.get("historic") or None,
-            "heritage": tags.get("heritage") or None,
-            "wikidata": tags.get("wikidata") or None,
-            "lat": round(float(lat), 6),
-            "lon": round(float(lon), 6),
-        })
-        if len(records) >= limit:
-            break
+            "historic": tags.get("historic"),
+            "wikidata": tags.get("wikidata"),
+            "district": place[0],
+            "province": place[1],
+            "lat": round(float(lat), 5),
+            "lon": round(float(lon), 5),
+        }
+    return list(records.values()), outside
 
-    return records, counts, dropped
+
+def fetch(query: str) -> tuple[dict[str, Any], str]:
+    """Try each server in turn, a few rounds, waiting longer each time."""
+    errors = []
+    for attempt in range(ROUNDS):
+        for endpoint in ENDPOINTS:
+            try:
+                data = fetch_json(endpoint, form={"data": query}, timeout=120, tries=1)
+                if data.get("remark"):  # Overpass reports its own time-outs here, with a partial answer
+                    raise ValueError(data["remark"])
+                return data, endpoint
+            except (OSError, ValueError) as exc:
+                errors.append(f"{endpoint.split('/')[2]}: {exc}")
+        if attempt < ROUNDS - 1:
+            time.sleep(30 * (attempt + 1))
+    raise OSError("; ".join(errors[-len(ENDPOINTS):]))
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(
-        description="Sync Nepal Hiti and historic heritage features from OpenStreetMap Overpass API (ODbL)."
-    )
-    parser.add_argument("--bbox", default=DEFAULT_BBOX, help="Overpass south,west,north,east bbox")
-    parser.add_argument("--limit", type=int, default=1500, help="Maximum features to retain in snapshot")
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="Output JSON snapshot path")
-    parser.add_argument("--timeout", type=int, default=60, help="HTTP request timeout in seconds")
-    parser.add_argument("--dry-run", action="store_true", help="Print Overpass QL query without hitting Overpass API")
+    parser = argparse.ArgumentParser(description="Sync hitis and historic sites from OpenStreetMap (ODbL).")
+    parser.add_argument("--dry-run", action="store_true", help="Print the query without sending it")
     args = parser.parse_args(argv)
-
-    ql = build_overpass_ql(bbox=args.bbox, timeout=max(15, args.timeout - 5))
     if args.dry_run:
-        print(f"[DRY RUN] Overpass Endpoint: {OVERPASS_ENDPOINT}")
-        print(f"[DRY RUN] Target output: {args.output}")
-        print(f"[DRY RUN] BBox: {args.bbox}")
-        print("[DRY RUN] Overpass QL:\n" + ql)
+        print("[DRY RUN] Servers: " + ", ".join(ENDPOINTS))
+        for name, part in PARTS.items():
+            print(f"[DRY RUN] {name}: {build_query(part)}")
         return 0
 
-    try:
-        raw_json = fetch_overpass(ql, timeout=args.timeout)
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-        print(f"[ERROR] Failed to query Overpass API: {exc}", file=sys.stderr)
+    now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    previous = read_json(OUTPUT)
+    collected: dict[str, str] = dict((previous.get("metadata") or {}).get("parts_collected_utc") or {})
+    found: dict[str, dict[str, Any]] = {}
+    outside, failed = 0, []
+    for part, selector in PARTS.items():
+        try:
+            data, endpoint = fetch(build_query(selector))
+        except OSError as exc:
+            failed.append(part)
+            print(f"[ERROR] OpenStreetMap, {part}: {exc}", file=sys.stderr, flush=True)
+            rows = [r for r in previous.get("features", []) if r.get("part") == part]
+        else:
+            rows, dropped = normalize(data, part)
+            outside += dropped
+            collected[part] = now
+            print(f"{part}: {len(rows)} from {endpoint.split('/')[2]}", flush=True)
+        for row in rows:
+            found.setdefault(row["osm_id"], row)
+
+    if len(failed) == len(PARTS):
+        print("[ERROR] OpenStreetMap: nothing could be collected. The previous snapshot is unchanged.", file=sys.stderr)
         return 1
-
-    records, counts, dropped = normalize_elements(raw_json, limit=args.limit)
-    snapshot = {
-        "metadata": {
-            "source": "OpenStreetMap Contributors via Overpass API",
-            "endpoint": OVERPASS_ENDPOINT,
-            "license": "ODbL 1.0 (© OpenStreetMap contributors)",
-            "synced_at_utc": datetime.now(timezone.utc).isoformat(),
-            "record_count": len(records),
+    records = sorted(found.values(), key=lambda r: (r["category"], r["osm_id"]))
+    if len(records) < 50:
+        print(f"[ERROR] OpenStreetMap: only {len(records)} records, which looks wrong. Nothing written.", file=sys.stderr)
+        return 1
+    counts = {c: sum(r["category"] == c for r in records) for c in ("hiti", "heritage", "historic")}
+    write_if_changed(
+        OUTPUT,
+        {
+            "source": "OpenStreetMap contributors, via Overpass",
+            "source_url": "https://www.openstreetmap.org/copyright",
+            "license": "ODbL 1.0",
+            "synced_at_utc": min(collected.values()),  # the oldest part, so the age shown is honest
+            "parts_collected_utc": collected,
             "category_counts": counts,
-            "dropped_outside_nepal_bbox": dropped,
+            "dropped_outside_nepal": outside,
         },
-        "features": records,
-    }
-
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"[OK] Wrote {len(records)} OSM Nepal historic/hiti records to {args.output} ({counts}).")
-    return 0
+        "features",
+        records,
+    )
+    print(f"[OK] OpenStreetMap: {len(records)} sites {counts} ({outside} outside Nepal dropped).")
+    if failed:
+        print(f"[ERROR] OpenStreetMap: could not refresh {', '.join(failed)}.", file=sys.stderr)
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

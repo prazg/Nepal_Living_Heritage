@@ -46,7 +46,7 @@
       "sampleGlyphs": "𑀫 𑀦 𑀤 𑁂 𑀯 · 𑖦 𑖡 𑖟 𑖸 𑖪",
       "codepoints": "Transitional stone-carved ductus bridging Brāhmī and Siddhamātṛkā",
       "notes": "Distinctive box-headed and nail-headed epigraphic script of Changu Narayan (464 CE), Harigaon (606–608 CE), and Pashupati (733 CE). Direct paleographic bridge into medieval Bhujimol and Prachalit Nepal Lipi.",
-      "referenceUrl": "https://www.hadw-bw.de/en/research/research-center/documents-history-religion-and-law-pre-modern-nepal"
+      "referenceUrl": "https://nepalica.hadw-bw.de/nepal/"
     },
     {
       "id": "bhujimol",
@@ -74,13 +74,13 @@
       "activePeriod": "11th century CE – Present (living ceremonial & artistic script)",
       "regions": "Kathmandu Valley, Himalayan monasteries, Tibetan & East Asian Buddhist art",
       "languages": ["Nepal Bhasa", "Sanskrit", "Tibetan ritual mantras"],
-      "unicodeStatus": "Active UTC Pipeline (L2/23-028)",
+      "unicodeStatus": "Unencoded — preliminary proposal (L2/23-028)",
       "filterCategory": "pipeline",
-      "unicodeBlock": "Active UTC Pipeline — L2/23-028 (Nithya Ranjana SIL OFL Font)",
+      "unicodeBlock": "Unencoded — preliminary proposal L2/23-028",
       "sampleGlyphs": "रञ्जना · (Kūṭākṣara Monogram Tradition)",
-      "codepoints": "UTC Proposal L2/23-028 (Callijatra / Nepal Lipi Guthi / SEI); open-source Nithya Ranjana SIL OFL font",
+      "codepoints": "UTC document L2/23-028, a preliminary proposal by Anshuman Pandey; not yet encoded as of Unicode 18.0 (2026). The open-source Nithya Ranjana SIL OFL font is separate work by Callijatra",
       "notes": "Celebrated ceremonial script of gold-on-indigo Buddhist manuscripts, temple toraṇa monograms (kūṭākṣara), and Pratāp Malla's 1654 stone ('raṃja'). Widely practiced today through Callijatra workshops and the SIL OFL Nithya Ranjana typeface.",
-      "referenceUrl": "https://www.unicode.org/L2/L2023/23028-ranjana-script.pdf"
+      "referenceUrl": "https://www.unicode.org/L2/L2023/23028-ranjana.pdf"
     },
     {
       "id": "prachalit-newa",
@@ -146,7 +146,7 @@
       "filterCategory": "encoded",
       "unicodeBlock": "U+1900–U+194F (Limbu)",
       "sampleGlyphs": "ᤀ ᤁ ᤂ ᤰ ᤕᤠᤰᤌᤢᤱ",
-      "codepoints": "U+1900 (ᤀ), U+1901 (ᤁ KA), U+1902 (ᤂ KHA), U+1930 (ᤰ subjoined K)",
+      "codepoints": "U+1900 (ᤀ), U+1901 (ᤁ KA), U+1902 (ᤂ KHA), U+1930 (ᤰ final K)",
       "notes": "Living indigenous script used for Limbu mother-tongue education, Mundhum oral-liturgical documentation, and literature across Koshi Province; recommended alongside Maithili for Koshi provincial official status.",
       "referenceUrl": "https://www.unicode.org/charts/PDF/U1900.pdf"
     },

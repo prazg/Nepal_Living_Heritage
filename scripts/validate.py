@@ -11,21 +11,36 @@ Validates:
   4. NSO Census 2021 reconciliation: 6 language families sum exactly to 29,164,578 & 124 mother tongues.
   5. KVWSMB 2019 Hiti & Pokhari survey reconciliation: 224 + 255 + 94 == 573 hitis; 193 + 40 == 233 pokharis.
   6. Open Archives directory schema (>= 36 entries across 6 categories, unique IDs, https URLs).
-  7. All 10 ES modules under js/ exist and expose required browser-native exports.
+  7. ES modules under js/ exist and expose required browser-native exports.
   8. All 3 GitHub Actions workflows and 6 Citizen-Science Issue Forms exist and are non-empty.
+  9. Every point in a record that names a district lies in that district.
+ 10. Every repatriation case has a known status and at least one dated source.
+ 11. Links to the issue forms only use field ids and options that the form has.
+ 12. Weekly snapshots (when present) have the expected shape, and the offline file list in
+     sw.js matches the files the site loads.
 
 Usage:
     python scripts/validate.py
+    python scripts/validate.py --max-age-days 21
+
+With --max-age-days N it checks only how old each source's snapshot is, and exits 1 if any
+is older or missing. The weekly workflow runs this last, so that a dead source is noticed.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import re
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+import build_sw
+import sync_osm_hiti
+from nepal_common import district_of
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -65,6 +80,9 @@ REQUIRED_JS_EXPORTS: dict[str, list[str]] = {
         "renderHitiCrossSection",
         "renderCalendarMatrix",
     ],
+    "js/core/lunarCalendar.js": ["lunarDate", "nextLunarDate"],
+    "js/core/festivalCalendar.js": ["upcomingFestivals", "toIcs"],
+    "js/modules/openSites.js": ["renderOpenSites"],
     "js/modules/overview.js": ["renderOverviewHub"],
     "js/modules/architecture.js": ["renderArchitectureHub"],
     "js/modules/epigraphy.js": ["renderEpigraphyHub"],
@@ -87,6 +105,27 @@ REQUIRED_ISSUE_FORMS = [
     ".github/ISSUE_TEMPLATE/language-oral-record.yml",
     ".github/ISSUE_TEMPLATE/repatriation-pedestal-link.yml",
 ]
+
+SNAPSHOTS = {
+    "Wikidata": ("data/archives/live_wikidata_snapshot.json", "records", {"qid", "label", "district", "lat", "lon"}),
+    "UNESCO": ("data/architecture/live_unesco_snapshot.json", "properties", {"id_no", "name", "points"}),
+    "OpenStreetMap": ("data/architecture/live_osm_hiti_snapshot.json", "features", {"osm_id", "category", "name", "lat", "lon"}),
+}
+
+REPATRIATION_STATUSES = {
+    "Reinstalled In-Situ",
+    "Returned (Museum / Vihara)",
+    "With Community (Reinstatement Pending)",
+    "Pending / Active Campaign",
+}
+
+# Datasets whose records carry one district and one point, and are checked against each other.
+LOCATED_RECORDS = {
+    "data/architecture/monuments_unesco.json",
+    "data/architecture/hiti_water_commons.json",
+    "data/epigraphy/inscriptions.json",
+    "data/commons/repatriation_insitu.json",
+}
 
 REQUIRED_SHELL_FILES = [
     "index.html",
@@ -142,6 +181,111 @@ def _walk_object_coords(obj: Any, path_label: str, errors: list[str], checked: l
 
 def _reject_nan(constant: str) -> None:
     raise ValueError(f"Non-standard JSON constant not allowed: {constant}")
+
+
+def _district_name(value: str) -> str:
+    """First word of a district label, folding the spellings in use ('Kavre', 'Kabhrepalanchok')."""
+    name = re.split(r"[ (,/&]", value.strip().lower())[0]
+    return {"kavrepalanchok": "kavre", "kabhrepalanchok": "kavre", "kapilvastu": "kapilbastu", "makawanpur": "makwanpur"}.get(name, name)
+
+
+def check_districts(parsed: dict[str, Any]) -> tuple[int, list[str]]:
+    """Compare each record's stated district with the one its point falls in."""
+    checked, errors = 0, []
+
+    def walk(obj: Any, rel: str) -> None:
+        nonlocal checked
+        if isinstance(obj, list):
+            for item in obj:
+                walk(item, rel)
+        elif isinstance(obj, dict):
+            place = obj if "lat" in obj else obj.get("coordinates") if isinstance(obj.get("coordinates"), dict) else None
+            if isinstance(obj.get("district"), str) and place and isinstance(place.get("lat"), (int, float)):
+                found = district_of(place["lat"], place["lon"])
+                checked += 1
+                # "Palpa (Palpa-Gulmi-Syangja confluence)" is right in any district it names.
+                if not found or _district_name(found[0]) not in obj["district"].lower().replace("kabhre", "kavre").replace("kapilvastu", "kapilbastu"):
+                    errors.append(f"{rel}: {obj.get('id') or obj.get('name')} says {obj['district']} but its point is in {found}")
+            for value in obj.values():
+                walk(value, rel)
+
+    for rel in sorted(LOCATED_RECORDS):
+        walk(parsed.get(rel), rel)
+    return checked, errors
+
+
+def check_repatriation(ledger: dict[str, Any]) -> list[str]:
+    errors = []
+    for case in ledger.get("cases", []):
+        if case.get("status") not in REPATRIATION_STATUSES:
+            errors.append(f"repatriation {case.get('id')}: unknown status {case.get('status')!r}")
+        sources = case.get("sources") or []
+        if not sources or not all(str(s.get("url", "")).startswith("https://") and s.get("title") and s.get("date") for s in sources):
+            errors.append(f"repatriation {case.get('id')}: every case needs a source with title, https url and date")
+    return errors
+
+
+def form_fields(text: str) -> dict[str, list[str]]:
+    """{field id: its options, or []} for one GitHub issue form (no YAML library needed)."""
+    fields = {}
+    for block in re.split(r"\n\s*- type: ", text)[1:]:
+        field = re.search(r"^\s*id:\s*(\w+)", block, re.MULTILINE)
+        if field:
+            options = re.search(r"options:\n((?:\s+- (?!label:).*\n?)+)", block)
+            lines = options.group(1).strip().splitlines() if options else []
+            fields[field.group(1)] = [line.strip()[2:].strip("\"'") for line in lines]
+    return fields
+
+
+def check_issue_links(repo_root: Path) -> list[str]:
+    """GitHub silently drops a value whose field id or option the form does not have."""
+    errors = []
+    forms = {Path(rel).name: form_fields((repo_root / rel).read_text(encoding="utf-8")) for rel in REQUIRED_ISSUE_FORMS}
+    call = re.compile(r"generateGitHubIssueUrl\(\s*'([\w.-]+\.yml)',\s*(?:`[^`]*`|'[^']*'),?\s*(\{.*?\n?\s*\})?\s*\)", re.DOTALL)
+    for path in sorted((repo_root / "js").rglob("*.js")):
+        for form, params in call.findall(path.read_text(encoding="utf-8")):
+            if form not in forms:
+                errors.append(f"{path.name}: link to a form that does not exist: {form}")
+                continue
+            for key, literal in re.findall(r"(\w+):\s*(?:'([^']*)')?", params):
+                if key not in forms[form]:
+                    errors.append(f"{path.name}: {form} has no field {key!r}")
+                elif literal and forms[form][key] and literal not in forms[form][key]:
+                    errors.append(f"{path.name}: {form} field {key} has no option {literal!r}")
+    return errors
+
+
+def check_snapshots(parsed: dict[str, Any]) -> tuple[list[str], list[str]]:
+    present, errors = [], []
+    for name, (rel, key, required) in SNAPSHOTS.items():
+        if rel not in parsed:
+            continue
+        rows = parsed[rel].get(key) or []
+        when = (parsed[rel].get("metadata") or {}).get("synced_at_utc")
+        if not rows or not when:
+            errors.append(f"{rel}: no records or no collection time")
+        elif missing := [r for r in rows if not required <= set(r)]:
+            errors.append(f"{rel}: {len(missing)} records lack one of {sorted(required)}")
+        else:
+            present.append(f"{name} {len(rows)}")
+    return present, errors
+
+
+def stale_sources(repo_root: Path, max_age_days: float) -> list[str]:
+    now, late = datetime.now(timezone.utc), []
+    for name, (rel, _, _) in SNAPSHOTS.items():
+        path = repo_root / rel
+        if not path.is_file():
+            late.append(f"{name}: no snapshot has ever been collected")
+            continue
+        metadata = json.loads(path.read_text(encoding="utf-8"))["metadata"]
+        if missing := set(sync_osm_hiti.PARTS) - set(metadata.get("parts_collected_utc") or sync_osm_hiti.PARTS):
+            late.append(f"{name}: never collected {', '.join(sorted(missing))}")
+        when = datetime.fromisoformat(metadata["synced_at_utc"])
+        age = (now - when).total_seconds() / 86400
+        if age > max_age_days:
+            late.append(f"{name}: last collected {age:.0f} days ago ({when:%Y-%m-%d})")
+    return late
 
 
 def run_validation(repo_root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
@@ -322,10 +466,38 @@ def run_validation(repo_root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
         f"Verified {len(REQUIRED_WORKFLOWS)} GitHub workflows, {len(REQUIRED_ISSUE_FORMS)} Citizen-Science Issue Forms, and {len(REQUIRED_SHELL_FILES)} static shell files"
     )
 
+    # 9-12. Places, sources, issue links, snapshots and the offline list
+    checked, found = check_districts(parsed_cache)
+    errors += found
+    passed.append(f"Compared {checked} record positions with the district each record names")
+    ledger = parsed_cache.get("data/commons/repatriation_insitu.json", {})
+    errors += check_repatriation(ledger)
+    passed.append(f"Checked status and sources of {len(ledger.get('cases', []))} repatriation cases")
+    errors += check_issue_links(repo_root)
+    passed.append("Checked issue-form links against the fields each form has")
+    present, found = check_snapshots(parsed_cache)
+    errors += found
+    passed.append(f"Weekly snapshots: {', '.join(present) or 'none collected yet'}")
+    worker = (repo_root / "sw.js").read_text(encoding="utf-8")
+    if build_sw.render(worker, repo_root) != worker:
+        errors.append("sw.js: the offline file list is out of date. Run: python scripts/build_sw.py")
+    passed.append("Compared the offline file list in sw.js with the files on disk")
+
     return passed, errors
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Validate the Dharohar Nepal repository.")
+    parser.add_argument("--max-age-days", type=float, help="Only check that no source is older than this.")
+    args = parser.parse_args(argv)
+    if args.max_age_days is not None:
+        late = stale_sources(REPO_ROOT, args.max_age_days)
+        for line in late:
+            print(f"  [LATE] {line}", file=sys.stderr)
+        if not late:
+            print(f"Every source was collected within the last {args.max_age_days:g} days.")
+        return 1 if late else 0
+
     print("=== Dharohar Nepal · Living Heritage Observatory QA Gate ===")
     passed, errors = run_validation(REPO_ROOT)
     for msg in passed:

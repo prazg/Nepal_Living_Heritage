@@ -58,8 +58,8 @@
       "site": "Nigali Sagar Tank, Niglihawa",
       "district": "Kapilbastu",
       "province": "Lumbini",
-      "lat": 27.583,
-      "lon": 83.083,
+      "lat": 27.595,
+      "lon": 83.0958,
       "material": "Chunar sandstone pillar (two surviving fractured shafts)",
       "scripts": ["Mauryan Brāhmī", "Devanāgarī (1312 CE Ripu Malla graffito)"],
       "languages": ["Māgadhī Prakrit", "Sanskrit (later pilgrimage graffito)"],
@@ -69,7 +69,7 @@
       "significance": "Confirms Mauryan imperial veneration of previous Buddhas in the Kapilbastu sacred landscape. Notably also bears a 1312 CE (Śaka 1234) Buddhist pilgrimage inscription by Khasa Malla king Ripu Malla (\"Oṃ Maṇi Padme Hūṃ · Śrī Ripu Malla ciraṃ jayatu\").",
       "scholarlyNote": "Demonstrates over 1,500 years of continuous sacred memory linking Mauryan Tarai Buddhism and 14th-century Karnali Khasa Malla pilgrimage.",
       "archiveRef": "DoA Nepal · Kapilbastu Epigraphic Corpus",
-      "externalUrl": "https://whc.unesco.org/en/tentativelists/5256/"
+      "externalUrl": "https://en.wikipedia.org/wiki/Nigali_Sagar"
     },
     {
       "id": "gotihawa-ashoka-249bce",
@@ -96,7 +96,7 @@
       "significance": "Completes Nepal's Kapilbastu–Lumbini triad of Mauryan monolithic pillars. Joint IsIAO–DoA excavations (Giovanni Verardi) verified multi-phase brick stūpa construction reaching back to the 3rd century BCE around the intact lower pillar.",
       "scholarlyNote": "Even without its surviving upper edict face, petrographic match to Chunar sandstone, Mauryan mirror polish, and pilgrim accounts securely anchor Gotihawa to the c. 249 BCE imperial program.",
       "archiveRef": "IsIAO–DoA Excavations · Kapilbastu",
-      "externalUrl": "https://whc.unesco.org/en/tentativelists/5256/"
+      "externalUrl": "https://en.wikipedia.org/wiki/Gotihawa"
     },
     {
       "id": "changu-narayan-manadeva-464ce",
@@ -150,7 +150,7 @@
       "significance": "Extraordinary fiscal blueprint of early medieval Nepal. Documents balanced state patronage from Kailāsakūṭa-bhavana across Paśupati, Cāṅgunārāyaṇa, Gum-vihāra, Māna-vihāra, Śrīrāja-vihāra, and civic wards—emblematic of institutional religious pluralism.",
       "scholarlyNote": "Dated in the Mānadeva Saṃvat era (epoch 576 CE). Preserves over a dozen non-Sanskrit Valley place names and administrative offices vital for reconstructing early Kathmandu Valley urbanism.",
       "archiveRef": "Vajrācārya #71 & #77 · Documenta Nepalica",
-      "externalUrl": "https://www.hadw-bw.de/en/research/research-center/documents-history-religion-and-law-pre-modern-nepal"
+      "externalUrl": "https://nepalica.hadw-bw.de/nepal/"
     },
     {
       "id": "pashupati-jayadeva-733ce",
@@ -515,7 +515,7 @@
       "languages": ["Classical Nepal Bhasa", "Sanskrit"],
       "excerptOriginal": "𑐳𑐩𑑂𑐰𑐟 𑑘𑑒𑑒 · सिद्धाग्नि कोट्याहुति देवल प्रतिष्ठा",
       "excerptTranslit": "Saṃvat 822 · Siddhāgni Koṭyāhuti Devala Pratiṣṭhā",
-      "excerptTranslation": "Documents the day-by-day mobilization of timber, dachi-appa bricks, master woodcarvers, civic volunteer labor, and tantric consecration of Goddess Siddhilakṣmī's 30-meter five-storey temple in roughly seven months.",
+      "excerptTranslation": "Documents the day-by-day mobilization of timber, dachi-appa bricks, master woodcarvers, civic volunteer labor, and tantric consecration of Goddess Siddhilakṣmī's 33-meter five-storey temple in about six months.",
       "significance": "Unmatched construction archive in South Asian architectural history. Pairing the temple's dedication with the surviving Siddhāgni Koṭyāhuti Devala Pratiṣṭhā ledger reveals the material logistics and seismic craft that let Nyātapola survive the 1934 and 2015 earthquakes.",
       "scholarlyNote": "King Bhūpatīndra Malla personally carried bricks to rally Bhaktapur neighborhoods; microfilmed and catalogued via NGMCP.",
       "archiveRef": "NGMCP · Korn / Slusser · UNESCO WHC 121",

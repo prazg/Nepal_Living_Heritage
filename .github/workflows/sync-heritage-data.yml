@@ -2,22 +2,16 @@ name: Weekly Heritage Open-API Snapshot Sync
 
 on:
   schedule:
-    # Weekly on Sunday at 02:17 UTC (08:02 NPT)
+    # Weekly on Sunday at 02:17 UTC (08:02 in Nepal)
     - cron: "17 2 * * 0"
   workflow_dispatch:
-    inputs:
-      dry_run:
-        description: "Run sync pipelines in --dry-run mode without writing snapshots"
-        required: false
-        default: false
-        type: boolean
 
 permissions:
   contents: write
 
 concurrency:
   group: sync-heritage-data
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   sync:
@@ -32,48 +26,42 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Sync Wikidata SPARQL Nepal Heritage
+      # Each source is independent: when one fails, its previous snapshot stays in place and
+      # the others are still saved.
+      - name: Sync Wikidata heritage sites
         continue-on-error: true
-        run: |
-          if [ "${{ inputs.dry_run }}" = "true" ]; then
-            python scripts/sync_wikidata_heritage.py --dry-run
-          else
-            python scripts/sync_wikidata_heritage.py --limit 250
-          fi
+        run: python scripts/sync_wikidata_heritage.py
 
-      - name: Sync UNESCO Open Data v2.1 Nepal WHS
+      - name: Sync UNESCO World Heritage properties
         continue-on-error: true
-        run: |
-          if [ "${{ inputs.dry_run }}" = "true" ]; then
-            python scripts/sync_unesco_nepal.py --dry-run
-          else
-            python scripts/sync_unesco_nepal.py
-          fi
+        run: python scripts/sync_unesco_nepal.py
 
-      - name: Sync OSM Overpass Nepal Hiti & Historic Layer
+      - name: Sync OpenStreetMap hitis and historic sites
         continue-on-error: true
-        run: |
-          if [ "${{ inputs.dry_run }}" = "true" ]; then
-            python scripts/sync_osm_hiti.py --dry-run
-          else
-            python scripts/sync_osm_hiti.py --limit 1500
-          fi
+        run: python scripts/sync_osm_hiti.py
 
-      - name: Validate Updated Datasets
+      - name: Validate updated datasets
         run: python scripts/validate.py
 
-      - name: Run Unit Tests
+      - name: Run unit tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
 
-      - name: Commit updated snapshots if changed
-        if: inputs.dry_run != true
+      # Add the folders, not a list of files: "git add a b c" adds nothing at all when one of
+      # them does not exist, which is how the first two weekly runs lost their data.
+      - name: Commit and push updated snapshots
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/archives/live_wikidata_snapshot.json data/architecture/live_unesco_snapshot.json data/architecture/live_osm_hiti_snapshot.json 2>/dev/null || true
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(data): weekly open heritage API snapshot sync"
-            git push
-          else
+          git add data/archives/ data/architecture/
+          if git diff --cached --quiet; then
             echo "No snapshot changes to commit."
+          else
+            git commit -m "chore(data): weekly open heritage API snapshot sync"
+            git pull --rebase origin main
+            git push
           fi
+
+      # Last on purpose: this week's data is already saved. The steps above carry on past
+      # errors, so this is what tells you when a source has quietly stopped working.
+      - name: Fail if any source has been out of date for more than 3 weeks
+        run: python scripts/validate.py --max-age-days 21

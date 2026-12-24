@@ -5,7 +5,7 @@
  *   - renderCommonsHub(container, ctx)
  *
  * Sub-tabs (via ctx.subTab):
- *   1. repatriation (default) — In-Situ Repatriation Ledger (16 verified cases), Nepal_Heritage_Catalogue bridge,
+ *   1. repatriation (default) — In-Situ Repatriation Ledger (every case lists its sources), Nepal_Heritage_Catalogue bridge,
  *                               Live Art Institute of Chicago API Lookup (Taleju Necklace #130700),
  *                               Shrine Map, GitHub Issue pedestal link, CSV/JSON export
  *   2. governance             — 7 Indigenous Heritage & Commons Institutions (Guthi, Nawa, Barghar, Bheja,
@@ -24,23 +24,24 @@ import {
   downloadCSV,
   downloadJSON,
   generateGitHubIssueUrl,
+  toDevanagariDigits,
   fetchArticArtwork,
 } from '../core/heritageCore.js';
 import { createNepalMap } from '../core/mapEngine.js';
 import { renderStackedBar, renderBarChart } from '../core/charts.js';
 
 const SUBTABS = [
-  { id: 'repatriation', icon: '🪔', en: 'Repatriation & In-Situ Shrines (16)', ne: 'सम्पदा फिर्ता र मूल मन्दिर (१६)' },
+  { id: 'repatriation', icon: '🪔', en: 'Repatriation & In-Situ Shrines', ne: 'सम्पदा फिर्ता र मूल मन्दिर' },
   { id: 'governance', icon: '🏛', en: 'Indigenous Commons & Guthi (7)', ne: 'गुठी र आदिवासी संस्था (७)' },
   { id: 'sacred', icon: '⛰', en: 'Sacred Landscapes & Beyuls (14)', ne: 'पवित्र भू-दृश्य र बेयुल (१४)' },
 ];
 
-const REPAT_STATUSES = [
-  'All',
-  'Reinstalled In-Situ',
-  'Returned (Museum / Vihara)',
-  'Pending / Active Campaign',
-];
+const REPAT_STATUSES = {
+  'Reinstalled In-Situ': { color: '#1e5f4b', badge: 'badge-malachite', en: 'Back in place', ne: 'मूल स्थानमा पुनर्स्थापित' },
+  'With Community (Reinstatement Pending)': { color: '#a67212', badge: 'badge-gold', en: 'With its community', ne: 'समुदायलाई हस्तान्तरण' },
+  'Returned (Museum / Vihara)': { color: '#243c7a', badge: 'badge-lapis', en: 'Returned, held in Nepal', ne: 'नेपाल फिर्ता, संग्रहालयमा' },
+  'Pending / Active Campaign': { color: '#b8293d', badge: 'badge-vermilion', en: 'Not yet returned', ne: 'फिर्ता हुन बाँकी' },
+};
 
 const PROVINCES = ['All', 'Koshi', 'Madhesh', 'Bagmati', 'Gandaki', 'Lumbini', 'Karnali', 'Sudurpashchim'];
 
@@ -50,14 +51,10 @@ function normProv(p) {
 }
 
 function statusMeta(status) {
-  if (status === 'Reinstalled In-Situ') {
-    return { color: '#1e5f4b', badge: 'badge-malachite', shortNe: 'मूल स्थानमा पुनर्स्थापित' };
-  }
-  if (status === 'Pending / Active Campaign') {
-    return { color: '#b8293d', badge: 'badge-vermilion', shortNe: 'प्रतीक्षारत / सक्रिय अभियान' };
-  }
-  return { color: '#243c7a', badge: 'badge-lapis', shortNe: 'फिर्ता (संग्रहालय / विहार)' };
+  return REPAT_STATUSES[status] || REPAT_STATUSES['Returned (Museum / Vihara)'];
 }
+
+const statusLabel = (status) => t(statusMeta(status).en, statusMeta(status).ne);
 
 function legalBadgeClass(cat) {
   if (cat === 'Municipal Statutory Act') return 'badge-malachite';
@@ -158,19 +155,13 @@ async function renderRepatriationView(host, repatData) {
   let searchQuery = '';
   let selectedCaseId = cases[0] ? cases[0].id : null;
 
-  const countInSitu = cases.filter((c) => c.status === 'Reinstalled In-Situ').length;
-  const countReturned = cases.filter((c) => c.status === 'Returned (Museum / Vihara)').length;
-  const countPending = cases.filter((c) => c.status === 'Pending / Active Campaign').length;
+  const statusCount = (status) => cases.filter((c) => c.status === status).length;
+  const countInSitu = statusCount('Reinstalled In-Situ');
+  const countPending = statusCount('Pending / Active Campaign');
+  const totals = meta.totals || {};
+  const latestReturn = cases.find((c) => c.id === 'buddha-nhuchhe-bahal');
 
-  const pedestalIssueUrl = generateGitHubIssueUrl(
-    'repatriation-pedestal-link.yml',
-    'Link Empty Pedestal / In-Situ Shrine Provenance Record',
-    {
-      shrine: '',
-      municipality: '',
-      status: 'Pending / Active Campaign',
-    }
-  );
+  const pedestalIssueUrl = generateGitHubIssueUrl('repatriation-pedestal-link.yml', '[Pedestal Link] ');
 
   host.innerHTML = `
     <!-- Cross-Link Bridge Banner to Nepal_Heritage_Catalogue -->
@@ -180,7 +171,7 @@ async function renderRepatriationView(host, repatData) {
           <strong>${escapeHtml(t('Closing the Provenance Loop with Nepal Heritage Catalogue:', 'Nepal Heritage Catalogue सँग प्रमाण-शृङ्खला सेतु:'))}</strong>
           <div class="mt-1 text-sm">${escapeHtml(t(meta.bridgeNote || '', meta.bridgeNoteNe || meta.bridgeNote || ''))}</div>
         </div>
-        <div class="flex-row" style="flex-shrink:0">
+        <div class="flex-row">
           <a class="btn btn-gold btn-sm" href="${escapeHtml(ECOSYSTEM_LINKS.heritageCatalogue)}" target="_blank" rel="noopener">
             ${escapeHtml(t('Nepal Heritage Catalogue (Diaspora) ↗', 'प्रवासी कलाकृति सूची ↗'))}
           </a>
@@ -205,23 +196,23 @@ async function renderRepatriationView(host, repatData) {
     <div class="kpi-grid">
       <div class="kpi-card gold">
         <div class="kpi-label">${escapeHtml(t('Cumulative US → Nepal Returns', 'अमेरिकाबाट कुल फिर्ता'))}</div>
-        <div class="kpi-value">${escapeHtml(meta.cumulativeUsReturns || '120+')} ${escapeHtml(t('Artifacts', 'कलाकृति'))}</div>
-        <div class="kpi-note">${escapeHtml(t('Crossed 120+ after June 2026 Nrtyadevi & Padmapani handover', 'जुन २०२६ को नृत्यदेवी र पद्मपाणि फिर्तासँगै १२०+ पार'))}</div>
+        <div class="kpi-value">${formatNumber(totals.fromUnitedStates)} ${escapeHtml(t('objects', 'वस्तु'))}</div>
+        <div class="kpi-note">${escapeHtml(t(`${totals.fromAllCountries} from all countries, July 2026 ·`, `सबै देशबाट ${toDevanagariDigits(totals.fromAllCountries)}, जुलाई २०२६ ·`))} <a href="${escapeHtml(totals.sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(totals.sourceTitle)}</a></div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">${escapeHtml(t('Landmark Tracked Cases', 'प्रमुख अभिलेखित प्रकरण'))}</div>
+        <div class="kpi-label">${escapeHtml(t('Cases in This Ledger', 'यस अभिलेखका प्रकरण'))}</div>
         <div class="kpi-value">${formatNumber(cases.length)}</div>
         <div class="kpi-note">${escapeHtml(t('Anchored to original in-situ shrines inside Nepal', 'नेपालभित्रका मूल मन्दिर र विहारसँग जोडिएका'))}</div>
       </div>
       <div class="kpi-card malachite">
-        <div class="kpi-label">${escapeHtml(t('Reinstalled In-Situ', 'मूल स्थानमा पुनर्स्थापित'))}</div>
-        <div class="kpi-value">${formatNumber(countInSitu)} ${escapeHtml(t('Model Precedent', 'नमूना उपलब्धि'))}</div>
-        <div class="kpi-note">${escapeHtml(t('Vasudeva-Kamalaja, Patko Tole (Dec 4–5, 2021 · CCTV + sensors)', 'लक्ष्मी-नारायण, पट्को टोल (डिसेम्बर ४–५, २०२१)'))}</div>
+        <div class="kpi-label">${escapeHtml(t('Back in Their Original Place', 'मूल स्थानमा पुनर्स्थापित'))}</div>
+        <div class="kpi-value">${formatNumber(countInSitu)}</div>
+        <div class="kpi-note">${escapeHtml(t(`Most recent: ${latestReturn.artifact}, May 1, 2026`, `पछिल्लो: ${latestReturn.artifactNe}, २०८३ वैशाख १८`))}</div>
       </div>
       <div class="kpi-card vermilion">
         <div class="kpi-label">${escapeHtml(t('Pending / Active Campaigns', 'प्रतीक्षारत / सक्रिय अभियान'))}</div>
         <div class="kpi-value">${formatNumber(countPending)} ${escapeHtml(t('Unreturned', 'अझै फिर्ता बाँकी'))}</div>
-        <div class="kpi-note">${escapeHtml(t('Includes Taleju Necklace (AIC #130700) — PENDING as of 2026', 'तलेजु कण्ठहार (AIC #130700) सहित २०२६ सम्म प्रतीक्षारत'))}</div>
+        <div class="kpi-note">${escapeHtml(t('In Chicago, Paris and London, and one last seen at auction', 'शिकागो, पेरिस र लन्डनमा; एउटा लिलामीमा देखिएको'))}</div>
       </div>
     </div>
 
@@ -230,22 +221,22 @@ async function renderRepatriationView(host, repatData) {
       <div class="card-header">
         <div>
           <div class="flex-row mb-1">
-            <span class="badge badge-vermilion">${escapeHtml(t('PENDING / NOT YET RETURNED (as of 2026)', 'प्रतीक्षारत / फिर्ता हुन बाँकी (२०२६ सम्म)'))}</span>
-            <span class="badge badge-lapis">${escapeHtml(t('Live CORS Public API Verification', 'प्रत्यक्ष CORS सार्वजनिक API जाँच'))}</span>
+            <span class="badge badge-vermilion">${escapeHtml(t('Not returned as of October 2026', 'अक्टोबर २०२६ सम्म फिर्ता भएको छैन'))}</span>
+            <span class="badge badge-lapis">${escapeHtml(t("Live from the museum's API", 'संग्रहालयको API बाट प्रत्यक्ष'))}</span>
           </div>
-          <h2 class="card-title">${escapeHtml(t('Taleju Necklace Verification — Art Institute of Chicago (Object ID 130700)', 'तलेजु कण्ठहार प्रत्यक्ष जाँच — आर्ट इन्स्टिच्युट अफ शिकागो (#130700)'))}</h2>
+          <h2 class="card-title">${escapeHtml(t('Taleju Necklace at the Art Institute of Chicago (accession 2010.575)', 'तलेजु कण्ठहार — आर्ट इन्स्टिच्युट अफ शिकागो (२०१०.५७५)'))}</h2>
           <p class="card-subtitle">
             ${escapeHtml(
               t(
-                'Curated baseline: 17th-century royal necklace inscribed with King Pratapamalladeva’s dedication to Goddess Taleju Bhawani; stolen from Hanuman Dhoka Museum in 1976. Query the museum’s live public API below to inspect current catalogue status.',
-                'प्रमाणित अभिलेख: राजा प्रतापमल्लदेवको अभिलेखयुक्त १७औं शताब्दीको तलेजु कण्ठहार (१९७६ मा हनुमानढोका संग्रहालयबाट चोरिएको)। संग्रहालयको प्रत्यक्ष API मार्फत हालको स्थिति जाँच्नुहोस्।'
+                'Necklace of about 1650, inscribed by King Pratap Malla for the goddess Taleju. It was moved to the Hanuman Dhoka museum in 1970 and was missing by 1976. Look up the museum’s own record below, including the provenance it publishes.',
+                'प्रमाणित अभिलेख: राजा प्रतापमल्लदेवको अभिलेखयुक्त १७औं शताब्दीको तलेजु कण्ठहार (१९७६ सम्ममा हनुमानढोका संग्रहालयबाट हराएको)। संग्रहालयको आफ्नै अभिलेख तल हेर्नुहोस्।'
               )
             )}
           </p>
         </div>
         <div class="flex-row">
           <button type="button" class="btn btn-lapis" id="artic-lookup-btn">
-            🔎 ${escapeHtml(t('Live Art Institute of Chicago API Lookup (Taleju Necklace #130700)', 'प्रत्यक्ष AIC API जाँच (तलेजु कण्ठहार #130700)'))}
+            🔎 ${escapeHtml(t("Look up the museum's record", 'संग्रहालयको अभिलेख हेर्नुहोस्'))}
           </button>
           <a class="btn btn-sm" href="https://api.artic.edu/api/v1/artworks/130700/manifest.json" target="_blank" rel="noopener">
             IIIF Manifest ↗
@@ -259,7 +250,7 @@ async function renderRepatriationView(host, repatData) {
     <section class="card">
       <div class="card-header">
         <div>
-          <h2 class="card-title">${escapeHtml(t('In-Situ Shrine Map & 16-Case Provenance Ledger', 'मूल मन्दिर नक्सा र १६ प्रमुख प्रकरण अभिलेख'))}</h2>
+          <h2 class="card-title">${escapeHtml(t(`Shrine Map and ${cases.length}-Case Ledger`, `मूल मन्दिर नक्सा र ${toDevanagariDigits(cases.length)} प्रकरणको अभिलेख`))}</h2>
           <p class="card-subtitle">${escapeHtml(t('Filter by legal & community restitution status · Click any shrine marker or table row to inspect provenance details.', 'फिर्ता स्थितिअनुसार छान्नुहोस् · विवरण हेर्न नक्साको बिन्दु वा तालिकाको पङ्क्तिमा क्लिक गर्नुहोस्।'))}</p>
         </div>
         <div class="flex-row">
@@ -270,11 +261,11 @@ async function renderRepatriationView(host, repatData) {
 
       <div class="mb-2">
         ${renderStackedBar({
-          segments: [
-            { label: t('Reinstalled In-Situ', 'मूल स्थानमा स्थापित'), value: countInSitu, color: '#1e5f4b' },
-            { label: t('Returned (Museum / Vihara)', 'फिर्ता (संग्रहालय / विहार)'), value: countReturned, color: '#243c7a' },
-            { label: t('Pending / Active Campaign', 'प्रतीक्षारत अभियान'), value: countPending, color: '#b8293d' },
-          ],
+          segments: Object.entries(REPAT_STATUSES).map(([status, m]) => ({
+            label: t(m.en, m.ne),
+            value: statusCount(status),
+            color: m.color,
+          })),
           total: cases.length,
         })}
       </div>
@@ -314,8 +305,7 @@ async function renderRepatriationView(host, repatData) {
       articResult.innerHTML = `
         <div class="card" style="background:var(--surface-elevated);border:1px solid var(--lapis)">
           <div class="flex-between mb-1">
-            <span class="badge badge-lapis">${escapeHtml(t('Live API Response · api.artic.edu (CORS verified)', 'प्रत्यक्ष API नतिजा · api.artic.edu'))}</span>
-            <span class="badge badge-vermilion">${escapeHtml(t('Curated Scholarly Status: PENDING / NOT YET RETURNED (2026)', 'प्रमाणित स्थिति: २०२६ सम्म फिर्ता हुन बाँकी'))}</span>
+            <span class="badge badge-lapis">${escapeHtml(t(`From api.artic.edu · record updated ${String(d.updated_at || '').slice(0, 10)}`, `api.artic.edu बाट · अद्यावधिक ${String(d.updated_at || '').slice(0, 10)}`))}</span>
           </div>
           <div class="flex-row" style="align-items:flex-start;gap:1rem">
             ${
@@ -335,6 +325,11 @@ async function renderRepatriationView(host, repatData) {
               <div class="text-sm text-muted mt-1">
                 <strong>${escapeHtml(t('Credit Line:', 'संग्रह विवरण:'))}</strong> ${escapeHtml(d.credit_line || '—')}
               </div>
+              ${
+                d.provenance_text
+                  ? `<details class="text-sm mt-1"><summary>${escapeHtml(t('Provenance published by the museum', 'संग्रहालयले प्रकाशित गरेको स्वामित्व विवरण'))}</summary><p class="text-sm text-muted mt-1">${escapeHtml(d.provenance_text)}</p></details>`
+                  : ''
+              }
               <div class="text-sm mt-1">
                 <strong>${escapeHtml(t('Currently On View:', 'हाल प्रदर्शनीमा:'))}</strong>
                 <span class="badge ${d.is_on_view ? 'badge-gold' : 'badge-muted'}">${d.is_on_view ? escapeHtml(`Yes (${d.gallery_title || 'Gallery'})`) : escapeHtml('Not currently on view')}</span>
@@ -350,14 +345,14 @@ async function renderRepatriationView(host, repatData) {
     } catch (err) {
       articResult.innerHTML = `
         <div class="callout warn">
-          <strong>${escapeHtml(t('Live AIC API temporarily unreachable (offline or network block):', 'प्रत्यक्ष AIC API हाल सम्पर्कमा आएन:'))}</strong>
+          <strong>${escapeHtml(t('The museum’s API could not be reached:', 'संग्रहालयको API मा सम्पर्क हुन सकेन:'))}</strong>
           ${escapeHtml(err && err.message ? err.message : 'Network error')}.
           <br />
           <span class="text-xs">
             ${escapeHtml(
               t(
-                'Curated baseline remains verified: Object ID 130700 (Taleju Necklace, inscribed King Pratapamalladeva, stolen 1976 from Hanuman Dhoka Museum) is held at the Art Institute of Chicago and remains PENDING / NOT YET RETURNED as of 2026.',
-                'प्रमाणित अभिलेख कायम छ: राजा प्रतापमल्लदेवको अभिलेखयुक्त तलेजु कण्ठहार (AIC #130700, १९७६ मा हनुमानढोकाबाट चोरिएको) २०२६ सम्म फिर्ता हुन बाँकी छ।'
+                'When this page was last checked, in December 2026, the necklace was still at the Art Institute of Chicago.',
+                'डिसेम्बर २०२६ मा जाँच गर्दा कण्ठहार आर्ट इन्स्टिच्युट अफ शिकागोमै थियो।'
               )
             )}
           </span>
@@ -397,8 +392,8 @@ async function renderRepatriationView(host, repatData) {
         radius: isSel ? 7.5 : c.status === 'Pending / Active Campaign' ? 6 : 5,
         color: sm.color,
         label: c.artifact,
-        showLabel: isSel || c.id === 'akash-bhairav-masks-dolakha',
-        tooltipHtml: `<strong>${escapeHtml(c.artifact)}</strong><br><span style="color:${sm.color};font-weight:700">${escapeHtml(c.status)}</span><br><span style="color:var(--ink-muted)">${escapeHtml(c.originalShrine)} (${escapeHtml(c.stolenYear)})</span>`,
+        showLabel: isSel,
+        tooltipHtml: `<strong>${escapeHtml(c.artifact)}</strong><br><span style="color:${sm.color};font-weight:700">${escapeHtml(statusLabel(c.status))}</span><br><span style="color:var(--ink-muted)">${escapeHtml(c.originalShrine)} (${escapeHtml(c.stolenYear)})</span>`,
         onClick: () => {
           selectedCaseId = c.id;
           refreshRepatViews();
@@ -410,11 +405,10 @@ async function renderRepatriationView(host, repatData) {
   const repatMap = await createNepalMap(mapHost, {
     points: toMapPoints(cases),
     colorByDistrict: (p) => PROVINCE_COLORS[normProv(p.province)] || '#e7dfd3',
-    legend: [
-      { color: '#1e5f4b', label: t('Reinstalled In-Situ (1)', 'मूल स्थानमा स्थापित (१)') },
-      { color: '#243c7a', label: t('Returned — Museum / Vihara (12)', 'फिर्ता — संग्रहालय / विहार (१२)') },
-      { color: '#b8293d', label: t('Pending / Active Campaign (3)', 'प्रतीक्षारत / सक्रिय अभियान (३)') },
-    ],
+    legend: Object.entries(REPAT_STATUSES).map(([status, m]) => ({
+      color: m.color,
+      label: `${t(m.en, m.ne)} (${formatNumber(statusCount(status))})`,
+    })),
   });
 
   function renderCaseInspector(filtered) {
@@ -429,18 +423,19 @@ async function renderRepatriationView(host, repatData) {
     const sm = statusMeta(c.status);
     const caseIssueUrl = generateGitHubIssueUrl(
       'repatriation-pedestal-link.yml',
-      `Provenance Update: ${c.artifact}`,
+      `[Pedestal Link] ${c.artifact}`,
       {
-        artifact: c.artifact,
-        shrine: c.originalShrine,
-        status: c.status,
+        site_name: `${c.artifact} — ${c.originalShrine}`,
+        province: c.province,
+        district: c.district,
+        museum_ref: c.foreignHolder,
       }
     );
 
     inspectorHost.innerHTML = `
       <div class="card" style="height:100%;background:var(--surface-elevated);border-top:3px solid ${sm.color}">
         <div class="flex-between mb-1">
-          <span class="badge ${sm.badge}">${escapeHtml(t(c.status, sm.shortNe))}</span>
+          <span class="badge ${sm.badge}">${escapeHtml(statusLabel(c.status))}</span>
           <span class="text-xs font-mono text-muted">${Number(c.lat).toFixed(4)}°N, ${Number(c.lon).toFixed(4)}°E</span>
         </div>
         <h3 style="font-family:var(--font-display);font-size:1.12rem;margin-bottom:0.15rem">${escapeHtml(c.artifact)}</h3>
@@ -460,6 +455,14 @@ async function renderRepatriationView(host, repatData) {
           ${c.currentLocation ? ` · <span class="text-muted">${escapeHtml(c.currentLocation)}</span>` : ''}
         </div>
         <p class="text-sm mt-1">${escapeHtml(c.notes)}</p>
+        <div class="text-xs mt-1">
+          <strong>${escapeHtml(t('Sources:', 'स्रोत:'))}</strong>
+          <ul class="source-list">
+            ${(c.sources || [])
+              .map((s) => `<li><a href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.title)}</a> <span class="text-muted">(${escapeHtml(s.date)})</span></li>`)
+              .join('')}
+          </ul>
+        </div>
         <div class="flex-row mt-1">
           ${
             c.iiifManifest
@@ -510,7 +513,7 @@ async function renderRepatriationView(host, repatData) {
                     <td class="text-xs">${escapeHtml(c.stolenYear)}</td>
                     <td class="text-xs">${escapeHtml(c.foreignHolder)}</td>
                     <td class="text-xs">${escapeHtml(c.returnDate)}</td>
-                    <td><span class="badge ${sm.badge}">${escapeHtml(t(c.status, sm.shortNe))}</span></td>
+                    <td><span class="badge ${sm.badge}">${escapeHtml(statusLabel(c.status))}</span></td>
                   </tr>
                 `;
               })
@@ -529,11 +532,11 @@ async function renderRepatriationView(host, repatData) {
   }
 
   function refreshRepatViews() {
-    statusChipsHost.innerHTML = REPAT_STATUSES.map((st) => {
+    statusChipsHost.innerHTML = ['All', ...Object.keys(REPAT_STATUSES)].map((st) => {
       const cnt = st === 'All' ? cases.length : cases.filter((c) => c.status === st).length;
       return `
         <button type="button" class="chip${statusFilter === st ? ' active' : ''}" data-status="${escapeHtml(st)}">
-          ${escapeHtml(st)} (${cnt})
+          ${escapeHtml(st === 'All' ? t('All', 'सबै') : statusLabel(st))} (${formatNumber(cnt)})
         </button>
       `;
     }).join('');
@@ -557,7 +560,7 @@ async function renderRepatriationView(host, repatData) {
   });
 
   host.querySelector('#repat-csv-btn').addEventListener('click', () => {
-    const rows = getFilteredCases();
+    const rows = getFilteredCases().map((c) => ({ ...c, sources: (c.sources || []).map((s) => s.url) }));
     downloadCSV('dharohar_nepal_repatriation_insitu.csv', rows, [
       'id',
       'artifact',
@@ -574,6 +577,7 @@ async function renderRepatriationView(host, repatData) {
       'articId',
       'iiifManifest',
       'notes',
+      'sources',
     ]);
   });
 

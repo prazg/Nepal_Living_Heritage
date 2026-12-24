@@ -16,7 +16,7 @@
       "Department of Archaeology (DoA), Government of Nepal",
       "UNESCO World Heritage Centre (Ref. 121bis, Ref. 666, Decision 47 COM 8B.19)",
       "Nepal Heritage Documentation Project (DANAM, Heidelberg University)",
-      "Nepal Heritage Recovery Campaign (NHRC, Sacred Returns 2025–2026)"
+      "Nepal Heritage Recovery Campaign (NHRC)"
     ]
   },
   "milestones": [
@@ -177,8 +177,8 @@
       "lat": 27.6714,
       "lon": 85.4294,
       "color": "#9e3528",
-      "summary": "Raised in 1702 CE (NS 822) in five months under King Bhupatindra Malla for Goddess Siddhilakshmi, the 30-meter five-tier pagoda atop a five-stage stepped plinth survived both the 1934 (M8.0) and 2015 (Mw 7.8) earthquakes largely intact—a benchmark of symmetrical Himalayan seismic engineering.",
-      "summaryNe": "ई.सं. १७०२ (ने.सं. ८२२) मा राजा भूपतीन्द्र मल्लद्वारा निर्मित ३० मिटर अग्लो पाँचतले न्यातपोल मन्दिर १९९० र २०७२ सालका महाभूकम्पमा पनि सुरक्षित रहन सफल भूकम्पप्रतिरोधी नेपाली वास्तुकलाको उत्कृष्ट नमूना हो।",
+      "summary": "Raised in 1702 CE (NS 822) in about six months under King Bhupatindra Malla for Goddess Siddhilakshmi, the 33-meter five-tier pagoda atop a five-stage stepped plinth survived both the 1934 (M8.0) and 2015 (Mw 7.8) earthquakes largely intact—a benchmark of symmetrical Himalayan seismic engineering.",
+      "summaryNe": "ई.सं. १७०२ (ने.सं. ८२२) मा राजा भूपतीन्द्र मल्लद्वारा निर्मित ३३ मिटर अग्लो पाँचतले न्यातपोल मन्दिर १९९० र २०७२ सालका महाभूकम्पमा पनि सुरक्षित रहन सफल भूकम्पप्रतिरोधी नेपाली वास्तुकलाको उत्कृष्ट नमूना हो।",
       "targetHub": "architecture",
       "targetSub": "typology"
     },
@@ -231,8 +231,8 @@
       "lat": 28.2305,
       "lon": 84.7314,
       "color": "#b8293d",
-      "summary": "The April 25, 2015 Mw 7.8 Gorkha earthquake and May 12 Mw 7.3 aftershock damaged or collapsed 920 monuments across 31 districts, including Kasthamandap, Rani Pokhari, and Dharahara. A decade of community-led rebuilding revived traditional lime-brick mortar (surkhi), sal-timber craftsmanship, and open digital documentation such as DANAM.",
-      "summaryNe": "२०७२ वैशाख १२ (ई.सं. २०१५) को गोरखा भूकम्पले ३१ जिल्लाका ९२० सांस्कृतिक सम्पदामा क्षति पुर्‍यायो, जसपछिको पुनर्निर्माणले परम्परागत काष्ठकला, सुर्खी र समुदाय-नेतृत्वको संरक्षणलाई पुनर्जीवित गर्‍यो।",
+      "summary": "The April 25, 2015 Mw 7.8 Gorkha earthquake and May 12 Mw 7.3 aftershock damaged or collapsed 920 monuments across 32 districts, including Kasthamandap, Rani Pokhari, and Dharahara. A decade of community-led rebuilding revived traditional lime-brick mortar (surkhi), sal-timber craftsmanship, and open digital documentation such as DANAM.",
+      "summaryNe": "२०७२ वैशाख १२ (ई.सं. २०१५) को गोरखा भूकम्पले ३२ जिल्लाका ९२० सांस्कृतिक सम्पदामा क्षति पुर्‍यायो, जसपछिको पुनर्निर्माणले परम्परागत काष्ठकला, सुर्खी र समुदाय-नेतृत्वको संरक्षणलाई पुनर्जीवित गर्‍यो।",
       "targetHub": "architecture",
       "targetSub": "typology"
     },
@@ -249,7 +249,7 @@
       "lat": 27.6738,
       "lon": 85.3250,
       "color": "#a67212",
-      "summary": "Stolen in July 1984 and displayed on loan at the Dallas Museum of Art until relinquished in March 2021, the stone Vasudeva-Kamalaja (Laxmi-Narayan) deity was formally re-consecrated and reinstalled in-situ inside its original Patko Tole temple on December 4–5, 2021—protected by community CCTV and motion sensors—setting a global benchmark for returning living gods to active worship.",
+      "summary": "Stolen in July 1984 and displayed on loan at the Dallas Museum of Art until relinquished in March 2021, the stone Vasudeva-Kamalaja (Laxmi-Narayan) deity was formally re-consecrated and reinstalled in-situ inside its original Patko Tole temple on December 4–5, 2021—protected by community CCTV and motion sensors—an early example of a returned deity going back into active worship.",
       "summaryNe": "ई.सं. १९८४ जुलाईमा चोरिएर डलास म्युजियम अफ आर्टमा पुगेको वासुदेव-कमलजा (लक्ष्मी-नारायण) मूर्ति २०२१ डिसेम्बर ४–५ मा पाटन पट्को टोलको मूल मन्दिरमै सिसिटिभी र सेन्सर सुरक्षासहित पुनर्स्थापित गरियो।",
       "targetHub": "commons",
       "targetSub": "repatriation"
@@ -258,17 +258,17 @@
       "id": "repat-wave-2026ce",
       "yearSort": 2026,
       "yearLabel": "2023–2026",
-      "shortLabel": "120+ Returns",
-      "title": "Itumbaha Museum (Jul 2023), Thame GLOF (Aug 2024) & 120+ US Repatriations (Jun 2026)",
-      "titleNe": "इटुम्बहाल संग्रहालय (२०२३), थामे हिमताल विस्फोट (२०२४) र १२०+ सम्पदा फिर्ता (२०२६)",
+      "shortLabel": "127 US returns",
+      "title": "Itumbaha Museum (Jul 2023), Thame GLOF (Aug 2024) & 127 Returns from the US (Jul 2026)",
+      "titleNe": "इटुम्बहाल संग्रहालय (२०२३), थामे हिमताल विस्फोट (२०२४) र अमेरिकाबाट १२७ सम्पदा फिर्ता (२०२६)",
       "era": "Repatriation & Resilience",
       "location": "Kathmandu Valley & Khumbu (Thame)",
       "province": "Bagmati",
       "lat": 27.7052,
       "lon": 85.3090,
       "color": "#1e5f4b",
-      "summary": "A transformative chapter for Nepal's living heritage: Itumbaha opened Nepal's first public museum inside a living Newar vihara (July 29, 2023); the August 16, 2024 Thame glacial lake outburst flood (GLOF) underscored climate peril to high-Himalayan Sherpa monasteries; and with the March 2025 Sacred Returns and June 2026 Nrtyadevi/Padmapani handovers, US-to-Nepal repatriations crossed 120+ artifacts while campaigns for pending treasures like the Taleju Necklace (AIC #130700) continue.",
-      "summaryNe": "इटुम्बहालमा जीवन्त विहारभित्रको पहिलो सार्वजनिक संग्रहालय स्थापना (जुलाई २०२३), थामे हिमताल विस्फोट जोखिम (अगस्ट २०२४), र २०२६ जुनसम्म अमेरिकाबाट १२० भन्दा बढी मूर्त सम्पदा नेपाल फर्किएसँगै जीवन्त संरक्षणको नयाँ युग सुरु भएको छ।",
+      "summary": "A transformative chapter for Nepal's living heritage: Itumbaha opened Nepal's first public museum inside a living Newar vihara (July 29, 2023); the August 16, 2024 Thame glacial lake outburst flood (GLOF) underscored climate peril to high-Himalayan Sherpa monasteries; and by July 2026, 127 objects had been returned from the United States and 203 from all countries. More of them are now going back to their shrines, including the Kumari Ghar torana (November 2025) and the Nhuchhe Bahal Buddha (May 2026), while campaigns for the Taleju Necklace (AIC 130700) and others continue.",
+      "summaryNe": "इटुम्बहालमा जीवन्त विहारभित्रको पहिलो सार्वजनिक संग्रहालय स्थापना (जुलाई २०२३), थामे हिमताल विस्फोट जोखिम (अगस्ट २०२४), र २०२६ जुलाईसम्म अमेरिकाबाट १२७ वटा मूर्त सम्पदा नेपाल फर्किएसँगै जीवन्त संरक्षणको नयाँ युग सुरु भएको छ।",
       "targetHub": "commons",
       "targetSub": "repatriation"
     }

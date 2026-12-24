@@ -163,7 +163,7 @@
     "dateBs": "12 Baisakh 2072 BS",
     "magnitude": "Mw 7.8 (mainshock Apr 25) + Mw 7.3 Dolakha aftershock (May 12, 2015)",
     "totalDamaged": 920,
-    "affectedDistricts": 20,
+    "affectedDistricts": 32,
     "nraHandoverEnd2021": {
       "dateLabel": "End-2021 (NRA Handover to DoA)",
       "rebuiltCount": 500,
@@ -177,6 +177,15 @@
       "remainingApprox": 145,
       "percentApprox": 84.2,
       "note": "By mid-2024, DoA reported ~770–780+ monuments (>84% of the 920 damaged baseline) reconstructed, with remaining multi-year conservation focused on major palace courtyards, remote high-hill gombas, and intricate historic temples."
+    },
+    "doaProgressAug2026": {
+      "dateLabel": "August 2026 (Department of Archaeology)",
+      "rebuiltCount": 825,
+      "rebuiltDisplay": "825 rebuilt (89.7%)",
+      "remainingCount": 95,
+      "note": "The chief of the World Heritage Conservation Section at the Department of Archaeology said in August 2026 that 825 of the 920 damaged monuments had been reconstructed.",
+      "sourceTitle": "The Rising Nepal, August 16, 2026",
+      "sourceUrl": "https://risingnepaldaily.com/news/85077"
     },
     "milestones": [
       {
@@ -256,12 +265,12 @@
     "location": "Thame Village, Khumbu Pasang Lhamu Rural Municipality, Solukhumbu District, Koshi Province",
     "lat": 27.8315,
     "lon": 86.6478,
-    "mechanism": "Cascading Glacial Lake Outburst Flood (GLOF) triggered by breach of Upper and Lower Ngole Cho moraine/supraglacial lakes in the Thyanbo basin above Thame.",
-    "mechanismNe": "थ्यान्बो जलाधार क्षेत्रका माथिल्लो र तल्लो ङोले छो हिमतालहरू क्रमिक रूपमा फुट्दा थामे बस्तीमा विनाशकारी बाढी आएको।",
+    "mechanism": "A rock avalanche above a glacial lake set off a chain reaction between two lakes at the head of the Thame valley, releasing an estimated 459,000 cubic metres of water (ICIMOD study, October 2025).",
+    "mechanismNe": "हिमतालमाथिको चट्टान पहिरोले थामे उपत्यकाको शिरमा रहेका दुई तालमा शृङ्खलाबद्ध विस्फोट गराउँदा करिब ४ लाख ५९ हजार घनमिटर पानी बगेको (इसिमोड अध्ययन, अक्टोबर २०२५)।",
     "impacts": {
       "fatalities": 0,
       "displacedPeople": 135,
-      "homesImpactedDisplay": "7–20 homes (destroyed / severely damaged across municipal & ICIMOD assessments)",
+      "homesImpactedDisplay": "25 homes destroyed (ICIMOD study, 2025; first reports ranged from 7 to 20)",
       "lodgesImpacted": 5,
       "publicInfrastructure": [
         "1 community school (Shree Thame Basic School)",

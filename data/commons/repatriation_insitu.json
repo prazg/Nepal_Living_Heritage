@@ -1,16 +1,35 @@
 {
   "metadata": {
     "title": "Nepal In-Situ Repatriation & Living Shrine Provenance Ledger",
-    "lastVerified": "2026-06",
-    "cumulativeUsReturns": "120+",
-    "bridgeNote": "This in-situ ledger inside Dharohar Nepal closes the provenance loop with Nepal Heritage Catalogue (https://prazg.github.io/Nepal_Heritage_Catalogue/), which tracks Nepali cultural objects held in diaspora museums outside Nepal. Here, every stolen, returned, or pending deity is anchored back to its original shrine, empty pedestal, or community vihara inside Nepal—synthesizing public records from Nepal Heritage Recovery Campaign (NHRC, Sacred Returns March 2025), Lost Arts of Nepal, Department of Archaeology (DoA), National Museum Chhauni, Patan Museum, and Itumbaha Museum.",
+    "lastVerified": "2026-12-24",
+    "bridgeNote": "This in-situ ledger inside Dharohar Nepal closes the provenance loop with Nepal Heritage Catalogue (https://prazg.github.io/Nepal_Heritage_Catalogue/), which tracks Nepali cultural objects held in diaspora museums outside Nepal. Here, every stolen, returned, or pending deity is anchored back to its original shrine, empty pedestal, or community vihara inside Nepal—synthesizing public records from the Nepal Heritage Recovery Campaign (NHRC), Lost Arts of Nepal, Department of Archaeology (DoA), National Museum Chhauni, Patan Museum, and Itumbaha Museum.",
     "bridgeNoteNe": "धरोहर नेपालको यो मूल-स्थल (In-Situ) अभिलेखले विदेशका संग्रहालयमा रहेका नेपाली कलाकृति ट्र्याक गर्ने 'Nepal Heritage Catalogue' सँग प्रमाण-शृङ्खला जोड्छ। यसले प्रत्येक चोरिएको, फर्किएको वा प्रतीक्षारत मूर्तिलाई नेपालभित्रको मूल मन्दिर, खाली आसन वा जीवन्त विहारसँग जोड्दछ।",
     "partners": [
-      { "name": "Nepal Heritage Catalogue (Diaspora Counterpart)", "url": "https://prazg.github.io/Nepal_Heritage_Catalogue/" },
-      { "name": "Nepal Heritage Recovery Campaign (NHRC · Sacred Returns)", "url": "https://nepalheritagerecoverycampaign.org/" },
-      { "name": "Department of Archaeology (DoA), Nepal", "url": "https://doa.gov.np/" },
-      { "name": "Itumbaha Museum (Living Vihara Museum)", "url": "https://itumbahal.org/" }
-    ]
+      {
+        "name": "Nepal Heritage Catalogue (Diaspora Counterpart)",
+        "url": "https://prazg.github.io/Nepal_Heritage_Catalogue/"
+      },
+      {
+        "name": "Nepal Heritage Recovery Campaign (NHRC · Sacred Returns)",
+        "url": "https://nepalheritagerecoverycampaign.org/"
+      },
+      {
+        "name": "Department of Archaeology (DoA), Nepal",
+        "url": "https://doa.gov.np/"
+      },
+      {
+        "name": "Itumbaha Museum (Living Vihara Museum)",
+        "url": "https://itumbahal.org/"
+      }
+    ],
+    "totals": {
+      "fromUnitedStates": 127,
+      "fromAllCountries": 203,
+      "asOf": "2026-07",
+      "sourceTitle": "The Rising Nepal",
+      "sourceUrl": "https://risingnepaldaily.com/news/83079"
+    },
+    "method": "Each case lists the reports or museum records it was checked against. \"Reinstalled\" means a source says the object is back at its original site, including Itumbaha, where returned carvings are kept in the monastery's own museum. A case returned to Nepal but held by a museum or the Department of Archaeology is listed as returned, not reinstalled."
   },
   "cases": [
     {
@@ -22,7 +41,7 @@
       "district": "Lalitpur",
       "province": "Bagmati",
       "lat": 27.6738,
-      "lon": 85.3250,
+      "lon": 85.325,
       "stolenYear": "July 1984",
       "foreignHolder": "Dallas Museum of Art (long-term loan)",
       "returnDate": "Relinquished Mar 2021 · Reinstalled Dec 4–5, 2021",
@@ -30,7 +49,50 @@
       "status": "Reinstalled In-Situ",
       "articId": null,
       "iiifManifest": null,
-      "notes": "Photographed in-situ by Lain Singh Bangdel prior to its July 1984 theft; traced via Sotheby's (1990) to a long-term loan at the Dallas Museum of Art. Relinquished in March 2021 and formally re-consecrated and reinstalled into its original Patko Tole shrine on Dec 4–5, 2021 with community-backed CCTV and motion sensors—the flagship precedent for living-deity return."
+      "notes": "Photographed in its shrine by Lain Singh Bangdel before it was stolen in 1984; sold at Sotheby's in 1990 and then shown on long-term loan at the Dallas Museum of Art. Relinquished in March 2021 and put back on its original plinth in Patko Tole on December 4, 2021.",
+      "sources": [
+        {
+          "title": "Al Jazeera: stolen Nepali statue returns to its temple",
+          "url": "https://www.aljazeera.com/news/2021/12/4/stolen-nepali-statue-returns-to-its-temple-after-decades-in-us",
+          "date": "2021-12-04"
+        },
+        {
+          "title": "Nepal Heritage Recovery Campaign",
+          "url": "https://nepalheritagerecoverycampaign.org/laxmi-narayana/",
+          "date": "2021"
+        }
+      ]
+    },
+    {
+      "id": "uma-maheshwar-tangal-hiti",
+      "artifact": "Uma-Maheshwar (Tangal Hiti)",
+      "artifactNe": "उमा-महेश्वर (टंगल हिति)",
+      "era": "12th c. CE",
+      "originalShrine": "Tangal Hiti, Patan",
+      "district": "Lalitpur",
+      "province": "Bagmati",
+      "lat": 27.6701,
+      "lon": 85.3239,
+      "stolenYear": "By 1983",
+      "foreignHolder": "The Metropolitan Museum of Art, New York (donated 1983)",
+      "returnDate": "Returned 2018 · Reinstalled Feb 7, 2022",
+      "currentLocation": "Tangal Hiti, Patan",
+      "status": "Reinstalled In-Situ",
+      "articId": null,
+      "iiifManifest": null,
+      "notes": "12th-century stone stele taken from the Tangal Hiti water spout in Patan and given to The Met in 1983. The Met returned it in 2018. It went back to the spout on February 7, 2022, almost four years after it reached Nepal.",
+      "sources": [
+        {
+          "title": "The Kathmandu Post: Nepal's stolen Uma-Maheshvara statues",
+          "url": "https://kathmandupost.com/art-culture/2026/11/16/nepal-s-stolen-uma-maheshvara-statues-belong-back-in-their-shrines",
+          "date": "2026-11-16"
+        },
+        {
+          "title": "The Met: return of Nepalese sculptures",
+          "url": "https://www.metmuseum.org/press-releases/return-of-nepalese-sculptures-2018-news",
+          "date": "2018-03-05"
+        }
+      ]
     },
     {
       "id": "apsara-gandharva-itumbaha",
@@ -40,16 +102,59 @@
       "originalShrine": "Keshchandra Mahavihara (Itumbaha), Kathmandu",
       "district": "Kathmandu",
       "province": "Bagmati",
-      "lat": 27.7052,
-      "lon": 85.3090,
+      "lat": 27.7067,
+      "lon": 85.3083,
       "stolenYear": "1999",
       "foreignHolder": "Rubin Museum of Art, New York",
-      "returnDate": "January 2022",
-      "currentLocation": "Itumbaha Museum, Kathmandu (inaugurated July 29, 2023)",
-      "status": "Returned (Museum / Vihara)",
+      "returnDate": "Returned Jan 2022 · back at Itumbaha by Aug 2024",
+      "currentLocation": "Itumbaha, Kathmandu (Itumbaha Museum, opened July 29, 2023)",
+      "status": "Reinstalled In-Situ",
       "articId": null,
       "iiifManifest": null,
-      "notes": "14th-century carved wooden flying figure stolen from Itumbaha in 1999 and voluntarily deaccessioned by the Rubin Museum in January 2022. Its homecoming directly catalyzed the Itumbaha Museum—inaugurated July 29, 2023 as Nepal's first public museum inside a living Newar Buddhist vihara (itumbahal.org)."
+      "notes": "14th-century carved wooden flying figure stolen from Itumbaha in 1999 and given back by the Rubin Museum in January 2022. The National Museum lists it among the objects returned to their original place; it is now kept at Itumbaha itself, in the museum the community opened inside the monastery in July 2023.",
+      "sources": [
+        {
+          "title": "The Rising Nepal: National Museum's list of objects back in their original places",
+          "url": "https://risingnepaldaily.com/news/46990",
+          "date": "2024-08-07"
+        },
+        {
+          "title": "Tricycle: the Rubin Museum returned two carvings to Nepal",
+          "url": "https://tricycle.org/?p=67164",
+          "date": "2022"
+        }
+      ]
+    },
+    {
+      "id": "salabhanjika-strut-itumbaha",
+      "artifact": "Shalabhanjika Temple Strut",
+      "artifactNe": "शालभञ्जिका टुँडाल (इतुम्बहाल)",
+      "era": "13th c. CE",
+      "originalShrine": "Itumbaha, Kathmandu",
+      "district": "Kathmandu",
+      "province": "Bagmati",
+      "lat": 27.7067,
+      "lon": 85.3083,
+      "stolenYear": "1980s",
+      "foreignHolder": "The Metropolitan Museum of Art, New York (gift of 1991)",
+      "returnDate": "Returned Aug 2022 · back at Itumbaha by Aug 2024",
+      "currentLocation": "Itumbaha, Kathmandu",
+      "status": "Reinstalled In-Situ",
+      "articId": null,
+      "iiifManifest": null,
+      "notes": "13th-century carved wooden roof strut, just over 51 inches high. The Met traced it to Itumbaha through its own research and Mary Slusser's photographs, and delivered it to Nepal in August 2022. The National Museum lists it among the objects returned to their original place.",
+      "sources": [
+        {
+          "title": "The Rising Nepal: National Museum's list of objects back in their original places",
+          "url": "https://risingnepaldaily.com/news/46990",
+          "date": "2024-08-07"
+        },
+        {
+          "title": "The Met: return of sculpture to Nepal",
+          "url": "https://www.metmuseum.org/press-releases/return-of-sculpture-to-nepal-2022-news",
+          "date": "2022-08-15"
+        }
+      ]
     },
     {
       "id": "wooden-torana-yampi-bahi",
@@ -59,35 +164,240 @@
       "originalShrine": "Yampi Mahavihara (I-Bahi), Patan",
       "district": "Lalitpur",
       "province": "Bagmati",
-      "lat": 27.6715,
-      "lon": 85.3235,
+      "lat": 27.6768,
+      "lon": 85.3279,
       "stolenYear": "Late 20th c.",
       "foreignHolder": "Rubin Museum of Art, New York",
-      "returnDate": "January 2022",
-      "currentLocation": "Department of Archaeology / Patan Vihara stewardship",
-      "status": "Returned (Museum / Vihara)",
+      "returnDate": "Returned Jan 2022 · back at Yampi by Aug 2024",
+      "currentLocation": "Yampi Mahavihara (I-Bahi), Patan",
+      "status": "Reinstalled In-Situ",
       "articId": null,
       "iiifManifest": null,
-      "notes": "Finely carved 17th-century wooden tympanum (torana) originating from Yampi Mahavihara (I-Bahi) in Patan, returned by the Rubin Museum of Art in January 2022 alongside the Itumbaha Flying Gandharva after citizen provenance verification by Lost Arts of Nepal and NHRC."
+      "notes": "Part of a carved 17th-century wooden torana from Yampi Mahavihara (I-Bahi) in Patan. The Rubin Museum returned it in January 2022 after Lost Arts of Nepal matched it to photographs. The National Museum lists it among the objects returned to their original place.",
+      "sources": [
+        {
+          "title": "The Rising Nepal: National Museum's list of objects back in their original places",
+          "url": "https://risingnepaldaily.com/news/46990",
+          "date": "2024-08-07"
+        },
+        {
+          "title": "Tricycle: the Rubin Museum returned two carvings to Nepal",
+          "url": "https://tricycle.org/?p=67164",
+          "date": "2022"
+        }
+      ]
+    },
+    {
+      "id": "vajradhara-dolakha",
+      "artifact": "Vajradhara (Dolakha)",
+      "artifactNe": "वज्रधर (दोलखा)",
+      "era": "Not stated in the sources used",
+      "originalShrine": "Shrestha family house, Dolakha",
+      "district": "Dolakha",
+      "province": "Bagmati",
+      "lat": 27.677,
+      "lon": 86.0745,
+      "stolenYear": "Not stated in the sources used",
+      "foreignHolder": "Private collection, Hong Kong",
+      "returnDate": "Handed over May 2023 · back in Dolakha by Aug 2024",
+      "currentLocation": "Dolakha",
+      "status": "Reinstalled In-Situ",
+      "articId": null,
+      "iiifManifest": null,
+      "notes": "Identified in September 2022 when Lost Arts of Nepal matched a photograph of the deity in its Dolakha home to a piece in a Hong Kong collection. Handed to Nepal's consulate in Hong Kong in May 2023. The National Museum lists it among the objects returned to their original place.",
+      "sources": [
+        {
+          "title": "Hyperallergic: How a Stolen Nepali Statue Found Its Way Home",
+          "url": "https://hyperallergic.com/821240/how-stolen-nepali-statue-found-its-way-home/",
+          "date": "2023-05"
+        },
+        {
+          "title": "The Rising Nepal: National Museum's list of objects back in their original places",
+          "url": "https://risingnepaldaily.com/news/46990",
+          "date": "2024-08-07"
+        }
+      ]
+    },
+    {
+      "id": "basuki-nagaraja-naxal",
+      "artifact": "Basuki Nagaraja",
+      "artifactNe": "बासुकी नागराज (भगवान बहाल, नक्साल)",
+      "era": "10th–11th c. CE",
+      "originalShrine": "Sankar Kirti Mahavihara (Bhagwan Bahal), Naxal",
+      "district": "Kathmandu",
+      "province": "Bagmati",
+      "lat": 27.713,
+      "lon": 85.329,
+      "stolenYear": "About 1984",
+      "foreignHolder": "Marilynn B. Alsdorf Trust, USA",
+      "returnDate": "Returned May 24, 2022 · Reinstalled Aug 5, 2024",
+      "currentLocation": "Sankar Kirti Mahavihara, Naxal, Kathmandu",
+      "status": "Reinstalled In-Situ",
+      "articId": null,
+      "iiifManifest": null,
+      "notes": "Stolen about 40 years before its return from the Marilynn B. Alsdorf Trust in May 2022. It stayed at the National Museum for about two years, then was carried back to its monastery with music and put in its original place on August 5, 2024. The map position is approximate.",
+      "sources": [
+        {
+          "title": "The Rising Nepal: National Museum's list of objects back in their original places",
+          "url": "https://risingnepaldaily.com/news/46990",
+          "date": "2024-08-07"
+        }
+      ]
+    },
+    {
+      "id": "uma-maheshwar-chyasal",
+      "artifact": "Uma-Maheshwar (Chyasal)",
+      "artifactNe": "उमा-महेश्वर (च्यासल)",
+      "era": "1588 CE",
+      "originalShrine": "Chyasal Falcha, Patan",
+      "district": "Lalitpur",
+      "province": "Bagmati",
+      "lat": 27.6785,
+      "lon": 85.3329,
+      "stolenYear": "1970s–1980s (sources differ)",
+      "foreignHolder": "Brooklyn Museum, New York (held from 1991)",
+      "returnDate": "Returned Dec 2023 – Jan 2024 · since reinstalled",
+      "currentLocation": "Chyasal, Patan",
+      "status": "Reinstalled In-Situ",
+      "articId": null,
+      "iiifManifest": null,
+      "notes": "Statue of 1588, identified by Lost Arts of Nepal from a 1970 photograph. Handed over in New York on December 4, 2023 and received in Kathmandu on January 31, 2024. The Kathmandu Post reported in November 2026 that it is back at its shrine.",
+      "sources": [
+        {
+          "title": "The Kathmandu Post: Nepal's stolen Uma-Maheshvara statues",
+          "url": "https://kathmandupost.com/art-culture/2026/11/16/nepal-s-stolen-uma-maheshvara-statues-belong-back-in-their-shrines",
+          "date": "2026-11-16"
+        },
+        {
+          "title": "The Kathmandu Post: four stolen Nepali artefacts returned",
+          "url": "https://kathmandupost.com/national/2024/01/31/four-stolen-nepali-artefacts-returned-from-united-states",
+          "date": "2024-01-31"
+        }
+      ]
+    },
+    {
+      "id": "kumari-ghar-torana",
+      "artifact": "Kumari Ghar Torana",
+      "artifactNe": "कुमारी घरको तोरण",
+      "era": "17th–18th c. CE (Malla)",
+      "originalShrine": "Kumari Ghar, Basantapur, Kathmandu",
+      "district": "Kathmandu",
+      "province": "Bagmati",
+      "lat": 27.7038,
+      "lon": 85.3065,
+      "stolenYear": "About 1999",
+      "foreignHolder": "Barakat Gallery, London",
+      "returnDate": "Returned 2022 · Reinstalled Nov 21, 2025",
+      "currentLocation": "Kumari Ghar, Basantapur, Kathmandu",
+      "status": "Reinstalled In-Situ",
+      "articId": null,
+      "iiifManifest": null,
+      "notes": "Carved wooden window torana, 104.55 cm wide, stolen from the house of the living goddess in about 1999 and later found at the Barakat Gallery in London. Repatriated in 2022, kept at the National Museum, and put back above its window on November 21, 2025.",
+      "sources": [
+        {
+          "title": "The Rising Nepal: toran returned to Kumari Ghar",
+          "url": "https://risingnepaldaily.com/news/71556",
+          "date": "2025-11-23"
+        },
+        {
+          "title": "Kantipur: toran restored after 26 years",
+          "url": "https://ekantipur.com/national/2025/11/21/en/stolen-toran-restored-to-kumaris-home-after-26-years-32-33.html",
+          "date": "2025-11-21"
+        }
+      ]
+    },
+    {
+      "id": "buddha-nhuchhe-bahal",
+      "artifact": "Standing Stone Buddha (Nhuchhe Bahal)",
+      "artifactNe": "बुद्ध (न्हुछे बहाल)",
+      "era": "13th c. CE",
+      "originalShrine": "Nhuchhe Bahal (Vajradhatu Vihara), Om Bahal Tole, Kathmandu",
+      "district": "Kathmandu",
+      "province": "Bagmati",
+      "lat": 27.702,
+      "lon": 85.307,
+      "stolenYear": "1980s",
+      "foreignHolder": "Tibet House US, New York",
+      "returnDate": "Returned Feb 2022 · Reinstalled May 1, 2026",
+      "currentLocation": "Nhuchhe Bahal, Kathmandu",
+      "status": "Reinstalled In-Situ",
+      "articId": null,
+      "iiifManifest": null,
+      "notes": "13th-century Buddha stolen in the 1980s and later given to Tibet House US in New York. Returned in 2022, kept at the National Museum, and put back on its original stone plinth on Buddha Jayanti, May 1, 2026. The map position is approximate.",
+      "sources": [
+        {
+          "title": "Al Jazeera: Nepal celebrates return of stolen 13th-century Buddha",
+          "url": "https://www.aljazeera.com/news/2026/5/2/nepal-celebrates-return-of-stolen-13th-century-buddha-statue-from-new-york",
+          "date": "2026-05-02"
+        },
+        {
+          "title": "Ratopati: stone Buddha restored to its original seat",
+          "url": "https://english.ratopati.com/story/61171",
+          "date": "2026-05"
+        }
+      ]
+    },
+    {
+      "id": "akash-bhairav-masks-dolakha",
+      "artifact": "Pair of Bhairava Masks (Akash Bhairav)",
+      "artifactNe": "भैरव मुकुण्डो जोडी (आकाश भैरव, दोलखा)",
+      "era": "16th c. CE (Malla)",
+      "originalShrine": "Ancestral house of the Nakchhe Pradhan family, Dolakha",
+      "district": "Dolakha",
+      "province": "Bagmati",
+      "lat": 27.677,
+      "lon": 86.0745,
+      "stolenYear": "March 1994 (Nepali reports date the second mask to March 1995)",
+      "foreignHolder": "Split: Rubin Museum of Art & Dallas Museum of Art (Manhattan DA)",
+      "returnDate": "Returned Dec 4, 2023 · Handed to the community June 17, 2026",
+      "currentLocation": "With the Dolakha community, for reinstatement",
+      "status": "With Community (Reinstatement Pending)",
+      "articId": null,
+      "iiifManifest": null,
+      "notes": "Pair of 16th-century gilt-copper masks stolen from a family house in Dolakha. They reached the Rubin Museum and the Dallas Museum of Art, and were returned through the Manhattan District Attorney on December 4, 2023. After two and a half years at the National Museum they were handed to the Dolakha community on June 17, 2026, to be put back in their original place.",
+      "sources": [
+        {
+          "title": "Khabarhub: stolen Akash Bhairav masks return to Dolakha community",
+          "url": "https://english.khabarhub.com/2026/18/554458/",
+          "date": "2026-06-18"
+        },
+        {
+          "title": "Rubin Museum: returns a Bhairava mask to Nepal",
+          "url": "https://rubinmuseum.org/the-rubin-returns-a-circa-16th-century-mask-of-the-deity-bhairava-to-nepal/",
+          "date": "2023-12-04"
+        }
+      ]
     },
     {
       "id": "chaturmukha-shivalinga-pashupati",
       "artifact": "Chaturmukha Shivalinga",
       "artifactNe": "चतुर्मुख शिवलिङ्ग (पशुपतिनाथ)",
-      "era": "10th c. CE (Transitional)",
+      "era": "Dating differs by source (Licchavi era to 13th c.)",
       "originalShrine": "Pashupatinath Sacred Precinct, Kathmandu",
       "district": "Kathmandu",
       "province": "Bagmati",
       "lat": 27.7104,
       "lon": 85.3487,
-      "stolenYear": "1984",
+      "stolenYear": "Not made public",
       "foreignHolder": "Art Institute of Chicago / Alsdorf Collection",
       "returnDate": "April 2021",
       "currentLocation": "National Museum of Nepal, Chhauni, Kathmandu",
       "status": "Returned (Museum / Vihara)",
       "articId": null,
       "iiifManifest": null,
-      "notes": "Stone four-faced Shivalinga stolen from Pashupatinath in 1984 and later held in the Alsdorf Collection at the Art Institute of Chicago; repatriated in April 2021 and safeguarded at the National Museum, Chhauni."
+      "notes": "Stone four-faced Shivalinga from the Alsdorf Collection at the Art Institute of Chicago, returned in April 2021 and kept at the National Museum. The museum did not say publicly when or where it was stolen; Nepali reports place it at Pashupatinath.",
+      "sources": [
+        {
+          "title": "ARCA Art Crime Blog: restitution announcements",
+          "url": "https://art-crime.blogspot.com/2021/04/restitution-announcements-sometimes.html",
+          "date": "2021-04-21"
+        },
+        {
+          "title": "Nepali Times: how Nepali antiquities got to a Chicago museum",
+          "url": "https://nepalitimes.com/here-now/how-nepali-antiquities-got-to-chicago-museum",
+          "date": "2021"
+        }
+      ]
     },
     {
       "id": "uma-maheshwar-gahiti",
@@ -98,7 +408,7 @@
       "district": "Lalitpur",
       "province": "Bagmati",
       "lat": 27.6745,
-      "lon": 85.3220,
+      "lon": 85.322,
       "stolenYear": "Mid-1960s",
       "foreignHolder": "Denver Art Museum",
       "returnDate": "September 2021",
@@ -106,7 +416,14 @@
       "status": "Returned (Museum / Vihara)",
       "articId": null,
       "iiifManifest": null,
-      "notes": "10th-century stone Uma-Maheshwar stele removed from Patan's historic Gahiti sunken water spout in the mid-1960s. Repatriated by the Denver Art Museum in September 2021 and transferred into DoA custody at the National Museum, Chhauni."
+      "notes": "10th-century stone stele taken from Gahiti in Patan in the mid-1960s. It reached the Denver Art Museum on loan in the 1970s and as a gift in 1980. The museum returned it in September 2021, and it is kept at the National Museum.",
+      "sources": [
+        {
+          "title": "The Kathmandu Post: Nepal's stolen Uma-Maheshvara statues",
+          "url": "https://kathmandupost.com/art-culture/2026/11/16/nepal-s-stolen-uma-maheshvara-statues-belong-back-in-their-shrines",
+          "date": "2026-11-16"
+        }
+      ]
     },
     {
       "id": "uma-maheshwar-dhulikhel",
@@ -120,107 +437,133 @@
       "lon": 85.5519,
       "stolenYear": "1982",
       "foreignHolder": "Museum für Indische Kunst, Berlin",
-      "returnDate": "2000",
+      "returnDate": "August 28, 2000",
       "currentLocation": "Patan Museum, Lalitpur",
       "status": "Returned (Museum / Vihara)",
       "articId": null,
       "iiifManifest": null,
-      "notes": "Pioneering European restitution: stolen from Wotol, Dhulikhel in 1982, matched against archival field photographs in Berlin's Museum für Indische Kunst, and returned in 2000 for public exhibition and conservation at Patan Museum."
+      "notes": "Stolen from Wotol in Dhulikhel in 1982 and bought by Berlin's Museum für Indische Kunst in 1985. Returned on August 28, 2000. The shrine was judged too insecure, so the original is in the Patan Museum while a replica receives daily worship.",
+      "sources": [
+        {
+          "title": "The Kathmandu Post: Nepal's stolen Uma-Maheshvara statues",
+          "url": "https://kathmandupost.com/art-culture/2026/11/16/nepal-s-stolen-uma-maheshvara-statues-belong-back-in-their-shrines",
+          "date": "2026-11-16"
+        }
+      ]
     },
     {
-      "id": "standing-buddha-uma-maheshwar-yatkha",
-      "artifact": "Standing Buddha & Uma-Maheshwar",
-      "artifactNe": "स्थानक बुद्ध र उमा-महेश्वर (यट्खा टोल)",
-      "era": "11th–12th c. CE",
-      "originalShrine": "Yatkha Tole, Kathmandu",
+      "id": "standing-buddha-yatkha",
+      "artifact": "Standing Buddha (Yatkha Tole)",
+      "artifactNe": "स्थानक बुद्ध (यट्खा टोल)",
+      "era": "10th c. CE",
+      "originalShrine": "Memorial stupa at Yatkha Tole, Kathmandu",
       "district": "Kathmandu",
       "province": "Bagmati",
-      "lat": 27.7060,
-      "lon": 85.3080,
-      "stolenYear": "1980s",
-      "foreignHolder": "The Metropolitan Museum of Art, New York",
+      "lat": 27.7061,
+      "lon": 85.3068,
+      "stolenYear": "By 1989 (listed in Bangdel, Stolen Images of Nepal)",
+      "foreignHolder": "The Metropolitan Museum of Art, New York (donated 2015)",
       "returnDate": "2018",
       "currentLocation": "National Museum of Nepal, Chhauni",
       "status": "Returned (Museum / Vihara)",
       "articId": null,
       "iiifManifest": null,
-      "notes": "Watershed 2018 voluntary return by The Metropolitan Museum of Art after independent provenance scholars matched the 11th-century Standing Buddha and 12th-century Uma-Maheshwar reliefs to documented 1980s thefts in Kathmandu."
+      "notes": "10th-century stone Buddha from a memorial stupa at Yatkha Tole, listed as stolen in Lain Singh Bangdel's 1989 book. The Met returned it in 2018, together with the Uma-Maheshwar now back at Tangal Hiti in Patan.",
+      "sources": [
+        {
+          "title": "The Met: return of Nepalese sculptures",
+          "url": "https://www.metmuseum.org/press-releases/return-of-nepalese-sculptures-2018-news",
+          "date": "2018-03-05"
+        }
+      ]
     },
     {
-      "id": "shiva-kankeshwari-shalabhanjika",
-      "artifact": "Shiva in Himalayan Abode & Shalabhanjika Strut",
-      "artifactNe": "हिमालयवासी शिव र शालभञ्जिका टुँडाल",
-      "era": "10th–13th c. CE",
-      "originalShrine": "Kankeshwari Temple & Itumbaha, Kathmandu",
+      "id": "shiva-himalayan-abode-kankeshwari",
+      "artifact": "Shiva in Himalayan Abode with Ascetics",
+      "artifactNe": "हिमालय निवासमा शिव (कंकेश्वरी)",
+      "era": "10th c. CE",
+      "originalShrine": "Kankeshwari (Kanga Ajima) Temple, Kathmandu",
       "district": "Kathmandu",
       "province": "Bagmati",
-      "lat": 27.7071,
+      "lat": 27.7072,
       "lon": 85.3027,
-      "stolenYear": "1980s–1990s",
-      "foreignHolder": "The Metropolitan Museum of Art, New York",
-      "returnDate": "August 2022",
-      "currentLocation": "National Museum Chhauni / Itumbaha community coordination",
+      "stolenYear": "Not stated in the sources used",
+      "foreignHolder": "The Metropolitan Museum of Art, New York (gift of 1995)",
+      "returnDate": "Transferred Sept 2021 · Delivered Aug 2022",
+      "currentLocation": "National Museum of Nepal, Chhauni",
       "status": "Returned (Museum / Vihara)",
       "articId": null,
       "iiifManifest": null,
-      "notes": "10th-century stone relief of Shiva seated in his Himalayan abode (originally at Kankeshwari along the Bishnumati) paired with a 13th-century wooden Shalabhanjika strut traced to Itumbaha; repatriated by The Met in August 2022."
+      "notes": "10th-century stone relief traced to the Kankeshwari temple beside the Bishnumati. The Met transferred it to Nepal in September 2021 and delivered it with the Itumbaha strut in August 2022.",
+      "sources": [
+        {
+          "title": "The Met: return of sculpture to Nepal",
+          "url": "https://www.metmuseum.org/press-releases/return-of-sculpture-to-nepal-2022-news",
+          "date": "2022-08-15"
+        }
+      ]
     },
     {
       "id": "sridhar-vishnu-bungamati",
       "artifact": "Sridhar Vishnu (Bungamati)",
       "artifactNe": "श्रीधर विष्णु (बुङ्गमती)",
-      "era": "11th–12th c. CE",
-      "originalShrine": "Bungamati Historic Settlement, Lalitpur",
+      "era": "11th c. CE",
+      "originalShrine": "Bahili Hiti, Kotatole, Bungamati",
       "district": "Lalitpur",
       "province": "Bagmati",
       "lat": 27.6211,
-      "lon": 85.3030,
+      "lon": 85.303,
       "stolenYear": "Early 1980s",
       "foreignHolder": "The Metropolitan Museum of Art, New York",
-      "returnDate": "October 2023",
-      "currentLocation": "Department of Archaeology / National Museum Chhauni",
+      "returnDate": "Return announced Oct 3, 2023",
+      "currentLocation": "National Museum of Nepal, Chhauni (awaiting reinstatement in Aug 2024)",
       "status": "Returned (Museum / Vihara)",
       "articId": null,
       "iiifManifest": null,
-      "notes": "Fine schist sculpture of Sridhar Vishnu flanked by Lakshmi and Garuda, removed from Bungamati in the early 1980s and repatriated to Nepal by The Metropolitan Museum of Art in October 2023."
-    },
-    {
-      "id": "akash-bhairav-masks-dolakha",
-      "artifact": "Pair of Bhairava Masks (Akash Bhairav)",
-      "artifactNe": "भैरव मुकुण्डो जोडी (आकाश भैरव, दोलखा)",
-      "era": "16th c. CE (Malla)",
-      "originalShrine": "Dolakha Historic Town Shrine, Dolakha",
-      "district": "Dolakha",
-      "province": "Bagmati",
-      "lat": 27.6490,
-      "lon": 86.0892,
-      "stolenYear": "March 1994",
-      "foreignHolder": "Split: Rubin Museum of Art & Dallas Museum of Art (Manhattan DA)",
-      "returnDate": "December 2023",
-      "currentLocation": "Department of Archaeology / Dolakha restitution dialogue",
-      "status": "Returned (Museum / Vihara)",
-      "articId": null,
-      "iiifManifest": null,
-      "notes": "Matching pair of 16th-century repoussé gilt-copper Bhairava ritual masks stolen from Dolakha in March 1994 and split across two US museums (Rubin Museum and Dallas Museum of Art); reunited and returned in December 2023 through the Manhattan District Attorney's Office."
+      "notes": "11th-century sculpture of Vishnu flanked by Lakshmi and Garuda, stolen from Bahili Hiti in Bungamati in the 1980s and given to The Met in 1995. The Met announced its return on October 3, 2023. In August 2024 the National Museum had it on display while it waited to go back.",
+      "sources": [
+        {
+          "title": "The Met: Vishnu flanked by Lakshmi and Garuda returned to Nepal",
+          "url": "https://www.metmuseum.org/press-releases/nepal-return-2023-news",
+          "date": "2023"
+        },
+        {
+          "title": "The Rising Nepal: National Museum's list of objects back in their original places",
+          "url": "https://risingnepaldaily.com/news/46990",
+          "date": "2024-08-07"
+        }
+      ]
     },
     {
       "id": "shivadharmottara-cover-yakshi",
       "artifact": "Shivadharmottara-shastram Cover & Yakshi Strut",
       "artifactNe": "शिवधर्मोत्तर-शास्त्रम् गाता र यक्षी टुँडाल",
-      "era": "12th–14th c. CE",
-      "originalShrine": "National Archives of Nepal / Kathmandu Valley",
+      "era": "11th c. (cover) & 12th c. CE (strut)",
+      "originalShrine": "National Archives of Nepal (cover, believed) & Itumbaha (strut)",
       "district": "Kathmandu",
       "province": "Bagmati",
-      "lat": 27.6940,
-      "lon": 85.3200,
-      "stolenYear": "Late 20th c.",
-      "foreignHolder": "Belgian Private Collection",
-      "returnDate": "2024",
-      "currentLocation": "Department of Archaeology / National Archives coordination",
+      "lat": 27.694,
+      "lon": 85.32,
+      "stolenYear": "Not stated; the strut was photographed at Itumbaha in 1970",
+      "foreignHolder": "Private collector, Belgium",
+      "returnDate": "March 1, 2024",
+      "currentLocation": "Handed to the Embassy of Nepal, Brussels, for return",
       "status": "Returned (Museum / Vihara)",
       "articId": null,
       "iiifManifest": null,
-      "notes": "Illuminated wooden cover linked to the historic Shivadharmottara-shastram palm-leaf manuscript corpus and a carved Yakshi strut, voluntarily returned from a private collection in Belgium in 2024."
+      "notes": "An 11th-century illuminated wooden cover of the Shivadharmottara manuscript, believed stolen from the National Archives, and a 12th-century Shalabhanjika Yakshi strut documented at Itumbaha in 1970. A private collector in Belgium gave both up voluntarily; they were handed over in Brussels on March 1, 2024.",
+      "sources": [
+        {
+          "title": "Art Recovery International: Nepalese cultural heritage",
+          "url": "https://www.artrecovery.com/nepaleseculturalheritage",
+          "date": "2024-03-01"
+        },
+        {
+          "title": "Artnet News: Belgian collector returns 1,000-year-old wood carvings",
+          "url": "https://news.artnet.com/art-world/belgian-collector-returns-1000-year-old-wood-carvings-to-nepal-2446256",
+          "date": "2024-03"
+        }
+      ]
     },
     {
       "id": "muchalinda-buddha-guita-bahi",
@@ -230,35 +573,90 @@
       "originalShrine": "Guita Bahi, Patan",
       "district": "Lalitpur",
       "province": "Bagmati",
-      "lat": 27.6715,
-      "lon": 85.3200,
+      "lat": 27.6714,
+      "lon": 85.3321,
       "stolenYear": "Late 20th c.",
-      "foreignHolder": "Art Institute of Chicago (+ parallel 20-artifact Manhattan DA handover)",
+      "foreignHolder": "Art Institute of Chicago",
       "returnDate": "March 2025",
-      "currentLocation": "Department of Archaeology / Patan stewardship (Sacred Returns)",
+      "currentLocation": "Department of Archaeology, Nepal",
       "status": "Returned (Museum / Vihara)",
       "articId": null,
       "iiifManifest": null,
-      "notes": "12th-century sculpture of the Buddha sheltered by Naga King Muchalinda from Guita Bahi, Patan. Returned by the Art Institute of Chicago in March 2025 alongside a parallel 20-artifact Manhattan DA handover documented in NHRC's 'Sacred Returns' (March 2025)."
+      "notes": "12th-century sculpture of the Buddha sheltered by the serpent king Muchalinda, from Guita Bahi in Patan. The Art Institute of Chicago announced its return in March 2025. It reached Nepal in the same month as 20 other objects from the United States.",
+      "sources": [
+        {
+          "title": "CBS News: Art Institute of Chicago returning 12th-century sculpture",
+          "url": "https://www.cbsnews.com/amp/chicago/news/art-institute-of-chicago-returning-sculpture-nepal",
+          "date": "2025-03-03"
+        },
+        {
+          "title": "Kantipur: 21 archaeological objects returned from America",
+          "url": "https://ekantipur.com/news/2025/03/30/en/21-archeological-materials-brought-to-america-returned-to-nepal-36-39.html",
+          "date": "2025-03-30"
+        }
+      ]
     },
     {
-      "id": "nrtyadevi-padmapani-ibaha-bahi",
-      "artifact": "Nrtyadevi & Padmapani",
-      "artifactNe": "नृत्यदेवी र पद्मपाणि (इ-बहा बही, पाटन)",
+      "id": "padmapani-tham-bahil",
+      "artifact": "Padmapani Lokeshvara (Tham Bahil)",
+      "artifactNe": "पद्मपाणि लोकेश्वर (थँबहिल)",
+      "era": "13th c. CE",
+      "originalShrine": "Tham Bahil (Vikramashila Mahavihara), Thamel, Kathmandu",
+      "district": "Kathmandu",
+      "province": "Bagmati",
+      "lat": 27.7156,
+      "lon": 85.3125,
+      "stolenYear": "After 1971",
+      "foreignHolder": "Private collector, USA (from Doris and Nancy Wiener)",
+      "returnDate": "June 2026",
+      "currentLocation": "Department of Archaeology, Nepal (received July 6, 2026)",
+      "status": "Returned (Museum / Vihara)",
+      "articId": null,
+      "iiifManifest": null,
+      "notes": "Gilt bronze figure photographed in worship at Tham Bahil in 1971. It passed through the New York dealer Doris Wiener, and her daughter Nancy sold it at Christie's in 2012 with a false provenance. The buyer surrendered it in 2025. The Manhattan District Attorney returned it to Nepal in June 2026.",
+      "sources": [
+        {
+          "title": "ArtDependence: Manhattan D.A. announces return of two antiquities to Nepal",
+          "url": "https://artdependence.com/articles/manhattan-da-bragg-announces-return-of-two-antiquities-to-nepal/",
+          "date": "2026-06-25"
+        },
+        {
+          "title": "The Himalayan Times: two repatriated antiquities handed over",
+          "url": "https://thehimalayantimes.com/kathmandu/two-repatriated-sacred-antiquities-handed-over-to-nepal-us-reaffirms-heritage-partnership",
+          "date": "2026-07-06"
+        }
+      ]
+    },
+    {
+      "id": "nrityadevi-ibaha-bahi",
+      "artifact": "Nrityadevi, Goddess of Dance (I-Baha Bahi)",
+      "artifactNe": "नृत्यदेवी (इबहा बही)",
       "era": "16th c. CE (Malla)",
       "originalShrine": "I-Baha Bahi, Patan",
       "district": "Lalitpur",
       "province": "Bagmati",
-      "lat": 27.6715,
-      "lon": 85.3235,
-      "stolenYear": "Late 20th c.",
-      "foreignHolder": "The Metropolitan Museum of Art / Wiener network",
+      "lat": 27.6714,
+      "lon": 85.3244,
+      "stolenYear": "After 1969",
+      "foreignHolder": "The Metropolitan Museum of Art, New York (gift of 2016)",
       "returnDate": "June 2026",
-      "currentLocation": "Department of Archaeology (US-to-Nepal returns surpass 120+)",
+      "currentLocation": "Department of Archaeology, Nepal (received July 6, 2026)",
       "status": "Returned (Museum / Vihara)",
       "articId": null,
       "iiifManifest": null,
-      "notes": "16th-century sculptures of Nrtyadevi and Padmapani traced to I-Baha Bahi in Patan and the Nancy Wiener trafficking network; returned in June 2026, pushing total US-to-Nepal cultural repatriations past 120+ sacred artifacts."
+      "notes": "Painted wooden goddess photographed at I-Baha Bahi during the Bahidyo Bwoyegu festival of 1969, then stolen and taken to New York in the early 1980s. The Manhattan District Attorney seized it from The Met in 2026 and returned it to Nepal that June.",
+      "sources": [
+        {
+          "title": "ArtDependence: Manhattan D.A. announces return of two antiquities to Nepal",
+          "url": "https://artdependence.com/articles/manhattan-da-bragg-announces-return-of-two-antiquities-to-nepal/",
+          "date": "2026-06-25"
+        },
+        {
+          "title": "The Himalayan Times: two repatriated antiquities handed over",
+          "url": "https://thehimalayantimes.com/kathmandu/two-repatriated-sacred-antiquities-handed-over-to-nepal-us-reaffirms-heritage-partnership",
+          "date": "2026-07-06"
+        }
+      ]
     },
     {
       "id": "taleju-necklace-aic-130700",
@@ -268,16 +666,33 @@
       "originalShrine": "Hanuman Dhoka Museum / Taleju Bhawani, Kathmandu",
       "district": "Kathmandu",
       "province": "Bagmati",
-      "lat": 27.7048,
-      "lon": 85.3075,
+      "lat": 27.7049,
+      "lon": 85.308,
       "stolenYear": "1976",
-      "foreignHolder": "Art Institute of Chicago (Object ID 130700)",
-      "returnDate": "PENDING — NOT YET RETURNED (as of 2026)",
-      "currentLocation": "Art Institute of Chicago (Active NHRC & DoA Campaign)",
+      "foreignHolder": "Art Institute of Chicago (accession 2010.575, API ID 130700)",
+      "returnDate": "PENDING — not returned as of October 2026",
+      "currentLocation": "Art Institute of Chicago (not on view)",
       "status": "Pending / Active Campaign",
       "articId": 130700,
       "iiifManifest": "https://api.artic.edu/api/v1/artworks/130700/manifest.json",
-      "notes": "Royal gilt-copper and semiprecious-stone ritual necklace bearing a clear donor inscription by King Pratapamalladeva for Goddess Taleju Bhawani; stolen from Hanuman Dhoka Museum in 1976. Held at the Art Institute of Chicago (Object ID 130700) and remains PENDING / NOT YET RETURNED as of 2026 despite verified provenance records and ongoing NHRC/DoA repatriation advocacy."
+      "notes": "Gilt-copper and semiprecious-stone necklace of about 1650, inscribed by King Pratap Malla for the goddess Taleju. It was moved to the Hanuman Dhoka museum for safety in 1970 and was missing by 1976. The museum's own record shows a sale to the Alsdorf Foundation on June 22, 1976 and a gift to the museum in 2010. Nepal asked for it in 2021. By 2026 it had been taken off display, but it had not been returned.",
+      "sources": [
+        {
+          "title": "Art Institute of Chicago collection record (API)",
+          "url": "https://api.artic.edu/api/v1/artworks/130700",
+          "date": "2026-11-18"
+        },
+        {
+          "title": "Kantipur: when will Taleju Bhawani's necklace return home?",
+          "url": "https://ekantipur.com/opinion/2026/10/19/en/when-will-taleju-bhavani-return-home-08-56.html",
+          "date": "2026-10-19"
+        },
+        {
+          "title": "Nepali Times: the return of the Taleju necklace",
+          "url": "https://nepalitimes.com/the-return-of-the-taleju-necklace",
+          "date": "2026"
+        }
+      ]
     },
     {
       "id": "uma-maheshwar-bhaktapur-guimet",
@@ -287,16 +702,54 @@
       "originalShrine": "Nasamana Tole, Bhaktapur",
       "district": "Bhaktapur",
       "province": "Bagmati",
-      "lat": 27.6710,
+      "lat": 27.671,
       "lon": 85.4265,
-      "stolenYear": "1984",
+      "stolenYear": "May 23, 1984",
       "foreignHolder": "Musée Guimet, Paris",
       "returnDate": "PENDING — Active Campaign",
-      "currentLocation": "Musée Guimet, Paris (French collection inalienability review)",
+      "currentLocation": "Musée Guimet, Paris",
       "status": "Pending / Active Campaign",
       "articId": null,
       "iiifManifest": null,
-      "notes": "11th-century stone Uma-Maheshwar stolen from Nasamana Tole in Bhaktapur in 1984 and documented in pre-theft photographs before entering Musée Guimet, Paris. Remains the focus of an active diplomatic and scholarly repatriation campaign."
+      "notes": "11th-century stone Uma-Maheshwar stolen from above a hiti at Nasamana in Bhaktapur on May 23, 1984. A curator of the Musée Guimet said in the 2010s that the museum was willing to send it back, but it was still in Paris in November 2026 and the place above the spout is empty.",
+      "sources": [
+        {
+          "title": "The Kathmandu Post: Nepal's stolen Uma-Maheshvara statues",
+          "url": "https://kathmandupost.com/art-culture/2026/11/16/nepal-s-stolen-uma-maheshvara-statues-belong-back-in-their-shrines",
+          "date": "2026-11-16"
+        },
+        {
+          "title": "Nepali Times: back where they belong",
+          "url": "https://nepalitimes.com/back-where-they-belong-1",
+          "date": "2013"
+        }
+      ]
+    },
+    {
+      "id": "uma-maheshwar-thapahiti",
+      "artifact": "Uma-Maheshwar (Thapahiti)",
+      "artifactNe": "उमा-महेश्वर (थापाहिटी)",
+      "era": "Not stated in the sources used",
+      "originalShrine": "Thapahiti, Patan",
+      "district": "Lalitpur",
+      "province": "Bagmati",
+      "lat": 27.6692,
+      "lon": 85.3265,
+      "stolenYear": "Late 1960s",
+      "foreignHolder": "British Museum, London (bought in 1970)",
+      "returnDate": "PENDING — no verified response",
+      "currentLocation": "British Museum, London",
+      "status": "Pending / Active Campaign",
+      "articId": null,
+      "iiifManifest": null,
+      "notes": "Stolen in the late 1960s and replaced by a replica. The British Museum records a purchase from Spink and Son in 1970. The match was made in May 2023 and the Department of Archaeology wrote that September. In November 2026 The Kathmandu Post reported no verified response.",
+      "sources": [
+        {
+          "title": "The Kathmandu Post: Nepal's stolen Uma-Maheshvara statues",
+          "url": "https://kathmandupost.com/art-culture/2026/11/16/nepal-s-stolen-uma-maheshvara-statues-belong-back-in-their-shrines",
+          "date": "2026-11-16"
+        }
+      ]
     },
     {
       "id": "wooden-vasudhara-pinchhe-baha",
@@ -307,15 +760,22 @@
       "district": "Kathmandu",
       "province": "Bagmati",
       "lat": 27.7035,
-      "lon": 85.3110,
+      "lon": 85.311,
       "stolenYear": "Late 20th c.",
-      "foreignHolder": "European Auction Market (2022)",
+      "foreignHolder": "Koller Auctions, Zurich (offered Nov 29, 2022)",
       "returnDate": "PENDING — Active Campaign",
-      "currentLocation": "Provenance alert active (Unreturned)",
+      "currentLocation": "Not known",
       "status": "Pending / Active Campaign",
       "articId": null,
       "iiifManifest": null,
-      "notes": "Carved polychrome wooden Vasudhara originating from Pinchhe Baha in Wotu Tole, Kathmandu, which surfaced at a European auction house in 2022. Rapidly identified by Lost Arts of Nepal and NHRC; restitution claim and market tracking remain active."
+      "notes": "Wooden figure of Vasudhara, 44 cm high, from Pinchhe Baha in Wotu Tole, Kathmandu. Lost Arts of Nepal traced it to a sale at Koller Auctions in Zurich on November 29, 2022. No report of its return was found when this ledger was checked in December 2026.",
+      "sources": [
+        {
+          "title": "The Rising Nepal: wooden image of Vasudhara traced in Zurich",
+          "url": "https://risingnepaldaily.com/news/19004",
+          "date": "2022-11"
+        }
+      ]
     }
   ]
 }

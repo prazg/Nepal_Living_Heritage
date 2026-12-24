@@ -13,8 +13,8 @@
       "decisionCode": "47 COM 8B.19",
       "session": "47th Session of the UNESCO World Heritage Committee (July 2025)",
       "outcome": "DEFERRED",
-      "summary": "In July 2025 (Decision 47 COM 8B.19), the World Heritage Committee deferred the standalone nomination of Tilaurakot-Kapilavastu rather than inscribing it, recommending that Nepal examine a potential serial extension or strengthened archaeological harmonization with Lumbini (Ref 666) alongside enhanced conservation, excavation management, and buffer protections.",
-      "summaryNe": "जुलाई २०२५ मा सम्पन्न युनेस्को विश्व सम्पदा समितिको ४७औँ सत्रको निर्णय (47 COM 8B.19) अनुसार तिलौराकोट-कपिलवस्तुको मनोनयन तत्काल सूचीकृत नगरी स्थगित (Deferred) गरिएको छ र लुम्बिनी (Ref 666) सँगको सम्भावित विस्तार तथा संरक्षण सुदृढीकरणको सुझाव दिइएको छ।"
+      "summary": "In July 2025 (Decision 47 COM 8B.19), the World Heritage Committee deferred the nomination of Tilaurakot-Kapilavastu. It asked Nepal to complete the investigation and dating of the apsidal temple, to research the site's religious architecture further, and to resubmit it as a significant boundary modification of Lumbini (Ref 666). It also recommended flood modelling, archaeological risk mapping in the buffer zone, and heritage impact assessments before any development.",
+      "summaryNe": "जुलाई २०२५ मा सम्पन्न युनेस्को विश्व सम्पदा समितिको ४७औँ सत्रको निर्णय (47 COM 8B.19) अनुसार तिलौराकोट-कपिलवस्तुको मनोनयन स्थगित (Deferred) गरिएको छ। समितिले थप अनुसन्धान गरी यसलाई लुम्बिनी (Ref 666) को सीमाना परिमार्जनका रूपमा पुनः पेश गर्न भनेको छ।"
     }
   },
   "archives": {
@@ -126,7 +126,7 @@
       "status": "UNESCO Cultural WHS (Inscribed 1979)",
       "lat": 27.7215,
       "lon": 85.3620,
-      "wikipediaTitle": "Boudhanath",
+      "wikipediaTitle": "Boudha_Stupa",
       "summary": "Monumental three-terraced mandala stupa anchoring the historic Lhasa–Kathmandu caravan route; first major WHS restored after the 2015 earthquake (Nov 2016)."
     },
     {
@@ -162,7 +162,7 @@
       "status": "UNESCO Cultural WHS (Inscribed 1979)",
       "lat": 27.7163,
       "lon": 85.4279,
-      "wikipediaTitle": "Changu_Narayan",
+      "wikipediaTitle": "Changu_Narayan_Temple",
       "summary": "Oldest continuously documented hilltop temple precinct in Nepal, housing King Manadeva's 464 CE Sanskrit stone pillar inscription and classic Licchavi Vishnu sculptures."
     },
     {
@@ -214,11 +214,11 @@
       "era": "8th c. BCE – 3rd c. CE (Early Historic Shakya Capital)",
       "typology": "Fortified Brick Urban Citadel, Moats & Gateways",
       "status": "UNESCO Tentative List — DEFERRED July 2025 (47 COM 8B.19)",
-      "decisionFlag": "47 COM 8B.19 (July 2025): Deferred; Committee recommended exploring harmonized serial extension with Lumbini (666).",
+      "decisionFlag": "47 COM 8B.19 (July 2025): deferred. The Committee asked Nepal to finish investigating the apsidal temple, research the religious architecture further, and resubmit the site as a significant boundary modification of Lumbini (666).",
       "lat": 27.5731,
       "lon": 83.0531,
       "wikipediaTitle": "Tilaurakot",
-      "summary": "Walled early-historic urban center identified with ancient Kapilavastu. In July 2025 (Decision 47 COM 8B.19), the 47th WHC deferred standalone inscription and recommended assessing extension/synergy with Lumbini."
+      "summary": "Walled early-historic urban center identified with ancient Kapilavastu. In July 2025 (Decision 47 COM 8B.19), the World Heritage Committee deferred the nomination and asked Nepal to resubmit it, after more research, as a boundary modification of Lumbini."
     },
     {
       "id": "tent_841",
@@ -235,7 +235,7 @@
       "status": "UNESCO Tentative List (Submitted 1996)",
       "lat": 28.8167,
       "lon": 83.8714,
-      "wikipediaTitle": "Mustang_caves",
+      "wikipediaTitle": "Mustang_Caves",
       "summary": "Hundreds of multi-storey rock-cut cliff caves across Kali Gandaki and Muktinath valleys preserving prehistoric burials, fortified dwellings, and medieval Buddhist mural chapels."
     },
     {
@@ -253,7 +253,7 @@
       "status": "UNESCO Tentative List (Submitted 1996)",
       "lat": 28.0029,
       "lon": 84.6295,
-      "wikipediaTitle": "Gorkha_Durbar",
+      "wikipediaTitle": "Gorkha_Palace",
       "summary": "Commanding ridge-crest palace, Kalika shrine, and Gorakhnath cave complex that served as the ancestral seat of the Shah dynasty; heavily damaged in 2015 and rebuilt using traditional timber craftsmanship."
     },
     {
@@ -307,7 +307,7 @@
       "status": "UNESCO Tentative List (Submitted 2008)",
       "lat": 29.1833,
       "lon": 83.9569,
-      "wikipediaTitle": "Lo_Manthang",
+      "wikipediaTitle": "Lomanthang_Rural_Municipality",
       "summary": "High-altitude (~3,810 m) earthen-walled capital of Upper Mustang housing the Royal Palace and 15th-century Thubchen, Jampa, and Chode monasteries renowned for Tibetan-Newar wall murals."
     },
     {
@@ -359,9 +359,9 @@
       "era": "16th c. CE (King Mani Mukunda Sen)",
       "typology": "River-Confluence Sacred Temple & Stone Ghat Ensemble",
       "status": "UNESCO Tentative List (Submitted 2008)",
-      "lat": 27.9378,
-      "lon": 83.4436,
-      "wikipediaTitle": "Ridi_Bazaar",
+      "lat": 27.9369,
+      "lon": 83.4366,
+      "wikipediaTitle": "Rishikesh_Complex_of_Ruru_Kshetra",
       "summary": "One of Nepal's four holiest Vaishnava pilgrimage confluences (Kali Gandaki & Ridi Khola), enshrining the shaligram-stone Rishikesh image and historic Magh Sankranti trade-ritual fairgrounds."
     },
     {
@@ -521,9 +521,9 @@
       "era": "14th c. CE (Doteli / Katyuri King Nagi Malla)",
       "typology": "Hilltop Fortified Palace, Stone Deval & Carved Naula",
       "status": "Pan-Nepal Regional Monument (Sudurpashchim)",
-      "lat": 29.3270,
-      "lon": 80.5280,
-      "wikipediaTitle": "Ajayameru",
+      "lat": 29.304,
+      "lon": 80.591,
+      "wikipediaTitle": "Ajaymerukot",
       "summary": "Historic seat of the medieval Doti kingdom in Far-Western Nepal featuring fortified stone palace ruins, an amphitheatre-style baithak court, and intricately carved stone naula water cisterns."
     },
     {
@@ -557,8 +557,8 @@
       "era": "11th c. CE (Kagyu Lineage)",
       "typology": "Trans-Himalayan Stone & Earth Monastery",
       "status": "Pan-Nepal Regional Monument (Karnali)",
-      "lat": 29.3328,
-      "lon": 82.9317,
+      "lat": 29.3524,
+      "lon": 82.9655,
       "wikipediaTitle": "Shey_Gompa",
       "summary": "Remote Upper Dolpo sanctuary (~4,340 m) beneath sacred Crystal Mountain (Shel Ri), hosting the twelve-year Shey Festival kora and preserving centuries-old murals and Bön-Buddhist texts."
     },
@@ -595,7 +595,7 @@
       "status": "Ridge Intact After Aug 16, 2024 Thame GLOF",
       "lat": 27.8315,
       "lon": 86.6478,
-      "wikipediaTitle": "Thame",
+      "wikipediaTitle": "Thame,_Nepal",
       "summary": "One of Khumbu's oldest cliffside Sherpa monasteries and a major Mani Rimdu seat. Its elevated ridge siting spared the gompa during the Aug 16, 2024 Thame GLOF even as lower-valley chortens and mani walls were swept away."
     },
     {
@@ -629,9 +629,9 @@
       "era": "c. 2nd c. BCE – 2nd c. CE (~2,200 yrs, Śuṅga–Kuṣāṇa)",
       "typology": "Early Historic Tarai Brick Fortification & Temple Mounds",
       "status": "Pan-Nepal Regional Monument (Koshi)",
-      "lat": 26.4730,
-      "lon": 88.0460,
-      "wikipediaTitle": "Kichakbadh",
+      "lat": 26.4837,
+      "lon": 88.0841,
+      "wikipediaTitle": null,
       "summary": "Eastern Tarai archaeological mound excavated by the Department of Archaeology revealing ~2,200-year-old Śuṅga–Kuṣāṇa period baked-brick defense walls, terracotta figurines, and early shrine foundations."
     },
     {
@@ -647,9 +647,9 @@
       "era": "18th c. CE (Battle of 1767 CE)",
       "typology": "Mid-Hill Strategic Ridge Gadhi Fort",
       "status": "Pan-Nepal Regional Monument (Bagmati)",
-      "lat": 27.2747,
-      "lon": 85.9506,
-      "wikipediaTitle": "Sindhuligadhi",
+      "lat": 27.2806,
+      "lon": 85.955,
+      "wikipediaTitle": "Sindhuli_Gadhi",
       "summary": "Historic Mahabharat ridge fortification where Gorkhali defenders repelled British East India Company Captain George Kinloch's 1767 expedition, now housing a preserved fort trail and war museum."
     },
     {
@@ -683,9 +683,9 @@
       "era": "3rd c. BCE (249 BCE Mauryan Emperor Ashoka)",
       "typology": "Mauryan Inscribed Sandstone Pillars & Brick Stupas",
       "status": "Pan-Nepal Regional Monument (Greater Lumbini Landscape)",
-      "lat": 27.5150,
-      "lon": 83.0760,
-      "wikipediaTitle": "Nigli_Sagar",
+      "lat": 27.595,
+      "lon": 83.0958,
+      "wikipediaTitle": "Nigali_Sagar",
       "summary": "Twin Mauryan pillar sanctuaries in Kapilvastu commemorating Krakucchanda Buddha (Gotihawa brick stupa & pillar stump) and Kanakamuni Buddha (Niglihawa Brahmi-inscribed pillar dated Ashoka's 14th & 20th regnal years)."
     },
     {
