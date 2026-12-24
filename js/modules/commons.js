@@ -25,6 +25,7 @@ import {
   downloadJSON,
   generateGitHubIssueUrl,
   toDevanagariDigits,
+  adToBs,
   fetchArticArtwork,
 } from '../core/heritageCore.js';
 import { createNepalMap } from '../core/mapEngine.js';
@@ -159,7 +160,17 @@ async function renderRepatriationView(host, repatData) {
   const countInSitu = statusCount('Reinstalled In-Situ');
   const countPending = statusCount('Pending / Active Campaign');
   const totals = meta.totals || {};
-  const latestReturn = cases.find((c) => c.id === 'buddha-nhuchhe-bahal');
+  // The last object put back, from the dates in the ledger (ISO dates sort as text).
+  const latestReturn = cases
+    .filter((c) => c.reinstalledOn)
+    .reduce((a, b) => (b.reinstalledOn > a.reinstalledOn ? b : a));
+  const latestAd = new Date(`${latestReturn.reinstalledOn}T00:00:00Z`).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+  const latestBs = adToBs(latestReturn.reinstalledOn);
 
   const pedestalIssueUrl = generateGitHubIssueUrl('repatriation-pedestal-link.yml', '[Pedestal Link] ');
 
@@ -207,7 +218,7 @@ async function renderRepatriationView(host, repatData) {
       <div class="kpi-card malachite">
         <div class="kpi-label">${escapeHtml(t('Back in Their Original Place', 'मूल स्थानमा पुनर्स्थापित'))}</div>
         <div class="kpi-value">${formatNumber(countInSitu)}</div>
-        <div class="kpi-note">${escapeHtml(t(`Most recent: ${latestReturn.artifact}, May 1, 2026`, `पछिल्लो: ${latestReturn.artifactNe}, २०८३ वैशाख १८`))}</div>
+        <div class="kpi-note">${escapeHtml(t(`Most recent: ${latestReturn.artifact}, ${latestAd}`, `पछिल्लो: ${latestReturn.artifactNe}, ${toDevanagariDigits(latestBs.year)} ${latestBs.monthNameNe} ${toDevanagariDigits(latestBs.day)}`))}</div>
       </div>
       <div class="kpi-card vermilion">
         <div class="kpi-label">${escapeHtml(t('Pending / Active Campaigns', 'प्रतीक्षारत / सक्रिय अभियान'))}</div>
