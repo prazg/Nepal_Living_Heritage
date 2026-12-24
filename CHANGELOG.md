@@ -3,7 +3,8 @@
 ## Unreleased
 
 ### Corrected
-- **Repatriation ledger.** Rebuilt from published reports: 25 cases (was 16), each with its sources. Ten objects are shown as back in their original place (it had one), and the Padmapani record's century, city and monastery are corrected.
+- **Repatriation ledger.** Rebuilt from published reports: 25 cases (was 16), each with its sources. Eleven objects are shown as back in their original place (it had one), and the Padmapani record's century, city and monastery are corrected.
+- **Padmapani Lokeshvara of Tham Bahil** is shown as back in its shrine. It was reinstalled at Vikramashila Mahavihara, Thamel, on 14 December 2026. The "most recent" return on the ledger page now comes from the dates in the data; it was typed in by hand.
 - **Bikram Sambat calendar.** Month lengths for 2080, 2081 and 2082 were wrong, so some dates were a day out. Dates outside 2075–2085 no longer show a made-up BS date.
 - **Nepal Sambat month.** It was guessed from the Gregorian month. The lunar month and day are now calculated.
 - **UNESCO decision on Tilaurakot (47 COM 8B.19).** The text now says what the Committee asked for.

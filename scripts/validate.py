@@ -34,6 +34,7 @@ import json
 import math
 import re
 import sys
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -222,7 +223,24 @@ def check_repatriation(ledger: dict[str, Any]) -> list[str]:
         sources = case.get("sources") or []
         if not sources or not all(str(s.get("url", "")).startswith("https://") and s.get("title") and s.get("date") for s in sources):
             errors.append(f"repatriation {case.get('id')}: every case needs a source with title, https url and date")
+        day = case.get("reinstalledOn")
+        if day is not None and not (
+            case.get("status") == "Reinstalled In-Situ" and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(day))
+        ):
+            errors.append(f"repatriation {case.get('id')}: reinstalledOn needs a YYYY-MM-DD date and status Reinstalled In-Situ")
     return errors
+
+
+def check_readme_counts(ledger: dict[str, Any], readme: str) -> list[str]:
+    """The README repeats the ledger's totals, so they must agree with it."""
+    count = Counter(case.get("status") for case in ledger.get("cases", []))
+    expected = (
+        f"({count['Reinstalled In-Situ']} back in place, "
+        f"{count['With Community (Reinstatement Pending)']} with its community, "
+        f"{count['Returned (Museum / Vihara)']} held in Nepal, "
+        f"{count['Pending / Active Campaign']} not yet returned"
+    )
+    return [] if expected in readme else [f"README.md: repatriation totals should read {expected}"]
 
 
 def form_fields(text: str) -> dict[str, list[str]]:
@@ -472,6 +490,7 @@ def run_validation(repo_root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
     passed.append(f"Compared {checked} record positions with the district each record names")
     ledger = parsed_cache.get("data/commons/repatriation_insitu.json", {})
     errors += check_repatriation(ledger)
+    errors += check_readme_counts(ledger, (repo_root / "README.md").read_text(encoding="utf-8"))
     passed.append(f"Checked status and sources of {len(ledger.get('cases', []))} repatriation cases")
     errors += check_issue_links(repo_root)
     passed.append("Checked issue-form links against the fields each form has")

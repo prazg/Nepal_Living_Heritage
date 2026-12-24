@@ -237,6 +237,19 @@ class TestValidatorChecks(unittest.TestCase):
         case = {"id": "x", "status": "Reinstalled In-Situ", "sources": []}
         self.assertEqual(len(qa_validate.check_repatriation({"cases": [case]})), 1)
 
+    def test_reinstalled_date_needs_the_matching_status(self) -> None:
+        source = {"title": "T", "url": "https://example.org", "date": "2026"}
+        case = {"id": "x", "status": "Reinstalled In-Situ", "sources": [source], "reinstalledOn": "2026-12-14"}
+        self.assertEqual(qa_validate.check_repatriation({"cases": [case]}), [])
+        for wrong in ({"status": "Returned (Museum / Vihara)"}, {"reinstalledOn": "Dec 2026"}):
+            self.assertEqual(len(qa_validate.check_repatriation({"cases": [{**case, **wrong}]})), 1)
+
+    def test_readme_totals_must_match_the_ledger(self) -> None:
+        ledger = {"cases": [{"status": "Reinstalled In-Situ"}]}
+        good = "(1 back in place, 0 with its community, 0 held in Nepal, 0 not yet returned)"
+        self.assertEqual(qa_validate.check_readme_counts(ledger, good), [])
+        self.assertEqual(len(qa_validate.check_readme_counts(ledger, "(2 back in place")), 1)
+
     def test_stale_source_is_reported(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
