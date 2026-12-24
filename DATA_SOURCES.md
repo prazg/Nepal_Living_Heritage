@@ -17,16 +17,19 @@ To uphold scholarly honesty, users and downstream researchers **must** note the 
 
 ### 1.2 UNESCO World Heritage Status — Tilaurakot-Kapilavastu Deferred (July 2025)
 - Nepal currently holds **4 inscribed UNESCO World Heritage Properties** (Kathmandu Valley [7 Monument Zones, 1979], Sagarmatha National Park [1979], Chitwan National Park [1984], and Lumbini [1997]) plus **15 sites on the Tentative List**.
-- **Tilaurakot-Kapilavastu (Archaeological Remains of Ancient Shakya Kingdom):** Nominated by Nepal for inscription, the 47th Session of the World Heritage Committee (Paris, **July 2025**) formally **deferred** the nomination via **Decision `47 COM 8B.19`**, requesting further archaeological and boundary/management documentation. It is therefore categorized accurately as **Tentative / Deferred (`47 COM 8B.19`)** — **NOT** inscribed.
+- **Tilaurakot-Kapilavastu (Archaeological Remains of Ancient Shakya Kingdom):** Nominated by Nepal for inscription, the 47th Session of the World Heritage Committee (Paris, **July 2025**) formally **deferred** the nomination via **Decision `47 COM 8B.19`**. It asked Nepal to complete the investigation and dating of the apsidal temple, to research its religious architecture further, and to resubmit the site as a significant boundary modification of Lumbini (Ref 666). It is therefore categorized accurately as **Tentative / Deferred (`47 COM 8B.19`)** — **NOT** inscribed.
 
-### 1.3 Repatriation Verification — Taleju Necklace (AIC 130700) Still Pending (2026)
+### 1.3 Repatriation Ledger
+- Each of the 25 cases in `data/commons/repatriation_insitu.json` lists the reports it rests on. A case counts as **Reinstalled In-Situ** only when a source says the object is back at its shrine or monastery. Objects that reached Nepal but are held in a museum, or whose return to the shrine no source confirms, are **Returned (Museum / Vihara)**.
+- The totals (127 objects from the United States, 203 from all countries, to July 2026) are figures reported in the press from the Department of Archaeology, not a count of this ledger.
+- Where sources disagree on a date of theft or of making, the record says so. The map positions of the Basuki Nagaraja (Naxal) and the Nhuchhe Bahal Buddha are approximate.
 - **Vasudeva-Kamalaja / Laxmi-Narayan of Patko Tole, Patan:** Stolen in 1984, relinquished by the Dallas Museum of Art / US authorities in March 2021, and **reinstalled in-situ at its original Patko Tole temple on December 4–5, 2021** with local Guthi and Nepal Heritage Recovery Campaign (NHRC) leadership.
-- **17th-Century Taleju Necklace (Art Institute of Chicago, Accession / API ID `130700`):** Documented via live AIC API (`https://api.artic.edu/api/v1/artworks/130700/manifest.json`), the repatriation claim led by NHRC and Nepalese stakeholders remains **PENDING (NOT YET RETURNED) as of 2026**. Any observatory claiming it has already returned is erroneous.
+- **17th-Century Taleju Necklace (Art Institute of Chicago, accession 2010.575, API ID `130700`):** Documented via live AIC API (`https://api.artic.edu/api/v1/artworks/130700/manifest.json`), the repatriation claim led by NHRC and Nepalese stakeholders remains **PENDING (NOT YET RETURNED) as of 2026**. Any observatory claiming it has already returned is erroneous.
 
 ### 1.4 Script Encoding & Unicode Pipeline Status
 - **Encoded in Unicode:** Devanagari (`U+0900–U+097F`), Tibetan (`U+0F00–U+0FFF`), Limbu / Sirijunga (`U+1900–U+194F`), Lepcha (`U+1C00–U+1C4F`), Tirhuta / Mithilakshar (`U+11480–U+114DF`), Prachalit Nepal Lipi / Newa (`U+11400–U+1147F`, Unicode 9.0, 2016), Gurung Khema (`U+16100–U+1613F`), Kirat Rai (`U+16D40–U+16D7F`), and Sunuwar (`U+11BC0–U+11BFF`).
 - **Unencoded / Unicode Pipeline Candidates (as of 2026):**
-  - **Ranjana (Lantsa):** Active Unicode Technical Committee proposal **`L2/23-028`** (not yet assigned a finalized Unicode code block; rendered via open SIL OFL fonts such as Callijatra / Nithya Ranjana or vector specimens).
+  - **Ranjana (Lantsa):** Preliminary proposal **`L2/23-028`** by Anshuman Pandey, 2023 (not in Unicode 18.0, and not assigned a finalized Unicode code block; rendered via open SIL OFL fonts such as Callijatra / Nithya Ranjana or vector specimens).
   - **Bhujimol:** Preliminary Unicode candidate proposal **`L2/14-283`** (unencoded; oldest epigraphic script lineage of Kathmandu Valley, e.g., Chabahil Stupa / Licchavi variants).
 
 ### 1.5 Administrative Boundaries — OCHA COD-AB 753+22 & GoN 2020 Alignment
@@ -35,12 +38,24 @@ To uphold scholarly honesty, users and downstream researchers **must** note the 
 - *Boundary alignment note:* OCHA COD-AB geometry reflects widely interoperable UN humanitarian P-codes and does not adjudicate bilateral diplomatic border representations; users requiring the Government of Nepal's May 2020 official administrative map (including Kalapani/Lipulekh/Limpiyadhura) should consult the Survey Department of Nepal (`dos.gov.np`) directly.
 
 ### 1.6 OpenStreetMap Overpass API — CI-Only Batch Policy
-- Public OpenStreetMap Overpass servers (`overpass-api.de`) enforce strict fair-use rate limits. Dharohar Nepal therefore **does not** poll Overpass from individual visitor browsers; instead, `scripts/sync_osm_hiti.py` executes bounded queries in weekly GitHub Actions CI snapshots under **ODbL 1.0** (`© OpenStreetMap contributors`).
+- Public OpenStreetMap Overpass servers enforce strict fair-use limits and are often overloaded. Dharohar Nepal therefore **does not** poll Overpass from individual visitor browsers; instead, `scripts/sync_osm_hiti.py` runs once a week in GitHub Actions, in five small parts, trying several servers for each, under **ODbL 1.0** (`© OpenStreetMap contributors`).
 
 ### 1.7 Curated Baselines vs. Live Browser CORS APIs vs. Synthetic Acoustic Demos
 - **Curated Baselines (`data/**/*.json`):** Versioned, QA-validated offline JSON compilations guaranteed to work without network access.
 - **Live Browser CORS APIs:** Explicitly triggered on user click in the Live CORS Workbench (`#archives/archives`) and Repatriation IIIF inspector (`#commons`) against zero-key CORS endpoints (`query.wikidata.org`, `data.unesco.org`, `en.wikipedia.org`, `commons.wikimedia.org`, `api.artic.edu`).
 - **Baja Acoustic Demonstrations (`#living`):** Interactive Web Audio API harmonic/percussive synthesis is **strictly synthetic educational demonstration** illustrating rhythm/timbre relationships—never represented as archival field recordings. For authentic ethnomusicological recordings, consult the **Music Museum of Nepal**, **KU Department of Music**, **ELAR**, and **CNRS Pangloss**.
+
+### 1.8 Nepal Sambat dates are calculated
+- `js/core/lunarCalendar.js` works out the lunar month and day from the positions of the sun and moon at sunrise in Kathmandu (Meeus series, Lahiri ayanamsa, amanta months, leap months included).
+- `tests/fixtures/published_festival_dates.json` holds the dates nine festivals were kept between 2018 and 2027; the calculation matches all of them. One published date differs: Jitiya 2082 (calculated 14 September 2025, holiday list 15 September). A panchang can differ by a day when a tithi changes near sunrise.
+- For that reason the Coming Festivals list uses the Government of Nepal holiday lists for 2082 and 2083 BS where they cover a festival, and marks every other date **Calculated**. Add each new year's list under `officialHolidayNotices` in `data/living/festivals_ns.json`.
+- Bikram Sambat month lengths for 2084 and 2085 are provisional.
+
+### 1.9 Weekly snapshots are not curated
+- The Open Sites Register shows what volunteers have entered in Wikidata and OpenStreetMap. This project filters it to sites inside Nepal and adds the district, but does not check entries one by one.
+
+### 1.10 Figures that could not be confirmed
+- An earlier version gave a combined flow of about 2.4 million litres a day for the 224 working hitis. No source for it was found (published estimates differ widely), so it was removed.
 
 ---
 

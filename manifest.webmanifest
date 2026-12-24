@@ -1,11 +1,22 @@
 {
+  "id": "./",
   "name": "Dharohar Nepal · Nepal Living Heritage Observatory",
   "short_name": "Dharohar Nepal",
-  "description": "Flagship open-access observatory of living cultural heritage inside Nepal across all 7 provinces, 77 districts, and 753 local levels.",
-  "start_url": "./index.html",
+  "description": "Nepal's monuments, stone spouts, inscriptions, languages, festivals and returned deities. Works offline, in English and Nepali.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f8f4ec",
   "theme_color": "#9e3528",
   "lang": "en",
-  "categories": ["education", "culture", "reference", "travel"]
+  "categories": ["education", "culture", "reference", "travel"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Coming festivals", "url": "./#living/festivals" },
+    { "name": "Returned deities", "url": "./#commons/repatriation" }
+  ]
 }

@@ -296,10 +296,10 @@ pre { background: var(--bg-subtle); border: 1px solid var(--border); border-radi
 @media (max-width: 980px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .split-60-40, .split-40-60 { grid-template-columns: 1fr; }
+  .split-60-40, .split-40-60 { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 680px) {
-  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* KPI Strip */
@@ -496,3 +496,94 @@ pre { background: var(--bg-subtle); border: 1px solid var(--border); border-radi
 .text-muted { color: var(--ink-muted); }
 .font-mono { font-family: var(--font-mono); }
 .empty-state { text-align: center; padding: 2rem 1rem; color: var(--ink-muted); border: 1px dashed var(--border-strong); border-radius: var(--radius); }
+
+/* Coming festivals */
+.fest-upcoming { list-style: none; margin: 0; padding: 0; }
+.fest-item {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr) auto;
+  gap: 0.3rem 1rem;
+  align-items: center;
+  padding: 0.6rem 0.2rem;
+}
+.fest-item + .fest-item { border-top: 1px solid var(--border); }
+.fest-item.is-today { background: var(--gold-soft); padding-inline: 0.7rem; border-radius: var(--radius-sm); }
+.fest-date, .fest-what { display: flex; flex-direction: column; min-width: 0; }
+.fest-date strong { font-variant-numeric: tabular-nums; }
+.fest-when { display: flex; align-items: center; gap: 0.55rem; justify-content: flex-end; }
+
+.source-list { margin: 0.25rem 0 0; padding-left: 1.1rem; }
+.source-list li { margin-bottom: 0.2rem; overflow-wrap: anywhere; }
+details > summary { cursor: pointer; }
+
+/* Cards side by side in a grid should start level, not stepped down by the stacked-card gap */
+.grid-2 > .card + .card, .grid-3 > .card + .card, .grid-4 > .card + .card,
+.split-60-40 > .card + .card, .split-40-60 > .card + .card { margin-top: 0; }
+
+/* Maps: drag to pan once zoomed in; otherwise let a finger scroll the page */
+.map-svg { touch-action: pan-y; }
+.map-shell.is-zoomed .map-svg { touch-action: none; cursor: grab; }
+
+/* Keyboard focus */
+:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
+[data-theme="dark"] :focus-visible { outline-color: var(--gold); }
+.map-district:focus-visible { outline: none; stroke: var(--lapis); stroke-width: 2.6; }
+
+.link-btn {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.link-btn:hover { color: var(--terracotta); text-decoration: underline; }
+.update-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  z-index: 998;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: max-content;
+  max-width: calc(100vw - 1.6rem);
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.86rem;
+}
+
+/* Phones: nothing should push the page wider than the screen */
+@media (max-width: 680px) {
+  .app-main { padding: 0.9rem 0.8rem 3rem; }
+  /* Only the tab bar stays on screen: the whole header took a quarter of a phone's height */
+  .site-header { display: contents; }
+  .header-top { background: var(--surface); }
+  .hub-nav-bar { position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow-sm); }
+  .brand-text .brand-sub, .brand-title .badge { display: none; }
+  .card { padding: 0.95rem 0.9rem; min-width: 0; }
+  .hero-banner { padding: 1.2rem 1.1rem; }
+  .kpi-grid, .kpi-grid.kpi-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .kpi-value { font-size: 1.2rem; }
+  .badge { white-space: normal; }
+  .data-table .badge { white-space: nowrap; }
+  .btn { white-space: normal; }
+  .flex-row, .flex-between, .card-header > * { min-width: 0; }
+  .card-header .flex-row { flex-wrap: wrap; flex-shrink: 1 !important; }
+  .filter-bar .field, .filter-bar > div { flex-basis: 100% !important; min-width: 0 !important; }
+  .field select, .lens-select { max-width: 100%; }
+  .map-svg { min-height: 0; }
+  code { overflow-wrap: anywhere; }
+  .fest-item { grid-template-columns: minmax(0, 1fr) auto; }
+  .fest-date { grid-column: 1 / -1; flex-direction: row; gap: 0.6rem; align-items: baseline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

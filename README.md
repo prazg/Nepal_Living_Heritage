@@ -19,19 +19,19 @@ It serves as the **in-Nepal living counterpart** to [**Nepal Heritage Catalogue*
 
 | # | Hub | Route | Highlights & Curated Scope |
 |---|---|---|---|
-| 1 | **Overview & Chronology** | `#overview` | Interactive 77-district SVG heritage map, 2,300-year chronology (249 BCE – 2026 CE), dual **Bikram Sambat (BS)** & **Nepal Sambat (NS)** NPT live calendar, and 6 audience lenses |
-| 2 | **Architecture, Hiti & Hazards** | `#architecture` | KVWSMB 2019 Valley baseline (**573 Hitis**: 224 flowing, 255 dry/seasonal, 94 vanished; **233 Pokharis**), interactive Hiti hydrological cross-section, **38 UNESCO & regional monuments** (4 inscribed + 15 Tentative including Tilaurakot deferred Jul 2025 Decision `47 COM 8B.19`), 8 regional typologies, 2015 quake & 2024 Thame GLOF hazards |
-| 3 | **Epigraphy, Scripts & 124 Languages** | `#epigraphy` | **13 landmark inscriptions**, **14 scripts** (Unicode encoded blocks + Ranjana `L2/23-028` & Bhujimol `L2/14-283` pipeline status), **NSO Census 2021** 6-family exact reconciliation (`29,164,578` population, `124` mother tongues), fluent-vs-heritage endangerment analysis |
-| 4 | **Festivals, Crafts & Baja** | `#living` | **18 pan-Nepal festivals** on a 12-month Nepal Sambat (*Kachhala–Kaula*) & Bikram Sambat matrix, **12 living craft (*shilpa*) lineages**, and **10 traditional instruments (*baja*)** with educational Web Audio synthesis demos |
-| 5 | **Repatriation, Guthi & Sacred Sites** | `#commons` | **16 repatriation & empty-pedestal cases** (Patko Tole Laxmi-Narayan reinstalled Dec 4–5, 2021; Taleju Necklace AIC `130700` live IIIF/API status **PENDING** as of 2026), **7 indigenous commons institutions** (*Guthi*, *Kipat*, *Badghar*, *Mukhiya*, *Nawa*, etc.), and **14 sacred landscapes** |
-| 6 | **Palika Register & Open Archives** | `#archives` | Zero-backend **753-Palika (+22 PA) Heritage Register Builder** (live Nepal WGS 84 validation, BS/NS dual date conversion, `localStorage` persistence, **RFC 7946 GeoJSON & CSV** export, 1-click GitHub Issue handoff), searchable **39-source Open Archives & APIs Directory**, and **Live Browser CORS Heritage API Workbench** |
+| 1 | **Overview & Chronology** | `#overview` | Interactive 77-district SVG heritage map, 2,300-year chronology (249 BCE – 2026 CE), today's date in **Bikram Sambat (BS)** and **Nepal Sambat (NS)**, to the lunar day, and 6 audience lenses |
+| 2 | **Architecture, Hiti & Hazards** | `#architecture` | KVWSMB 2019 Valley baseline (**573 Hitis**: 224 flowing, 255 dry/seasonal, 94 vanished; **233 Pokharis**), interactive Hiti hydrological cross-section, **38 UNESCO & regional monuments** (4 inscribed + 15 Tentative including Tilaurakot deferred Jul 2025 Decision `47 COM 8B.19`), 8 regional typologies, 2015 quake (825 of 920 monuments rebuilt by August 2026) & 2024 Thame GLOF hazards, and an **Open Sites Register** refreshed every week from Wikidata, OpenStreetMap and UNESCO |
+| 3 | **Epigraphy, Scripts & 124 Languages** | `#epigraphy` | **13 landmark inscriptions**, **14 scripts** (Unicode encoded blocks + Ranjana `L2/23-028` & Bhujimol `L2/14-283`, both still unencoded), **NSO Census 2021** 6-family exact reconciliation (`29,164,578` population, `124` mother tongues), fluent-vs-heritage endangerment analysis |
+| 4 | **Festivals, Crafts & Baja** | `#living` | **18 pan-Nepal festivals** on a 12-month Nepal Sambat (*Kachhala–Kaula*) & Bikram Sambat matrix, a **Coming Festivals** list with real dates (from Government holiday lists where published, otherwise calculated and marked so) and an `.ics` calendar export, **12 living craft (*shilpa*) lineages**, and **10 traditional instruments (*baja*)** with educational Web Audio synthesis demos |
+| 5 | **Repatriation, Guthi & Sacred Sites** | `#commons` | **25 repatriation & empty-pedestal cases**, each with its sources (10 back in place, 1 with its community, 10 held in Nepal, 4 not yet returned, among them the Taleju Necklace in Chicago), **7 indigenous commons institutions** (*Guthi*, *Kipat*, *Badghar*, *Mukhiya*, *Nawa*, etc.), and **14 sacred landscapes** |
+| 6 | **Palika Register & Open Archives** | `#archives` | Zero-backend **753-Palika (+22 PA) Heritage Register Builder** (checks each point against the national outline and the chosen district, adds BS/NS dates, rounds coordinates to about 1 km in public GitHub issues unless told otherwise, `localStorage` persistence, **RFC 7946 GeoJSON & CSV** export, 1-click GitHub Issue handoff), searchable **39-source Open Archives & APIs Directory**, and **Live Browser CORS Heritage API Workbench** |
 
 ---
 
 ## Key Architectural & Scholarly Principles
 
 - **Zero-Build Static Architecture:** Pure browser-native ES Modules (`js/app.js`, `js/core/*.js`, `js/modules/*.js`), custom CSS3 design system inspired by Newar *Dachi-Appa* terracotta, gilded temple brass, *Paubha* lapis, sacred malachite, and handmade *Lokta* parchment, with full light/dark themes and offline-first PWA (`sw.js`).
-- **Bilingual EN / नेपाली & Dual Calendar Engine:** Real-time English / Nepali toggle with Devanagari numerals, **Bikram Sambat (2075–2085 BS)**, and **Nepal Sambat (NS, Epoch Oct 20, 879 CE)** featuring verified *Kachhala Thwa 1 (Mha Puja)* transitions.
+- **Bilingual EN / नेपाली & Dual Calendar Engine:** Real-time English / Nepali toggle with Devanagari numerals, **Bikram Sambat (2075–2085 BS)**, and **Nepal Sambat (NS, Epoch Oct 20, 879 CE)** worked out from the sun and moon at sunrise in Kathmandu and tested against the published dates of nine festivals from 2018 to 2027 (see [`DATA_SOURCES.md`](./DATA_SOURCES.md) 1.8).
 - **Zero External Python Dependencies:** All scheduled API sync pipelines (`scripts/sync_*.py`), automated QA gates (`scripts/validate.py`), and `unittest` suites (`tests/test_heritage.py`) use **Python 3.12+ standard library only**.
 - **Scholarly Honesty:** Clearly distinguishes curated scholarly baselines from live browser CORS API lookups and educational synthetic Web Audio demos; transparently documents Census 2021 self-reported heritage counts vs fluent L1 counts, UNESCO deferral decisions, pending repatriation claims, and Unicode script encoding status (see [`DATA_SOURCES.md`](./DATA_SOURCES.md)).
 
@@ -39,7 +39,7 @@ It serves as the **in-Nepal living counterpart** to [**Nepal Heritage Catalogue*
 
 ## Local Quick Start
 
-No bundler, Node.js, or `pip install` is needed.
+No bundler or `pip install` is needed. Node.js 20+ is only used to run the calendar and map tests.
 
 ```bash
 # 1. Clone the repository
@@ -49,6 +49,7 @@ cd Nepal_Living_Heritage
 # 2. Run automated QA validation & unit tests (Python 3.12+ stdlib only)
 python scripts/validate.py
 python -m unittest discover -s tests -p "test_*.py" -v
+node --test tests/core.test.mjs
 
 # 3. Serve locally on http://localhost:8000
 python -m http.server 8000
@@ -63,7 +64,9 @@ python scripts/sync_unesco_nepal.py --dry-run
 python scripts/sync_osm_hiti.py --dry-run
 ```
 
-Automated weekly snapshots run via [`.github/workflows/sync-heritage-data.yml`](./.github/workflows/sync-heritage-data.yml).
+Automated weekly snapshots run via [`.github/workflows/sync-heritage-data.yml`](./.github/workflows/sync-heritage-data.yml), which then triggers a new deployment. The run ends red when a source has not been collected for more than three weeks.
+
+After adding or removing a script, stylesheet or data file, run `python scripts/build_sw.py` so the offline copy includes it. The validator checks this.
 
 ---
 
@@ -75,8 +78,8 @@ Nepal_Living_Heritage/
 ├── css/style.css                     # Terracotta/Paubha/Lokta design tokens (light/dark)
 ├── js/
 │   ├── app.js                        # Hash router & bilingual chrome
-│   ├── core/                         # heritageCore.js, mapEngine.js, charts.js
-│   └── modules/                      # overview, architecture, epigraphy, living, commons, archives
+│   ├── core/                         # heritageCore, lunarCalendar, festivalCalendar, mapEngine, charts
+│   └── modules/                      # overview, architecture, openSites, epigraphy, living, commons, archives
 ├── data/
 │   ├── geo/                          # nepal_outline.json, districts.json (77), local_units.json (753+22)
 │   ├── architecture/                 # hiti_water_commons, monuments_unesco, typology_hazards
@@ -85,12 +88,14 @@ Nepal_Living_Heritage/
 │   ├── commons/                      # chronology, repatriation_insitu, indigenous_governance, sacred_landscapes
 │   └── archives/                     # open_archives_apis.json (39 verified sources)
 ├── scripts/                          # Python 3.12 stdlib sync pipelines & validate.py QA gate
-├── tests/test_heritage.py            # Python stdlib unittest suite
+├── tests/                            # test_heritage.py (unittest), core.test.mjs (node --test), fixtures
+├── icons/                            # App icons and the link preview image
 ├── .github/
 │   ├── workflows/                    # deploy-pages.yml, sync-heritage-data.yml, validate-pr.yml
 │   └── ISSUE_TEMPLATE/               # 6 structured Citizen-Science GitHub Issue Forms
 ├── DATA_SOURCES.md                   # Scholarly sources, methodology & critical caveats
 ├── CATALOG.md                        # Complete dataset inventory & JSON schema reference
+├── CHANGELOG.md                      # What changed, and why
 ├── CONTRIBUTING.md                   # Citizen-science, PR & CARE data ethics guide
 ├── CITATION.cff / .zenodo.json       # Machine-readable citation & Zenodo archive metadata
 └── LICENSE / LICENSE-DATA            # Dual MIT (code) + CC-BY-4.0 (curated datasets)

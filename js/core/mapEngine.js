@@ -1,12 +1,14 @@
 /**
  * Dharohar Nepal · Interactive 77-District SVG Heritage Map Engine
  *
- * Uses verified OCHA COD-AB Survey Department Nepal 77-district + outline GeoJSON
+ * Uses OCHA COD-AB / Survey Department 77-district and outline GeoJSON
  * (data/geo/districts.json & data/geo/nepal_outline.json).
- * Native OS HarfBuzz renders Devanagari / Nepal Lipi / Tibetan labels cleanly.
+ * Text is drawn by the browser, so Devanagari, Nepal Lipi and Tibetan labels shape correctly.
+ * Works with mouse, touch and keyboard (one tab stop, then arrow keys between districts).
+ * Shared with prazg/Nepal_Open_Observatory.
  */
 
-import { loadJson, escapeHtml, PROVINCE_COLORS, formatNumber } from './heritageCore.js';
+import { loadJson, escapeHtml, PROVINCE_COLORS, formatNumber, t } from './heritageCore.js';
 
 const VIEW_W = 920;
 const VIEW_H = 510;
@@ -14,7 +16,7 @@ const LON_MIN = 79.95;
 const LON_MAX = 88.32;
 const LAT_MIN = 26.25;
 const LAT_MAX = 30.55;
-const COS_MID = Math.cos((28.4 * Math.PI) / 180);
+const COS_MID = Math.cos((28.4 * Math.PI) / 180); // ~0.8796 aspect correction
 
 export function projectPoint(lon, lat) {
   const spanLon = (LON_MAX - LON_MIN) * COS_MID;
@@ -22,9 +24,13 @@ export function projectPoint(lon, lat) {
   const padX = 24;
   const padY = 18;
   const scale = Math.min((VIEW_W - padX * 2) / spanLon, (VIEW_H - padY * 2) / spanLat);
-  const offX = (VIEW_W - spanLon * scale) / 2;
-  const offY = (VIEW_H - spanLat * scale) / 2;
-  return [offX + (lon - LON_MIN) * COS_MID * scale, offY + (LAT_MAX - lat) * scale];
+  const usedW = spanLon * scale;
+  const usedH = spanLat * scale;
+  const offX = (VIEW_W - usedW) / 2;
+  const offY = (VIEW_H - usedH) / 2;
+  const x = offX + (lon - LON_MIN) * COS_MID * scale;
+  const y = offY + (LAT_MAX - lat) * scale;
+  return [x, y];
 }
 
 function ringToPath(ring) {
@@ -38,20 +44,32 @@ function ringToPath(ring) {
 
 function geometryToPath(geom) {
   if (!geom) return '';
-  if (geom.type === 'Polygon') return geom.coordinates.map(ringToPath).join(' ');
-  if (geom.type === 'MultiPolygon') return geom.coordinates.map((poly) => poly.map(ringToPath).join(' ')).join(' ');
+  if (geom.type === 'Polygon') {
+    return geom.coordinates.map(ringToPath).join(' ');
+  }
+  if (geom.type === 'MultiPolygon') {
+    return geom.coordinates.map((poly) => poly.map(ringToPath).join(' ')).join(' ');
+  }
   return '';
 }
 
 function featureCentroid(geom) {
-  let sumLon = 0, sumLat = 0, count = 0;
+  let sumLon = 0;
+  let sumLat = 0;
+  let count = 0;
   const walk = (ring) => {
-    for (const pt of ring) { sumLon += pt[0]; sumLat += pt[1]; count++; }
+    for (const pt of ring) {
+      sumLon += pt[0];
+      sumLat += pt[1];
+      count++;
+    }
   };
   if (geom.type === 'Polygon') walk(geom.coordinates[0]);
   else if (geom.type === 'MultiPolygon') {
     let biggest = geom.coordinates[0][0];
-    for (const poly of geom.coordinates) if (poly[0].length > biggest.length) biggest = poly[0];
+    for (const poly of geom.coordinates) {
+      if (poly[0].length > biggest.length) biggest = poly[0];
+    }
     walk(biggest);
   }
   return count ? [sumLon / count, sumLat / count] : [84.1, 28.4];
@@ -65,18 +83,77 @@ export async function loadNepalGeo() {
     loadJson('./data/geo/districts.json'),
     loadJson('./data/geo/nepal_outline.json'),
   ]);
-  const indexed = districts.features.map((f) => ({
-    ...f,
-    _path: geometryToPath(f.geometry),
-    _centroid: featureCentroid(f.geometry),
-  }));
-  geoCache = { districts: indexed, outlinePaths: outline.features.map((f) => geometryToPath(f.geometry)) };
+  const indexed = districts.features.map((f) => {
+    const [clon, clat] = featureCentroid(f.geometry);
+    return {
+      ...f,
+      _path: geometryToPath(f.geometry),
+      _centroid: [clon, clat],
+    };
+  });
+  const outlinePaths = outline.features.map((f) => geometryToPath(f.geometry));
+  geoCache = { districts: indexed, outlinePaths, outline: outline.features.map((f) => f.geometry) };
   return geoCache;
 }
 
+function pointInRing(lon, lat, ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if (yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+const polygonsOf = (geometry) => (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates);
+const contains = (geometry, lat, lon) => polygonsOf(geometry).some((poly) => pointInRing(lon, lat, poly[0]));
+
+/** Smallest squared distance, in degrees, from a point to a district's border. */
+function distanceTo(geometry, lat, lon) {
+  let best = Infinity;
+  for (const [ring] of polygonsOf(geometry)) {
+    for (let i = 1; i < ring.length; i++) {
+      const [x1, y1] = ring[i - 1];
+      const dx = ring[i][0] - x1;
+      const dy = ring[i][1] - y1;
+      const length = dx * dx + dy * dy;
+      const along = length ? Math.max(0, Math.min(1, ((lon - x1) * dx + (lat - y1) * dy) / length)) : 0;
+      best = Math.min(best, (x1 + along * dx - lon) ** 2 + (y1 + along * dy - lat) ** 2);
+    }
+  }
+  return best;
+}
+
+/**
+ * The district a point in Nepal lies in, as its properties, or null outside Nepal.
+ * The district shapes are simplified and leave thin gaps along shared borders, such as the
+ * river between Kathmandu and Patan. A point in a gap gets the nearest district.
+ */
+export async function findDistrictAt(lat, lon) {
+  const { districts, outline } = await loadNepalGeo();
+  const hit = districts.find((f) => contains(f.geometry, lat, lon));
+  if (hit) return hit.properties;
+  if (!outline.some((geometry) => contains(geometry, lat, lon))) return null;
+  const distances = districts.map((f) => distanceTo(f.geometry, lat, lon));
+  return districts[distances.indexOf(Math.min(...distances))].properties;
+}
+
+/**
+ * Mount an interactive Nepal map into `container`.
+ * Options:
+ *  - colorByDistrict(props) -> CSS color string
+ *  - districtTooltip(props) -> HTML string
+ *  - onDistrictClick(props, centroid)
+ *  - selectedDistrict: string | null
+ *  - points: [{ lat, lon, label, color, radius, tooltipHtml, onClick }]
+ *  - lines: [{ coords: [[lon,lat],...], label, color, width, dashed, tooltipHtml }]
+ *  - legend: [{ color, label }]
+ *  - showProvinceLabels: boolean
+ */
 export async function createNepalMap(container, options = {}) {
   const geo = await loadNepalGeo();
-  const state = {
+  let state = {
     zoom: 1,
     panX: 0,
     panY: 0,
@@ -97,13 +174,13 @@ export async function createNepalMap(container, options = {}) {
 
   container.innerHTML = `
     <div class="map-shell">
-      <div class="map-controls" aria-label="Map zoom controls">
-        <button type="button" data-zoom="in" title="Zoom in">+</button>
-        <button type="button" data-zoom="out" title="Zoom out">−</button>
-        <button type="button" data-zoom="reset" title="Reset view">↺</button>
+      <div class="map-controls" role="group" aria-label="${escapeHtml(t('Map zoom', 'नक्सा जुम'))}">
+        <button type="button" data-zoom="in" title="${escapeHtml(t('Zoom in', 'ठूलो पार्नुहोस्'))}" aria-label="${escapeHtml(t('Zoom in', 'ठूलो पार्नुहोस्'))}">+</button>
+        <button type="button" data-zoom="out" title="${escapeHtml(t('Zoom out', 'सानो पार्नुहोस्'))}" aria-label="${escapeHtml(t('Zoom out', 'सानो पार्नुहोस्'))}">−</button>
+        <button type="button" data-zoom="reset" title="${escapeHtml(t('Reset view', 'सुरुको दृश्य'))}" aria-label="${escapeHtml(t('Reset view', 'सुरुको दृश्य'))}">↺</button>
       </div>
       <div class="map-tooltip" role="status"></div>
-      <svg class="map-svg" viewBox="0 0 ${VIEW_W} ${VIEW_H}" role="img" aria-label="Interactive Heritage Map of Nepal 77 Districts">
+      <svg class="map-svg" viewBox="0 0 ${VIEW_W} ${VIEW_H}" role="group" aria-label="${escapeHtml(t('Map of Nepal, 77 districts', 'नेपालको नक्सा, ७७ जिल्ला'))}">
         <g class="map-viewport"></g>
       </svg>
       <div class="map-legend"></div>
@@ -115,8 +192,11 @@ export async function createNepalMap(container, options = {}) {
   const viewport = container.querySelector('.map-viewport');
   const tooltip = container.querySelector('.map-tooltip');
   const legendEl = container.querySelector('.map-legend');
+  let drag = null;
+  let dragged = false;
 
   function applyTransform() {
+    shell.classList.toggle('is-zoomed', state.zoom > 1);
     const cx = VIEW_W / 2;
     const cy = VIEW_H / 2;
     viewport.setAttribute(
@@ -132,32 +212,61 @@ export async function createNepalMap(container, options = {}) {
     const rect = shell.getBoundingClientRect();
     let left = e.clientX - rect.left + 14;
     let top = e.clientY - rect.top - 12;
-    if (left + 260 > rect.width) left = Math.max(8, e.clientX - rect.left - 265);
-    if (top + 115 > rect.height) top = Math.max(8, rect.height - 120);
+    if (left + 250 > rect.width) left = Math.max(8, e.clientX - rect.left - 255);
+    if (top + 110 > rect.height) top = Math.max(8, rect.height - 115);
     tooltip.style.left = `${left}px`;
     tooltip.style.top = `${Math.max(8, top)}px`;
   }
 
-  function hideTooltip() { tooltip.style.display = 'none'; }
+  function hideTooltip() {
+    tooltip.style.display = 'none';
+  }
+
+  /** The nearest district whose centre lies in the direction of an arrow key. */
+  function neighbour(index, key) {
+    const [lon, lat] = geo.districts[index]._centroid;
+    const [ax, ay] = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[key];
+    let best = null;
+    geo.districts.forEach((f, i) => {
+      const dx = (f._centroid[0] - lon) * COS_MID;
+      const dy = f._centroid[1] - lat;
+      const along = dx * ax + dy * ay;
+      const across = Math.abs(dx * ay) + Math.abs(dy * ax);
+      if (i === index || along <= 0 || across > along * 1.5) return;
+      const cost = along + across * 2;
+      if (!best || cost < best.cost) best = { i, cost };
+    });
+    return best ? best.i : index;
+  }
 
   function render() {
+    const hasSelection =
+      state.selectedDistrict &&
+      geo.districts.some((f) => f.properties.name.toLowerCase() === state.selectedDistrict.toLowerCase());
     const districtPaths = geo.districts
       .map((f, idx) => {
         const p = f.properties;
         const fill = state.colorByDistrict(p) || '#e7dfd3';
         const isSel = state.selectedDistrict && p.name.toLowerCase() === state.selectedDistrict.toLowerCase();
-        return `<path class="map-district${isSel ? ' selected' : ''}" data-didx="${idx}" d="${f._path}" fill="${fill}"></path>`;
+        // One tab stop for the whole map; arrow keys move between districts.
+        const tabStop = isSel || (!hasSelection && idx === 0) ? 0 : -1;
+        const keyboard = state.onDistrictClick ? ` tabindex="${tabStop}" role="button" aria-label="${escapeHtml(p.name)}"` : '';
+        return `<path class="map-district${isSel ? ' selected' : ''}" data-didx="${idx}" d="${f._path}" style="fill:${fill}"${keyboard}></path>`;
       })
       .join('');
 
-    const outlines = geo.outlinePaths.map((d) => `<path class="map-outline" d="${d}"></path>`).join('');
+    const outlines = geo.outlinePaths
+      .map((d) => `<path class="map-outline" d="${d}"></path>`)
+      .join('');
 
     const linesSvg = (state.lines || [])
       .map((ln, idx) => {
-        const pts = (ln.coords || []).map(([lon, lat]) => projectPoint(lon, lat).map((v) => v.toFixed(1)).join(',')).join(' ');
+        const pts = (ln.coords || [])
+          .map(([lon, lat]) => projectPoint(lon, lat).map((v) => v.toFixed(1)).join(','))
+          .join(' ');
         if (!pts) return '';
         const dash = ln.dashed ? ' stroke-dasharray="6,4"' : '';
-        return `<polyline data-lidx="${idx}" points="${pts}" fill="none" stroke="${ln.color || '#9e3528'}" stroke-width="${ln.width || 2.6}" stroke-linecap="round" stroke-linejoin="round"${dash} style="cursor:pointer"></polyline>`;
+        return `<polyline data-lidx="${idx}" points="${pts}" fill="none" stroke="${ln.color || '#9e3528'}" stroke-width="${ln.width || 2.8}" stroke-linecap="round" stroke-linejoin="round"${dash} style="cursor:pointer"></polyline>`;
       })
       .join('');
 
@@ -165,12 +274,14 @@ export async function createNepalMap(container, options = {}) {
       .map((pt, idx) => {
         const [x, y] = projectPoint(pt.lon, pt.lat);
         const r = pt.radius || 5.5;
+        // Near the right edge the label goes on the other side, so it is not cut off.
+        const labelLeft = x + r + (pt.label || '').length * 6 > VIEW_W;
         return `
           <g class="map-point" data-pidx="${idx}" style="cursor:pointer">
-            <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${pt.color || '#9e3528'}" stroke="#ffffff" stroke-width="1.6"></circle>
+            <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${pt.color || '#9e3528'}" fill-opacity="${pt.opacity ?? 1}" stroke="#ffffff" stroke-width="${r < 5 ? 0.8 : 1.6}"></circle>
             ${
               pt.showLabel
-                ? `<text x="${(x + r + 3).toFixed(1)}" y="${(y + 3.5).toFixed(1)}" font-size="10.2" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--surface)" stroke-width="3">${escapeHtml(pt.label || '')}</text>`
+                ? `<text x="${(labelLeft ? x - r - 3 : x + r + 3).toFixed(1)}" text-anchor="${labelLeft ? 'end' : 'start'}" y="${(y + 3.5).toFixed(1)}" font-size="10.5" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--surface)" stroke-width="3">${escapeHtml(pt.label || '')}</text>`
                 : ''
             }
           </g>
@@ -191,7 +302,7 @@ export async function createNepalMap(container, options = {}) {
       ? provAnchors
           .map((pr) => {
             const [x, y] = projectPoint(pr.lon, pr.lat);
-            return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink-faint)" opacity="0.7" pointer-events="none" style="letter-spacing:0.06em;text-transform:uppercase">${pr.name}</text>`;
+            return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink-faint)" opacity="0.72" pointer-events="none" style="letter-spacing:0.06em;text-transform:uppercase">${pr.name}</text>`;
           })
           .join('')
       : '';
@@ -202,56 +313,142 @@ export async function createNepalMap(container, options = {}) {
     if (state.legend && state.legend.length) {
       legendEl.style.display = 'flex';
       legendEl.innerHTML = state.legend
-        .map((item) => `<span class="legend-item"><span class="legend-swatch" style="background:${item.color}"></span>${escapeHtml(item.label)}</span>`)
+        .map(
+          (item) =>
+            `<span class="legend-item"><span class="legend-swatch" style="background:${item.color}"></span>${escapeHtml(item.label)}</span>`
+        )
         .join('');
     } else {
       legendEl.style.display = 'none';
     }
   }
 
-  viewport.addEventListener('mousemove', (e) => {
+  // Event delegation on SVG
+  viewport.addEventListener('pointermove', (e) => {
     const ptEl = e.target.closest('[data-pidx]');
-    if (ptEl) { const pt = state.points[Number(ptEl.dataset.pidx)]; if (pt) showTooltip(e, pt.tooltipHtml || `<strong>${escapeHtml(pt.label || '')}</strong>`); return; }
+    if (ptEl) {
+      const pt = state.points[Number(ptEl.dataset.pidx)];
+      if (pt) showTooltip(e, pt.tooltipHtml || `<strong>${escapeHtml(pt.label || '')}</strong>`);
+      return;
+    }
     const lnEl = e.target.closest('[data-lidx]');
-    if (lnEl) { const ln = state.lines[Number(lnEl.dataset.lidx)]; if (ln) showTooltip(e, ln.tooltipHtml || `<strong>${escapeHtml(ln.label || '')}</strong>`); return; }
+    if (lnEl) {
+      const ln = state.lines[Number(lnEl.dataset.lidx)];
+      if (ln) showTooltip(e, ln.tooltipHtml || `<strong>${escapeHtml(ln.label || '')}</strong>`);
+      return;
+    }
     const dEl = e.target.closest('[data-didx]');
-    if (dEl) { const feat = geo.districts[Number(dEl.dataset.didx)]; if (feat) showTooltip(e, state.districtTooltip(feat.properties)); return; }
+    if (dEl) {
+      const feat = geo.districts[Number(dEl.dataset.didx)];
+      if (feat) showTooltip(e, state.districtTooltip(feat.properties));
+      return;
+    }
     hideTooltip();
   });
-  svg.addEventListener('mouseleave', hideTooltip);
+
+  svg.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse') hideTooltip(); // after a tap, the tooltip should stay readable
+  });
+
+  viewport.addEventListener('keydown', (e) => {
+    const dEl = e.target.closest('[data-didx]');
+    if (!dEl) return;
+    if (e.key.startsWith('Arrow')) {
+      e.preventDefault();
+      const next = viewport.querySelector(`[data-didx="${neighbour(Number(dEl.dataset.didx), e.key)}"]`);
+      dEl.setAttribute('tabindex', '-1');
+      next.setAttribute('tabindex', '0');
+      next.focus();
+      return;
+    }
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    const index = dEl.dataset.didx;
+    dEl.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    viewport.querySelector(`[data-didx="${index}"]`)?.focus();
+  });
 
   viewport.addEventListener('click', (e) => {
+    if (dragged) return;
     const ptEl = e.target.closest('[data-pidx]');
-    if (ptEl) { const pt = state.points[Number(ptEl.dataset.pidx)]; if (pt && typeof pt.onClick === 'function') pt.onClick(pt); return; }
+    if (ptEl) {
+      const pt = state.points[Number(ptEl.dataset.pidx)];
+      if (pt && typeof pt.onClick === 'function') pt.onClick(pt);
+      return;
+    }
     const dEl = e.target.closest('[data-didx]');
     if (dEl) {
       const feat = geo.districts[Number(dEl.dataset.didx)];
       if (feat) {
         state.selectedDistrict = feat.properties.name;
         render();
-        if (typeof state.onDistrictClick === 'function') state.onDistrictClick(feat.properties, feat._centroid);
+        if (typeof state.onDistrictClick === 'function') {
+          state.onDistrictClick(feat.properties, feat._centroid);
+        }
       }
     }
   });
 
-  let dragging = false, startX = 0, startY = 0;
-  svg.addEventListener('mousedown', (e) => { if (state.zoom <= 1) return; dragging = true; startX = e.clientX; startY = e.clientY; });
-  window.addEventListener('mousemove', (e) => { if (!dragging) return; state.panX += (e.clientX - startX) * 0.9; state.panY += (e.clientY - startY) * 0.9; startX = e.clientX; startY = e.clientY; applyTransform(); });
-  window.addEventListener('mouseup', () => { dragging = false; });
+  // Zoom and drag. Pointer events cover mouse, pen and touch, and pointer capture keeps the
+  // listeners on this map, so nothing is left behind on `window` when the page changes.
+  svg.addEventListener('pointerdown', (e) => {
+    dragged = false;
+    if (state.zoom <= 1) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    if (!dragged && Math.hypot(dx, dy) < 5) return;
+    if (!dragged) {
+      dragged = true;
+      svg.setPointerCapture(e.pointerId);
+      hideTooltip();
+    }
+    const unitsPerPixel = VIEW_W / svg.getBoundingClientRect().width;
+    const limitX = (VIEW_W / 2) * state.zoom;
+    const limitY = (VIEW_H / 2) * state.zoom;
+    state.panX = Math.max(-limitX, Math.min(limitX, state.panX + dx * unitsPerPixel));
+    state.panY = Math.max(-limitY, Math.min(limitY, state.panY + dy * unitsPerPixel));
+    drag.x = e.clientX;
+    drag.y = e.clientY;
+    applyTransform();
+  });
+  const endDrag = () => {
+    drag = null;
+  };
+  svg.addEventListener('pointerup', endDrag);
+  svg.addEventListener('pointercancel', endDrag);
 
   container.querySelectorAll('.map-controls button').forEach((btn) => {
     btn.addEventListener('click', () => {
       const act = btn.dataset.zoom;
       if (act === 'in') state.zoom = Math.min(4.2, state.zoom * 1.35);
-      else if (act === 'out') { state.zoom = Math.max(1, state.zoom / 1.35); if (state.zoom === 1) { state.panX = 0; state.panY = 0; } }
-      else { state.zoom = 1; state.panX = 0; state.panY = 0; }
+      else if (act === 'out') {
+        state.zoom = Math.max(1, state.zoom / 1.35);
+        if (state.zoom === 1) {
+          state.panX = 0;
+          state.panY = 0;
+        }
+      } else {
+        state.zoom = 1;
+        state.panX = 0;
+        state.panY = 0;
+      }
       applyTransform();
     });
   });
 
   render();
+
   return {
-    update(patch = {}) { Object.assign(state, patch); render(); },
-    getDistricts() { return geo.districts; },
+    update(patch = {}) {
+      Object.assign(state, patch);
+      render();
+    },
+    getDistricts() {
+      return geo.districts;
+    },
   };
 }

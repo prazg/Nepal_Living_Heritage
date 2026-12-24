@@ -126,14 +126,7 @@ export async function renderEpigraphyHub(container, ctx = {}) {
   const totalLangs = languagesData.metadata?.totalLanguages || 124;
   const kusunda = (languagesData.endangeredLanguages || []).find((l) => l.id === 'kusunda');
 
-  const issueUrl = generateGitHubIssueUrl(
-    'inscription-epigraphy.yml',
-    '[Epigraphy] Inscription Documentation Submission',
-    {
-      era: 'Licchavi / Khasa Malla / Malla / Shah',
-      location: 'Site, Municipality, District, Province',
-    }
-  );
+  const issueUrl = generateGitHubIssueUrl('inscription-epigraphy.yml', '[Epigraphy] ');
 
   container.innerHTML = `
     <section class="hero-banner">
@@ -494,8 +487,8 @@ async function renderInscriptionsTab(root, data, defaultIssueUrl) {
     }
     const insIssueUrl = generateGitHubIssueUrl(
       'inscription-epigraphy.yml',
-      `[Epigraphy Update] ${ins.name}`,
-      { inscription_id: ins.id, district: ins.district, era: ins.era }
+      `[Epigraphy] ${ins.name}`,
+      { site_name: ins.name, province: ins.province, district: ins.district, era_date: ins.dateDisplay }
     );
     inspectorEl.innerHTML = `
       <div class="flex-between mb-1">
@@ -794,20 +787,20 @@ function renderScriptsTab(root, data) {
         <div class="card" style="margin:0;background:var(--bg-subtle)">
           <span class="badge badge-gold mb-1">SIL OFL Font</span>
           <h4>Callijatra &amp; Nithya Ranjana</h4>
-          <p class="text-xs">Community calligraphy revival &amp; free SIL Open Font License typeface for Rañjanā (supporting UTC L2/23-028).</p>
-          <a class="btn btn-sm" href="https://callijatra.com/" target="_blank" rel="noopener">↗ callijatra.com</a>
+          <p class="text-xs">Community calligraphy revival &amp; free SIL Open Font License typeface for Rañjanā, which has no Unicode block yet.</p>
+          <a class="btn btn-sm" href="https://callijatra.org.np/" target="_blank" rel="noopener">↗ callijatra.org.np</a>
         </div>
         <div class="card" style="margin:0;background:var(--bg-subtle)">
           <span class="badge badge-terracotta mb-1">UTC Pipeline</span>
           <h4>Rañjanā (L2/23-028) &amp; Bhujimol (L2/14-283)</h4>
           <p class="text-xs">Official Unicode Technical Committee proposals led by Nepal Lipi Guthi, Callijatra &amp; SEI (UC Berkeley).</p>
-          <a class="btn btn-sm" href="https://www.unicode.org/L2/L2023/23028-ranjana-script.pdf" target="_blank" rel="noopener">↗ UTC L2/23-028 PDF</a>
+          <a class="btn btn-sm" href="https://www.unicode.org/L2/L2023/23028-ranjana.pdf" target="_blank" rel="noopener">↗ UTC L2/23-028 PDF</a>
         </div>
         <div class="card" style="margin:0;background:var(--bg-subtle)">
           <span class="badge badge-lapis mb-1">180,000+ MSS</span>
           <h4>Documenta Nepalica / NGMCP</h4>
           <p class="text-xs">Heidelberg Academy &amp; Hamburg cataloguing of Licchavi, Newa, Maithili, Tibetan, and Shah-era documents.</p>
-          <a class="btn btn-sm" href="https://www.hadw-bw.de/en/research/research-center/documents-history-religion-and-law-pre-modern-nepal" target="_blank" rel="noopener">↗ Documenta Nepalica</a>
+          <a class="btn btn-sm" href="https://nepalica.hadw-bw.de/nepal/" target="_blank" rel="noopener">↗ Documenta Nepalica</a>
         </div>
         <div class="card" style="margin:0;background:var(--bg-subtle)">
           <span class="badge badge-malachite mb-1">Unicode 16.0</span>

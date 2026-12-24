@@ -34,9 +34,9 @@ const LENS_COPY = {
     titleEn: 'Dharohar Nepal: Living Heritage Across Stone, Water, Script & Commons',
     titleNe: 'धरोहर नेपाल: शिला, जल, लिपि र सामुदायिक सम्पदाको जीवन्त अभिलेख',
     descEn:
-      'An open-access observatory of cultural heritage inside Nepal—connecting 2,067+ monuments, 573 Kathmandu Valley stone spouts, 124 mother tongues, 14 scripts, dual Bikram & Nepal Sambat ritual calendars, indigenous commons, and 120+ repatriated deities returning to living shrines.',
+      'An open-access observatory of cultural heritage inside Nepal—connecting 2,067+ monuments, 573 Kathmandu Valley stone spouts, 124 mother tongues, 14 scripts, dual Bikram & Nepal Sambat ritual calendars, indigenous commons, and stolen deities going back to their shrines.',
     descNe:
-      'नेपालभित्रका २,०६७+ स्मारक, ५७३ ढुङ्गेधारा, १२४ मातृभाषा, १४ लिपि, विक्रम र नेपाल संवत् जात्रा चक्र, आदिवासी सामुदायिक संस्था र १२०+ फर्किएका मूर्त सम्पदाको एकीकृत खुला वेधशाला।',
+      'नेपालभित्रका २,०६७+ स्मारक, ५७३ ढुङ्गेधारा, १२४ मातृभाषा, १४ लिपि, विक्रम र नेपाल संवत् जात्रा चक्र, आदिवासी सामुदायिक संस्था र मूल मन्दिरमा फर्किँदै गरेका देवमूर्तिको एकीकृत खुला वेधशाला।',
     ctas: [
       { labelEn: 'Explore 573 Hitis & Monuments', labelNe: 'हिति र स्मारक हेर्नुहोस्', hub: 'architecture', sub: 'hiti', style: 'btn-primary' },
       { labelEn: 'Repatriated Gods In-Situ', labelNe: 'सम्पदा फिर्ता अभिलेख', hub: 'commons', sub: 'repatriation', style: 'btn-gold' },
@@ -125,10 +125,10 @@ const KPI_CARDS = [
     accent: '',
     labelEn: 'UNESCO World Heritage',
     labelNe: 'युनेस्को विश्व सम्पदा',
-    valueEn: '2 Cultural + 15 Tent.',
-    valueNe: '२ सांस्कृतिक + १५ सम्भावित',
-    noteEn: 'Kathmandu Valley (121bis), Lumbini (666); Tilaurakot deferred Jul 2025',
-    noteNe: 'काठमाडौं उपत्यका, लुम्बिनी; तिलौराकोट (जुलाई २०२५ स्थगित)',
+    valueEn: '4 Sites + 15 Tentative',
+    valueNe: '४ स्थल + १५ सम्भावित',
+    noteEn: 'Kathmandu Valley, Lumbini, Sagarmatha, Chitwan; Tilaurakot deferred Jul 2025',
+    noteNe: 'काठमाडौं उपत्यका, लुम्बिनी, सगरमाथा, चितवन; तिलौराकोट (जुलाई २०२५ स्थगित)',
     hub: 'architecture',
     sub: 'monuments',
   },
@@ -184,8 +184,8 @@ const KPI_CARDS = [
     valueNe: '१,८०,०००+ पाण्डुलिपि',
     noteEn: 'NGMCP / NGMPP microfilmed palm-leaf, thyasaphu & paper texts',
     noteNe: 'ताडपत्र, थ्यासफू र कागजी ग्रन्थ (NGMCP / राष्ट्रिय अभिलेखालय)',
-    hub: 'epigraphy',
-    sub: 'manuscripts',
+    hub: 'archives',
+    sub: 'archives',
   },
   {
     accent: 'gold',
@@ -211,12 +211,12 @@ const KPI_CARDS = [
   },
   {
     accent: '',
-    labelEn: 'Sacred Repatriations',
+    labelEn: 'Returned from the US',
     labelNe: 'सम्पदा फिर्ता',
-    valueEn: '120+ Deities',
-    valueNe: '१२०+ मूर्ति फिर्ता',
-    noteEn: 'US-to-Nepal returns through Jun 2026 · Taleju #130700 pending',
-    noteNe: '२०२६ जुनसम्म अमेरिकाबाट फिर्ता · तलेजु #१३०७०० प्रतीक्षारत',
+    valueEn: '127 Objects',
+    valueNe: '१२७ वस्तु फिर्ता',
+    noteEn: '203 from all countries by Jul 2026 · Taleju necklace still in Chicago',
+    noteNe: '२०२६ जुलाईसम्म सबै देशबाट २०३ · तलेजु कण्ठहार अझै शिकागोमा',
     hub: 'commons',
     sub: 'repatriation',
   },
@@ -226,8 +226,8 @@ const KPI_CARDS = [
     labelNe: '२०७२ भूकम्प क्षति',
     valueEn: '920 Monuments',
     valueNe: '९२० स्मारक',
-    noteEn: 'Damaged across 31 districts in Apr–May 2015 Gorkha earthquakes',
-    noteNe: '३१ जिल्लामा क्षतिग्रस्त ऐतिहासिक सम्पदाको पुनर्निर्माण',
+    noteEn: 'Damaged in 32 districts in 2015 · 825 rebuilt by Aug 2026',
+    noteNe: '३२ जिल्लामा क्षति · २०२६ अगस्टसम्म ८२५ पुनर्निर्माण',
     hub: 'architecture',
     sub: 'typology',
   },
@@ -498,7 +498,7 @@ export async function renderOverviewHub(container, ctx = {}) {
           <label class="chip active" style="display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer">
             <input type="checkbox" data-layer="repatriation" checked style="accent-color:#b8293d" />
             <span class="legend-swatch" style="background:#b8293d;border-radius:50%"></span>
-            <span>${escapeHtml(t(`Repatriation Shrines (${repatCases.length})`, `फिर्ता/प्रतीक्षारत मन्दिर (${repatCases.length})`))}</span>
+            <span>${escapeHtml(t(`Returned and Missing Deities (${repatCases.length})`, `फिर्ता भएका र हराएका देवमूर्ति (${formatNumber(repatCases.length)})`))}</span>
           </label>
           <label class="chip active" style="display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer">
             <input type="checkbox" data-layer="chronology" checked style="accent-color:#243c7a" />
@@ -807,10 +807,15 @@ export async function renderOverviewHub(container, ctx = {}) {
         const isPending = c.status === 'Pending / Active Campaign';
         const isInSitu = c.status === 'Reinstalled In-Situ';
         const ptColor = isPending ? '#b8293d' : isInSitu ? '#1e5f4b' : '#a67212';
+        const statusText = isPending
+          ? t('Not yet returned', 'फिर्ता हुन बाँकी')
+          : isInSitu
+            ? t('Back in place', 'मूल स्थानमा पुनर्स्थापित')
+            : t('Returned to Nepal', 'नेपाल फिर्ता');
         pts.push({
           id: `repat-${c.id}`,
           layer: 'repatriation',
-          layerLabel: c.status,
+          layerLabel: statusText,
           label: c.artifact,
           subLabel: c.artifactNe || '',
           province: normProv(c.province),
@@ -824,7 +829,7 @@ export async function renderOverviewHub(container, ctx = {}) {
           summary: c.notes,
           targetHub: 'commons',
           targetSub: 'repatriation',
-          tooltipHtml: `<strong>${escapeHtml(c.artifact)}</strong><br><span style="color:${ptColor};font-weight:700">${escapeHtml(c.status)}</span><br><span style="color:var(--ink-muted)">${escapeHtml(c.originalShrine)}</span>`,
+          tooltipHtml: `<strong>${escapeHtml(c.artifact)}</strong><br><span style="color:${ptColor};font-weight:700">${escapeHtml(statusText)}</span><br><span style="color:var(--ink-muted)">${escapeHtml(c.originalShrine)}</span>`,
         });
       }
     }
@@ -897,8 +902,8 @@ export async function renderOverviewHub(container, ctx = {}) {
             <p class="text-sm">
               ${escapeHtml(
                 t(
-                  'Use the checkboxes above to toggle Sacred Landscapes (14), Repatriated/Pending Shrines (16), 2,300-Year Chronology Sites (14), and UNESCO/Regional Highlights (10). Zoom and pan into Kathmandu Valley, Lumbini, Mustang, or Karnali.',
-                  'माथिका चेकबक्स प्रयोग गरी पवित्र भू-दृश्य (१४), फिर्ता/प्रतीक्षारत मन्दिर (१६), कालक्रम स्थल (१४) र युनेस्को/क्षेत्रीय स्थल (१०) हेर्नुहोस्।'
+                  'Use the checkboxes above to show or hide sacred landscapes, returned and missing deities, chronology sites, and UNESCO and regional highlights. Zoom and pan into Kathmandu Valley, Lumbini, Mustang, or Karnali.',
+                  'माथिका चेकबक्स प्रयोग गरी पवित्र भू-दृश्य, फिर्ता भएका र हराएका देवमूर्ति, कालक्रम स्थल र युनेस्को/क्षेत्रीय स्थल हेर्नुहोस्।'
                 )
               )}
             </p>

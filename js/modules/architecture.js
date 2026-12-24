@@ -21,6 +21,7 @@ import {
   showToast,
 } from '../core/heritageCore.js';
 import { createNepalMap } from '../core/mapEngine.js';
+import { renderOpenSites } from './openSites.js';
 import {
   renderBarChart,
   renderStackedBar,
@@ -196,9 +197,9 @@ export async function renderArchitectureHub(container, ctx = {}) {
 
     <section class="kpi-grid" aria-label="${escapeHtml(t('Architecture & Hazard Key Indicators', 'वास्तुकला तथा जोखिम प्रमुख सूचकहरू'))}">
       <div class="kpi-card">
-        <div class="kpi-label">${escapeHtml(t('UNESCO Cultural Heritage', 'युनेस्को सांस्कृतिक सम्पदा'))}</div>
-        <div class="kpi-value">${escapeHtml(t('2 WHS + 15 Tentative', '२ विश्व सम्पदा + १५ सम्भावित'))}</div>
-        <div class="kpi-note">${escapeHtml(t('7 Valley Zones (1979) + Lumbini (1997)', 'उपत्यकाका ७ क्षेत्र + लुम्बिनी'))}</div>
+        <div class="kpi-label">${escapeHtml(t('UNESCO World Heritage', 'युनेस्को विश्व सम्पदा'))}</div>
+        <div class="kpi-value">${escapeHtml(t('4 listed + 15 tentative', '४ सूचीकृत + १५ सम्भावित'))}</div>
+        <div class="kpi-note">${escapeHtml(t('Kathmandu Valley, Lumbini, Chitwan, Sagarmatha', 'काठमाडौं उपत्यका, लुम्बिनी, चितवन, सगरमाथा'))}</div>
       </div>
       <div class="kpi-card gold">
         <div class="kpi-label">${escapeHtml(t('DANAM Open Inventory', 'DANAM खुला अभिलेख'))}</div>
@@ -208,7 +209,7 @@ export async function renderArchitectureHub(container, ctx = {}) {
       <div class="kpi-card lapis">
         <div class="kpi-label">${escapeHtml(t('Valley Stone Spouts', 'उपत्यकाका ढुङ्गेधारा (हिति)'))}</div>
         <div class="kpi-value">${escapeHtml(formatNumber(hitiData.kvwsmb2019.hitis.total))}</div>
-        <div class="kpi-note">${escapeHtml(t('KVWSMB 2019 · 224 flowing (~2.4 MLD)', 'KVWSMB 2019 · २२४ चालु (~२.४ MLD)'))}</div>
+        <div class="kpi-note">${escapeHtml(t('224 still flowing (KVWSMB, 2019)', '२२४ अझै चालु (KVWSMB, २०१९)'))}</div>
       </div>
       <div class="kpi-card malachite">
         <div class="kpi-label">${escapeHtml(t('Bahas & Bahis', 'बहाः र बही विहार'))}</div>
@@ -218,12 +219,12 @@ export async function renderArchitectureHub(container, ctx = {}) {
       <div class="kpi-card vermilion">
         <div class="kpi-label">${escapeHtml(t('2015 Quake Monuments', '२०७२ भूकम्प क्षति स्मारक'))}</div>
         <div class="kpi-value">${escapeHtml(formatNumber(typologyData.quake2015.totalDamaged))}</div>
-        <div class="kpi-note">${escapeHtml(t('Mw 7.8 · 20 heavily affected districts', 'Mw ७.८ · २० अति प्रभावित जिल्ला'))}</div>
+        <div class="kpi-note">${escapeHtml(t(`Damaged across ${typologyData.quake2015.affectedDistricts} districts`, `${formatNumber(typologyData.quake2015.affectedDistricts)} जिल्लामा क्षति`))}</div>
       </div>
       <div class="kpi-card malachite">
         <div class="kpi-label">${escapeHtml(t('Post-2015 Rebuilt', 'पुनःनिर्माण प्रगति'))}</div>
-        <div class="kpi-value">${escapeHtml(t('84%+', '८४%+'))}</div>
-        <div class="kpi-note">${escapeHtml(t('~770–780+ rebuilt (Mid-2024 DoA)', '~७७०–७८०+ सम्पन्न (DoA २०२४)'))}</div>
+        <div class="kpi-value">${escapeHtml(formatNumber(typologyData.quake2015.doaProgressAug2026.rebuiltCount))}</div>
+        <div class="kpi-note">${escapeHtml(t('Of 920, by August 2026', '९२० मध्ये, अगस्ट २०२६ सम्म'))}</div>
       </div>
     </section>
 
@@ -281,10 +282,7 @@ function renderHitiSubTab(root, data) {
   const issueHitiUrl = generateGitHubIssueUrl(
     'hiti-condition-log.yml',
     '[Hiti Condition] ',
-    {
-      municipality: 'Lalitpur / Kathmandu / Bhaktapur',
-      status: 'Flowing / Seasonal / Dry / At Risk',
-    }
+    { province: 'Bagmati' }
   );
 
   root.innerHTML = `
@@ -342,7 +340,7 @@ function renderHitiSubTab(root, data) {
         <div class="mb-2">
           <div class="flex-between text-sm mb-1">
             <strong>${escapeHtml(t('573 Stone Spouts (Hitis)', '५७३ ढुङ्गेधारा (हिति)'))}</strong>
-            <span class="badge badge-malachite">${escapeHtml(t('~2.4 MLD Combined Active Yield', '~२.४ MLD सक्रिय प्रवाह'))}</span>
+            <span class="badge badge-malachite">${escapeHtml(t('KVWSMB survey, 2019', 'KVWSMB सर्वेक्षण, २०१९'))}</span>
           </div>
           ${renderStackedBar({
             total: kvw.hitis.total,
@@ -797,6 +795,9 @@ async function renderMonumentsSubTab(root, data) {
       </div>
     </div>
 
+    <!-- Weekly open-data snapshots -->
+    <div id="open-sites-slot"></div>
+
     <!-- Institutional Archive Baselines (DANAM & DoA) -->
     <div class="grid-2 mt-2">
       <div class="card">
@@ -946,9 +947,13 @@ async function renderMonumentsSubTab(root, data) {
       </div>
 
       <div class="flex-row mt-1">
-        <button type="button" class="btn btn-primary btn-sm" id="btn-fetch-wiki">
+        ${
+          site.wikipediaTitle
+            ? `<button type="button" class="btn btn-primary btn-sm" id="btn-fetch-wiki">
           🌐 ${escapeHtml(t('Fetch Live Wikipedia Summary', 'प्रत्यक्ष विकिपिडिया सारांश ल्याउनुहोस्'))}
-        </button>
+        </button>`
+            : ''
+        }
         <button type="button" class="btn btn-lapis btn-sm" id="btn-fetch-unesco">
           🏛 ${escapeHtml(t('Fetch Live UNESCO Open Data', 'प्रत्यक्ष युनेस्को खुला डाटा'))}
         </button>
@@ -1205,6 +1210,7 @@ async function renderMonumentsSubTab(root, data) {
   });
 
   refreshView();
+  renderOpenSites(root.querySelector('#open-sites-slot'));
 }
 
 /* ==========================================================================
@@ -1216,15 +1222,10 @@ function renderTypologyHazardsSubTab(root, data) {
   let activeMilestoneId = data.quake2015.milestones[4]?.id || data.quake2015.milestones[0]?.id;
 
   const qk = data.quake2015;
+  const latest = qk.doaProgressAug2026;
   const th = data.thameGlof2024;
 
-  const hazardIssueUrl = generateGitHubIssueUrl(
-    'monument-hazard-report.yml',
-    '[Monument Hazard] ',
-    {
-      hazard_type: 'Seismic / GLOF / Flood / Encroachment / Aquifer Loss',
-    }
-  );
+  const hazardIssueUrl = generateGitHubIssueUrl('monument-hazard-report.yml', '[Monument Hazard] ');
 
   root.innerHTML = `
     <!-- Section A: 8 Architectural Typologies Visual Key -->
@@ -1271,7 +1272,7 @@ function renderTypologyHazardsSubTab(root, data) {
       <div class="card-header">
         <div>
           <h2 class="card-title">${escapeHtml(t(qk.eventTitle, qk.eventTitleNe))}</h2>
-          <p class="card-subtitle">${escapeHtml(qk.dateAd)} (${escapeHtml(qk.dateBs)}) · ${escapeHtml(qk.magnitude)} · ${escapeHtml(t(`${qk.affectedDistricts} heavily affected districts`, `${formatNumber(qk.affectedDistricts)} अति प्रभावित जिल्ला`))}</p>
+          <p class="card-subtitle">${escapeHtml(qk.dateAd)} (${escapeHtml(qk.dateBs)}) · ${escapeHtml(qk.magnitude)} · ${escapeHtml(t(`monuments damaged in ${qk.affectedDistricts} districts`, `${formatNumber(qk.affectedDistricts)} जिल्लाका स्मारकमा क्षति`))}</p>
         </div>
         <div class="flex-row">
           <button type="button" class="btn btn-sm" id="btn-export-quake-csv">⬇ ${escapeHtml(t('Milestones CSV', 'उपलब्धि CSV'))}</button>
@@ -1284,27 +1285,18 @@ function renderTypologyHazardsSubTab(root, data) {
       <div class="grid-2 mb-2">
         <div>
           <div class="flex-between text-sm mb-1">
-            <strong>${escapeHtml(t('Mid-2024 DoA Reconstruction Share (920 Baseline)', 'सन् २०२४ मध्यसम्मको पुरातत्व विभाग प्रगति (९२० स्मारक)'))}</strong>
-            <span class="badge badge-malachite">${escapeHtml(qk.doaProgressMid2024.rebuiltRangeDisplay)}</span>
+            <strong>${escapeHtml(t('Rebuilt by August 2026, of 920 damaged', 'क्षतिग्रस्त ९२० मध्ये अगस्ट २०२६ सम्म पुनःनिर्मित'))}</strong>
+            <span class="badge badge-malachite">${escapeHtml(latest.rebuiltDisplay)}</span>
           </div>
           ${renderStackedBar({
             total: qk.totalDamaged,
             segments: [
-              {
-                label: t('Rebuilt by Mid-2024', 'पुनःनिर्माण सम्पन्न (२०२४ मध्य)'),
-                value: qk.doaProgressMid2024.rebuiltApprox,
-                displayValue: '~770–780+',
-                color: 'var(--malachite)',
-              },
-              {
-                label: t('Ongoing / Remaining', 'निर्माणाधीन / बाँकी'),
-                value: qk.doaProgressMid2024.remainingApprox,
-                displayValue: '~140–150',
-                color: 'var(--gold)',
-              },
+              { label: t('Rebuilt', 'पुनःनिर्माण सम्पन्न'), value: latest.rebuiltCount, color: 'var(--malachite)' },
+              { label: t('Ongoing or remaining', 'निर्माणाधीन / बाँकी'), value: latest.remainingCount, color: 'var(--gold)' },
             ],
           })}
-          <p class="text-xs text-muted mt-1" style="margin-bottom:0">${escapeHtml(qk.doaProgressMid2024.note)}</p>
+          <p class="text-xs text-muted mt-1" style="margin-bottom:0">${escapeHtml(latest.note)}
+            <a href="${escapeHtml(latest.sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(latest.sourceTitle)}</a></p>
         </div>
 
         <div>
@@ -1313,7 +1305,7 @@ function renderTypologyHazardsSubTab(root, data) {
             maxVal: qk.totalDamaged,
             items: [
               {
-                label: t('2015 Baseline Damaged (20 Districts)', '२०७२ मा क्षतिग्रस्त जम्मा स्मारक'),
+                label: t('Damaged in 2015', '२०७२ मा क्षतिग्रस्त जम्मा स्मारक'),
                 value: qk.totalDamaged,
                 displayValue: `${formatNumber(qk.totalDamaged)} (100%)`,
                 color: 'var(--vermilion)',
@@ -1328,6 +1320,12 @@ function renderTypologyHazardsSubTab(root, data) {
                 label: t('Mid-2024 DoA Progress Audit', '२०२४ मध्य · पुरातत्व विभाग प्रगति'),
                 value: qk.doaProgressMid2024.rebuiltApprox,
                 displayValue: qk.doaProgressMid2024.rebuiltRangeDisplay,
+                color: 'var(--gold)',
+              },
+              {
+                label: t('August 2026', 'अगस्ट २०२६'),
+                value: latest.rebuiltCount,
+                displayValue: latest.rebuiltDisplay,
                 color: 'var(--malachite)',
               },
             ],
@@ -1406,7 +1404,7 @@ function renderTypologyHazardsSubTab(root, data) {
 
     <div class="flex-between mt-2">
       <div class="text-xs text-muted">
-        ${escapeHtml(t('Sources: DoA/NRA Progress Audits (2021–2024), KVPT, ICIMOD/DHM Thame GLOF Briefs, UNESCO HEF.', 'स्रोत: पुरातत्व विभाग / NRA (२०२१–२०२४), KVPT, ICIMOD/DHM, युनेस्को HEF।'))}
+        ${escapeHtml(t('Sources: DoA/NRA progress reports (2021–2026), KVPT, ICIMOD/DHM Thame GLOF Briefs, UNESCO HEF.', 'स्रोत: पुरातत्व विभाग / NRA (२०२१–२०२६), KVPT, ICIMOD/DHM, युनेस्को HEF।'))}
       </div>
       <button type="button" class="btn btn-sm" id="btn-export-hazards-json">⬇ ${escapeHtml(t('Export Full Typology & Hazards JSON', 'पूर्ण वास्तुशैली र जोखिम JSON डाउनलोड'))}</button>
     </div>

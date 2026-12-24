@@ -305,9 +305,9 @@
       "provinceNe": "गण्डकी प्रदेश",
       "recommendedLanguages": ["Magar (Dhut)", "Gurung (Tamu Kyi)"],
       "additionalRegional": "Bhojpuri (Nawalparasi East), Tharu, Kumal, Baram, Dura",
-      "status": "Enacted (2081 BS / 2024–25)",
+      "status": "Enacted (2082 BS / Aug 2025)",
       "enacted": true,
-      "notes": "Gandaki Provincial Assembly enacted Magar and Gurung as official provincial languages alongside Nepali, supporting Gurung Khema (Unicode 16.0) and Magar Akkha/Devanāgarī revitalization."
+      "notes": "The Gandaki assembly passed the bill on July 8, 2025 and it was authenticated on August 4, 2025, making Magar and Gurung official provincial languages alongside Nepali and supporting Gurung Khema (Unicode 16.0) and Magar Akkha/Devanāgarī revitalization."
     },
     {
       "province": "Lumbini",
@@ -356,7 +356,7 @@
     {
       "name": "Documenta Nepalica / NGMCP (Heidelberg & Hamburg)",
       "scope": "180,000+ microfilmed Nepali manuscripts & pre-modern royal charters in Sanskrit, Nepal Bhasa, Maithili & Old Nepali",
-      "url": "https://www.hadw-bw.de/en/research/research-center/documents-history-religion-and-law-pre-modern-nepal"
+      "url": "https://nepalica.hadw-bw.de/nepal/"
     },
     {
       "name": "Language Commission of Nepal (भाषा आयोग)",

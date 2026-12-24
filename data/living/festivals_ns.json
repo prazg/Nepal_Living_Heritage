@@ -31,7 +31,7 @@
       },
       {
         "date": "2023-11-13",
-        "label": "Federal Cabinet Official Mandate (NS 1144 Kachhalāthwa 4)",
+        "label": "Federal Cabinet decision, on the eve of Nepal Sambat 1144",
         "detail": "Nepal's Council of Ministers formally mandated official inclusion of Nepal Sambat alongside Bikram Sambat on federal government documents."
       }
     ],
@@ -69,6 +69,45 @@
       { "idx": 12, "en": "Kaula", "iast": "Kaulā", "ne": "कौला", "bsOverlap": "Ashwin / Kartik", "adOverlap": "Sep–Oct", "season": "Mohani, Jitiya & autumn harvest" }
     ]
   },
+  "officialHolidayNotices": [
+    {
+      "bsYear": 2082,
+      "sourceTitle": "Government of Nepal public holidays 2082 BS",
+      "sourceUrl": "https://www.collegenp.com/article/list-of-public-holidays-of-nepal-2082",
+      "dates": {
+        "sakela-ubhauli-udhauli": ["2025-05-12", "2025-12-04"],
+        "gai-jatra-saparu": ["2025-08-10"],
+        "gaura-parva": ["2025-08-31"],
+        "indra-jatra": ["2025-09-06"],
+        "jitiya-parva": ["2025-09-15"],
+        "chhath-parva": ["2025-10-27"],
+        "yomari-punhi": ["2025-12-04"],
+        "tamu-lhosar": ["2025-12-30"],
+        "maghi-tharu-new-year": ["2026-01-15"],
+        "sonam-lhosar": ["2026-01-19"],
+        "gyalpo-lhosar": ["2026-02-18"]
+      }
+    },
+    {
+      "bsYear": 2083,
+      "sourceTitle": "Government of Nepal public holidays 2083 BS",
+      "sourceUrl": "https://www.collegenp.com/article/list-of-public-holidays-of-nepal-2083",
+      "dates": {
+        "biska-bisket-jatra": ["2026-04-14"],
+        "sakela-ubhauli-udhauli": ["2026-05-01", "2026-12-24"],
+        "gai-jatra-saparu": ["2026-08-29"],
+        "gaura-parva": ["2026-09-04"],
+        "indra-jatra": ["2026-09-25"],
+        "jitiya-parva": ["2026-10-04"],
+        "chhath-parva": ["2026-11-15"],
+        "yomari-punhi": ["2026-12-24"],
+        "tamu-lhosar": ["2026-12-30"],
+        "maghi-tharu-new-year": ["2027-01-15"],
+        "sonam-lhosar": ["2027-02-07"],
+        "gyalpo-lhosar": ["2027-03-09"]
+      }
+    }
+  ],
   "festivals": [
     {
       "id": "rato-machhindranath",
@@ -86,6 +125,7 @@
       "nsMonthSpan": [7, 8],
       "bsMonthIdx": 1,
       "bsMonthSpan": [1, 2],
+      "dateRules": [{"calendar": "NS", "month": 7, "tithi": 1, "labelEn": "Chariot season opens (Bachhala Thwa 1)", "labelNe": "रथारोहण (बछलाथ्व १)"}],
       "calendarType": "Lunisolar NS",
       "highlights": "One of South Asia's longest multi-month chariot processions, honoring Karunamaya / Bungadyah (Avalokiteshvara, deity of monsoon rain and compassion). Its 60-foot spire is lashed exclusively with timber and rattan cane (zero iron nails) and pulled across Patan to Jawalakhel for the public display of the jeweled vest (Bhoto Jatra).",
       "stewardship": "Panju priests of Bungamati, Boshi forest woodcutters, Barahi master joiners, Yanwal chariot lashers, and Jyapu pulling guthis."
@@ -106,6 +146,7 @@
       "nsMonthSpan": [6],
       "bsMonthIdx": 12,
       "bsMonthSpan": [12],
+      "dateRules": [{"calendar": "NS", "month": 6, "tithi": 8, "labelEn": "Chariot procession begins (Chaula Thwa 8)", "labelNe": "रथयात्रा सुरु (चौलाथ्व ८)"}],
       "calendarType": "Lunisolar NS",
       "highlights": "Multi-day spring chariot procession of Aryavalokiteshvara (Jana Baha Dyah) moving through historic Kathmandu markets from Tindhara Pathshala via Ason and Hanuman Dhoka to Lagan Tole, complementing the winter sacred bathing ritual (Mahasnana).",
       "stewardship": "Jana Bahal Shakya/Vajracharya priestly sangha, Chitrakar ritual painters, and Kathmandu core neighborhood pulling guthis."
@@ -126,6 +167,7 @@
       "nsMonthSpan": [11],
       "bsMonthIdx": 5,
       "bsMonthSpan": [5],
+      "dateRules": [{"calendar": "NS", "month": 11, "tithi": 14, "labelEn": "Main day of Indra Jatra (Yanla Thwa 14)", "labelNe": "इन्द्रजात्रा मुख्य दिन (ञंलाथ्व १४)"}],
       "calendarType": "Lunisolar NS",
       "highlights": "Eight-day monsoon-end urban theatre opening with the raising of the ceremonial Yosin pole at Hanuman Dhoka; features the living goddess Kumari, Ganesh, and Bhairav chariots, Pulukisi (Indra's white elephant), Majipa Lakhe, Sawa Bhakku masked dances, Swet Bhairav display, and Dagin remembrance walk.",
       "stewardship": "Manandhar guthi (Yosin timber hauling and erection from Nala forest), Shakya Kumari Ghar custodians, Ranjitkar/Maharjan masked dance troupes, and Hanuman Dhoka guthis."
@@ -146,6 +188,7 @@
       "nsMonthSpan": [6, 7],
       "bsMonthIdx": 12,
       "bsMonthSpan": [12, 1],
+      "dateRules": [{"calendar": "BS", "month": 1, "day": 1, "labelEn": "Solar New Year, main day (Baisakh 1)", "labelNe": "नयाँ वर्ष, मुख्य दिन (वैशाख १)"}],
       "calendarType": "Solar BS",
       "highlights": "Nine-day solar New Year spectacle centered on a spirited chariot tug-of-war at Taumadhi Square between Thane (upper town) and Kone (lower town) for Bhairav and Bhadrakali, the raising and felling of the 25-meter Yosin pole at Lyasinkhel, Thimi's 32-palanquin Sindoor Jatra, and Bode's tongue-piercing vow.",
       "stewardship": "Bhaktapur neighborhood Twah committees, Sikarmi/Naike chariot builders, Guthi Sansthan Bhaktapur, and Thimi/Bode civic lineages."
@@ -166,6 +209,7 @@
       "nsMonthSpan": [10],
       "bsMonthIdx": 5,
       "bsMonthSpan": [5],
+      "dateRules": [{"calendar": "NS", "month": 10, "tithi": 16, "labelEn": "Gai Jatra (Gunla Ga 1)", "labelNe": "गाईजात्रा (गुंलागा १)"}],
       "calendarType": "Lunisolar NS",
       "highlights": "Annual remembrance honoring family members deceased in the preceding year through sacred cow processions and towering Taha Macha bamboo effigies, joined by Bhaktapur's energetic Ghintang Ghisi stick-dance and fearless public comedy and political satire linked to 17th-century King Pratap Malla.",
       "stewardship": "Bereaved households, Bhaktapur Twah Ghintang Ghisi ensembles, Dhime music groups, and civic cultural clubs."
@@ -186,6 +230,7 @@
       "nsMonthSpan": [2],
       "bsMonthIdx": 8,
       "bsMonthSpan": [8],
+      "dateRules": [{"calendar": "NS", "month": 2, "tithi": 15, "labelEn": "Yomari Punhi (Thinla Thwa 15)", "labelNe": "योमरि पुन्हि (थिंलाथ्व १५)"}],
       "calendarType": "Lunisolar NS",
       "highlights": "Post-harvest rice thanksgiving originating in Panauti traditions: households steam pointed rice-flour dumplings (Yomari) filled with chaku molasses and sesame or khuwa, enshrining symbolic figures of Annapurna, Ganesh, and Kubera in the rice store (dhukuti) for four days while children sing Tyo Chhin Tyo door-to-door.",
       "stewardship": "Nakin (senior household matriarchs) overseeing domestic ritual preparation and Panauti community heritage forums."
@@ -206,6 +251,7 @@
       "nsMonthSpan": [1],
       "bsMonthIdx": 7,
       "bsMonthSpan": [7],
+      "dateRules": [{"calendar": "NS", "month": 1, "tithi": 1, "labelEn": "Nepal Sambat New Year (Kachhala Thwa 1)", "labelNe": "नेपाल संवत् नयाँ वर्ष (कछलाथ्व १)"}],
       "calendarType": "Lunisolar NS",
       "highlights": "Inaugurates the New Year (Nhu Dan) of Nepal Sambat during the five-day Swanti festival. Families consecrate individual rice-flour, mustard-oil, and vermilion floor mandalas to perform Mha Puja—reverence and purification of the embodied self—followed by Kija Puja the next evening.",
       "stewardship": "Nakin (household matriarchs), Nepal Bhasa Manka Khala, and nationwide Nhu Dan Samaroha committees."
@@ -226,6 +272,9 @@
       "nsMonthSpan": [7],
       "bsMonthIdx": 2,
       "bsMonthSpan": [2],
+      "dateRules": [],
+      "dateNote": "Set by the Tibetan calendar and announced by Choede Monastery in Lo Manthang.",
+      "dateNoteNe": "तिब्बती पात्रोअनुसार लो-मान्थाङको छोएदे गुम्बाले मिति घोषणा गर्छ।",
       "calendarType": "Tibetan Lunar",
       "highlights": "Three-day Tempa Chirim ('prayer for world peace') performed in the palace courtyard of walled Lo Manthang, dramatizing the victory of Dorje Jono (Vajrakilaya) over a drought-bringing demon through 52 monastic Chham dance sequences, unfurling of a giant Padmasambhava Thangka, and ceremonial firing of antique matchlocks.",
       "stewardship": "Choede Sakya Monastery monks under the Lo Manthang Khenpo, local Mukhia leadership, and the Seven Lo villages."
@@ -238,14 +287,17 @@
       "secondaryProvinces": [],
       "district": "Solukhumbu",
       "location": "Tengboche Monastery, Khumbu, Solukhumbu",
-      "lat": 27.8336,
-      "lon": 86.6999,
+      "lat": 27.8361,
+      "lon": 86.7639,
       "community": "Sherpa Nyingma Buddhist community",
       "timingText": "9th Tibetan Lunar Month (15th–17th day) · ~Kachhala / Kartik–Mangsir (Oct–Nov)",
       "nsMonthIdx": 1,
       "nsMonthSpan": [1, 2],
       "bsMonthIdx": 7,
       "bsMonthSpan": [7, 8],
+      "dateRules": [],
+      "dateNote": "Set by the Tibetan calendar and announced by each monastery.",
+      "dateNoteNe": "तिब्बती पात्रोअनुसार सम्बन्धित गुम्बाले मिति घोषणा गर्छ।",
       "calendarType": "Tibetan Lunar",
       "highlights": "High-altitude 19-day liturgical cycle at Tengboche (3,867 m) culminating in three public days: Wong (empowerment distributing sacred Tshereel longevity pills), Chham (13 symbolic masked dances dispelling negative forces), and Jinsek (purifying fire offering) before dismantling the ceremonial sand mandala.",
       "stewardship": "Tengboche Rinpoche, resident Nyingma monastic sangha, and Khumbu Sherpa patron families (Jindak)."
@@ -266,6 +318,7 @@
       "nsMonthSpan": [1],
       "bsMonthIdx": 7,
       "bsMonthSpan": [7],
+      "dateRules": [{"calendar": "NS", "month": 1, "tithi": 6, "labelEn": "Evening offering (Kachhala Thwa 6)", "labelNe": "सन्ध्या अर्घ्य (कछलाथ्व ६)", "at": "morning"}],
       "calendarType": "Lunisolar NS",
       "highlights": "Four-day solar austerity (Nahay Khay, Kharna, Sandhya Arghya to the setting sun, Usha Arghya to the rising sun) standing knee-deep in sacred ponds and rivers with bamboo sup offerings of thekuwa, sugarcane, and orchard fruit—distinctively egalitarian and performed directly by fasting Vratis without priestly intermediaries.",
       "stewardship": "Fasting Vratis (predominantly women), community Chhath Ghat committees, and Janakpurdham heritage pond stewards."
@@ -281,11 +334,12 @@
       "lat": 27.5797,
       "lon": 84.4945,
       "community": "Maithili & Tharu mothers across Terai-Madhesh and Inner Terai",
-      "timingText": "Kaula Ga 8 (NS Month 12) · Ashwin Krishna Ashtami (Sep–Oct)",
-      "nsMonthIdx": 12,
-      "nsMonthSpan": [12],
+      "timingText": "Yanla Ga 8 (NS Month 11) · Ashwin Krishna Ashtami (Sep–Oct)",
+      "nsMonthIdx": 11,
+      "nsMonthSpan": [11],
       "bsMonthIdx": 6,
       "bsMonthSpan": [6],
+      "dateRules": [{"calendar": "NS", "month": 11, "tithi": 23, "labelEn": "Fasting day (Yanla Ga 8)", "labelNe": "व्रतको दिन (ञंलागा ८)"}],
       "calendarType": "Lunisolar NS",
       "highlights": "Three-day Nirjala (waterless) maternal fast observed by Maithili and Tharu mothers for the longevity and protection of their children, recounting the legend of compassionate King Jimutavahana, preceded by pre-dawn Datkhat/Ongthan feasts and accompanied by exuberant Tharu Jhamta songs and circular dances.",
       "stewardship": "Maithili and Tharu women's village collectives, elder storytellers, and local cultural forums."
@@ -306,6 +360,7 @@
       "nsMonthSpan": [3],
       "bsMonthIdx": 10,
       "bsMonthSpan": [10],
+      "dateRules": [{"calendar": "BS", "month": 10, "day": 1, "labelEn": "Maghi (Magh 1)", "labelNe": "माघी (माघ १)"}],
       "calendarType": "Solar BS",
       "highlights": "Tharu New Year combining dawn river purification, steamed Dhikri rice rolls, ghongi, and Maghauta/Sakhiya songs with Maghi Dewani—the annual participatory village assembly electing or renewing the Bhalmansa / Badghar (customary head), Chirakiya (messenger), and Guruwa (healer) to govern irrigation and communal labor.",
       "stewardship": "Customary Badghar / Bhalmansa village councils and Tharu Welfare Society (Tharu Kalyankarini Sabha)."
@@ -326,6 +381,7 @@
       "nsMonthSpan": [7, 2],
       "bsMonthIdx": 1,
       "bsMonthSpan": [1, 8],
+      "dateRules": [{"calendar": "NS", "month": 7, "tithi": 15, "labelEn": "Ubhauli (Bachhala Thwa 15)", "labelNe": "उभौली (बछलाथ्व १५)"}, {"calendar": "NS", "month": 2, "tithi": 15, "labelEn": "Udhauli (Thinla Thwa 15)", "labelNe": "उधौली (थिंलाथ्व १५)"}],
       "calendarType": "Lunisolar NS",
       "highlights": "Biannual agrarian-ecological cycle marking Ubhauli (spring upward migration and sowing, Baisakh Purnima) and Udhauli (autumn harvest thanksgiving and downward migration, Mangsir Purnima). Reveres ancestors Sumnima and Paruhang alongside Mother Earth through circular Sakela Sili choreography mimicking birds, tilling, and weaving to Dhol and Jhyamta.",
       "stewardship": "Nakchhong (Kirat Mundhum ritual priests), Sili Mopa/Moma dance leaders, and Kirat Rai Yayokkha."
@@ -346,6 +402,7 @@
       "nsMonthSpan": [2],
       "bsMonthIdx": 8,
       "bsMonthSpan": [8],
+      "dateRules": [{"calendar": "NS", "month": 2, "tithi": 15, "labelEn": "Chasok Tangnam (Thinla Thwa 15)", "labelNe": "चासोक तङनाम (थिंलाथ्व १५)"}],
       "calendarType": "Lunisolar NS",
       "highlights": "Sacred first-fruits harvest thanksgiving offering newly reaped rice, millet, and brewed grain to supreme deity Yuma Sammang (Tagera Ningwaphuma) and ancestral spirits prior to household consumption, celebrated with athletic Kelang (Chyabrung drum dance) and Yalakma (Dhan Nach paddy dance with Palam antiphonal songs).",
       "stewardship": "Phedangma, Samba, and Yeba/Yema Mundhum oral specialists alongside Kirat Yakthung Chumlung."
@@ -366,6 +423,7 @@
       "nsMonthSpan": [3],
       "bsMonthIdx": 9,
       "bsMonthSpan": [9],
+      "dateRules": [{"calendar": "BS", "month": 9, "day": 15, "labelEn": "Tamu Lhosar (Poush 15)", "labelNe": "तमु ल्होसार (पुस १५)"}],
       "calendarType": "Solar BS",
       "highlights": "Gurung New Year celebrated on Solar Poush 15 (Dec 30) around the winter solstice, rotating the 12-animal Lohokor zodiac cycle (Lho), marked by Rupa blessing threads, communal Syo-kai feasts, Ghatu and Sorathi dances, and ancestral rites.",
       "stewardship": "Pachyu, Khyapre, and Bon Lama ritual specialists, Tamu Pye Lhu Sangh, and Tamu Dhee."
@@ -386,6 +444,7 @@
       "nsMonthSpan": [4],
       "bsMonthIdx": 10,
       "bsMonthSpan": [10],
+      "dateRules": [{"calendar": "NS", "month": 4, "tithi": 1, "labelEn": "Sonam Lhosar (Silla Thwa 1)", "labelNe": "सोनाम ल्होसार (सिलाथ्व १)"}],
       "calendarType": "Tibetan Lunar",
       "highlights": "Tamang lunar New Year turning the 12-year Lho animal cycle with household Khapse pastries, prayer-flag consecration, ancestral invocations, and jubilant Tamang Selo songs driven by the 32-peg Damphu drum and Tungna lute.",
       "stewardship": "Tamba (oral historians and genealogists), Bombo (shamans), Lama (Buddhist clergy), and Nepal Tamang Ghedung."
@@ -406,6 +465,7 @@
       "nsMonthSpan": [5],
       "bsMonthIdx": 11,
       "bsMonthSpan": [11],
+      "dateRules": [{"calendar": "NS", "month": 5, "tithi": 1, "labelEn": "Gyalpo Lhosar (Chilla Thwa 1)", "labelNe": "ग्याल्पो ल्होसार (चिलाथ्व १)"}],
       "calendarType": "Tibetan Lunar",
       "highlights": "Fifteen-day Himalayan New Year inaugurated by Guthuk nine-ingredient soup on the 29th eve to clear obstacles, followed by Chemar roasted barley-flour altars, fresh Lungta prayer flags, monastery visits, and circular Syabru dances.",
       "stewardship": "Gomba monastic committees, village elders, and Nepal Sherpa Association."
@@ -426,6 +486,9 @@
       "nsMonthSpan": [10, 11],
       "bsMonthIdx": 5,
       "bsMonthSpan": [5],
+      "dateRules": [],
+      "dateNote": "The day follows local custom, so it is not calculated here. The Government lists one holiday a year.",
+      "dateNoteNe": "स्थानीय परम्पराअनुसार मिति फरक पर्ने हुँदा यहाँ गणना गरिएको छैन। सरकारले वर्षमा एक दिन बिदा तोक्छ।",
       "calendarType": "Lunisolar NS",
       "highlights": "Signature cultural festival of Sudurpashchim and Karnali venerating the sacred marriage of Goddess Gaura (Parvati) and Maheshwar: soaking five sacred grains (Biruda) on Biruda Panchami, consecrating woven grass-and-herb Gaura images with Dubdhago threads on Athebali, and celebrating with all-night poetic Deuda circular dances and Dhamaari ballads.",
       "stewardship": "Women's Gaura Ghar ritual collectives, hereditary Pujari elders, and Deuda oral poets (Deudiya)."

@@ -30,15 +30,17 @@ import {
   fetchWikipediaSummary,
   fetchWikimediaCommonsImages,
   fetchUnescoNepal,
+  searchMetNepal,
 } from '../core/heritageCore.js';
+import { findDistrictAt } from '../core/mapEngine.js';
 
 const STORAGE_KEY = 'nlh_palika_register_v1';
 
-const HERITAGE_CATEGORIES = [
+export const HERITAGE_CATEGORIES = [
   { id: 'hiti', en: 'Hiti / Water Architecture', ne: 'हिति / परम्परागत जल वास्तुकला', template: 'hiti-condition-log.yml', badge: 'badge-lapis' },
   { id: 'monument', en: 'Built Monument', ne: 'निर्मित स्मारक / मन्दिर / बिहार', template: 'monument-hazard-report.yml', badge: 'badge-terracotta' },
   { id: 'inscription', en: 'Inscription / Epigraphy', ne: 'अभिलेख / शिलालेख / ताम्रपत्र', template: 'inscription-epigraphy.yml', badge: 'badge-gold' },
-  { id: 'festival', en: 'Festival / Living Craft', ne: 'जात्रा / पर्व / जीवन्त शिल्प', template: 'festival-craft-record.yml', badge: 'badge-vermilion' },
+  { id: 'festival', en: 'Festival / Living Craft', ne: 'जात्रा / पर्व / जीवन्त शिल्प', template: 'festival-craft-record.yml', domain: 'Festival / Jatra / Seasonal Ritual', badge: 'badge-vermilion' },
   { id: 'language', en: 'Language / Oral Tradition', ne: 'मातृभाषा / मौखिक परम्परा', template: 'language-oral-record.yml', badge: 'badge-lapis' },
   { id: 'grove', en: 'Sacred Grove / Commons', ne: 'पवित्र वन / गुठी / साझा सम्पदा', template: 'monument-hazard-report.yml', badge: 'badge-malachite' },
   { id: 'pedestal', en: 'Empty Pedestal / Repatriation Link', ne: 'खाली पेडेस्टल / सम्पदा फिर्ता', template: 'repatriation-pedestal-link.yml', badge: 'badge-vermilion' },
@@ -149,30 +151,49 @@ function todayNptIso() {
   return `${y}-${m}-${d}`;
 }
 
-function buildEntryIssueUrl(entry) {
+/** 'Rukum_E' in the place register is 'Rukum East' on the map. */
+export function sameDistrict(a, b) {
+  const plain = (name) => name.replace(/_E$| East$/, ' E').replace(/_W$| West$/, ' W');
+  return plain(a) === plain(b);
+}
+
+/**
+ * Coordinates for a public GitHub issue. Anyone can read an issue, and stolen deities are a
+ * live problem, so the position is rounded to two decimals (about 1 km) unless the person
+ * has said the site is guarded or always busy. Exports on this device keep the exact point.
+ */
+function publicCoordinates(entry) {
+  const exact = entry.shareExact === true;
+  const digits = exact ? 5 : 2;
+  const point = `${Number(entry.lat).toFixed(digits)}, ${Number(entry.lon).toFixed(digits)}`;
+  return exact ? point : `${point} (rounded to about 1 km for safety)`;
+}
+
+export function buildEntryIssueUrl(entry) {
   const cat = getCategoryMeta(entry.category);
   const cond = getConditionMeta(entry.condition);
   const title = `[${cat.en}] ${entry.name} — ${entry.palika}, ${entry.district}`;
   const locationStr = `${entry.palika} (${entry.unitType}, P-code ${entry.pcode}), Ward ${entry.ward || 'N/A'}, ${entry.district} District, ${entry.province} Province`;
-  const coordsStr = `${Number(entry.lat).toFixed(5)}, ${Number(entry.lon).toFixed(5)}`;
-  const dateStr = `${entry.dateAd} AD (${entry.bsIso} BS · NS ${entry.nsYear})`;
+  const coordsStr = publicCoordinates(entry);
+  const dateStr = `${entry.dateAd} AD (${entry.bsIso ? `${entry.bsIso} BS · ` : ''}NS ${entry.nsYear})`;
   const notesBody = [
     `Observed on: ${dateStr}`,
     `Condition: ${cond.en}`,
     `Location: ${locationStr}`,
-    `Coordinates (WGS84): ${coordsStr}`,
     entry.notes ? `Field Notes / Reference: ${entry.notes}` : '',
   ]
     .filter(Boolean)
     .join('\n');
 
+  // Each form has its own fields; GitHub ignores any that a form does not have.
   return generateGitHubIssueUrl(cat.template, title, {
     site_name: entry.name,
+    domain: cat.domain,
     province: entry.province,
     district: entry.district,
     palika: `${entry.palika} (${entry.pcode})`,
     coordinates: coordsStr,
-    condition: cond.en,
+    condition: cat.id === 'inscription' ? undefined : cond.en, // that form has no condition field
     observation_date: dateStr,
     notes: notesBody,
   });
@@ -336,7 +357,7 @@ async function renderRegisterView(root) {
         <div class="card-header">
           <div>
             <h2 class="card-title">${escapeHtml(t('Log a Heritage Site or Observation', 'सम्पदा स्थल वा अवलोकन दर्ता गर्नुहोस्'))}</h2>
-            <p class="card-subtitle">${escapeHtml(t('Zero-backend municipal intake with live WGS84 Nepal bounding-box & BS/NS dual calendar verification.', 'नेपालको WGS84 सीमाना र वि.सं./ने.सं. दोहोरो पात्रो प्रमाणीकरण सहित शून्य-ब्याकेन्ड दर्ता।'))}</p>
+            <p class="card-subtitle">${escapeHtml(t('Saved only in this browser. Checks that the point is inside Nepal and the chosen district, and adds the BS and NS dates.', 'नेपालको WGS84 सीमाना र वि.सं./ने.सं. दोहोरो पात्रो प्रमाणीकरण सहित शून्य-ब्याकेन्ड दर्ता।'))}</p>
           </div>
           <span class="badge badge-terracotta">EPSG:4326</span>
         </div>
@@ -398,8 +419,18 @@ async function renderRegisterView(root) {
             </div>
           </div>
 
+          <label class="flex-row text-sm mb-1" style="cursor:pointer;flex-wrap:nowrap;align-items:flex-start">
+            <input type="checkbox" id="reg-share-exact" style="margin-top:0.25rem" />
+            <span>${escapeHtml(
+              t(
+                'This site is guarded or always busy: put its exact position in the public GitHub issue. Leave unticked to round it to about 1 km.',
+                'यो स्थल सुरक्षित वा सधैं भीडभाड हुने हो: सार्वजनिक गिटहब इस्यूमा ठ्याक्कै स्थान राख्नुहोस्। नछान्दा स्थान करिब १ कि.मि. मा गोलो गरिन्छ।'
+              )
+            )}</span>
+          </label>
+
           <div class="flex-between mb-1 text-xs" style="gap:0.5rem">
-            <span id="reg-coord-status" class="badge badge-malachite"></span>
+            <span id="reg-coord-status" class="badge badge-malachite" role="status"></span>
             <span id="reg-era-preview" class="badge badge-gold"></span>
           </div>
 
@@ -435,8 +466,8 @@ async function renderRegisterView(root) {
           <strong>${escapeHtml(t('Data Governance & Safety Note:', 'डाटा सुरक्षा तथा आचारसंहिता नोट:'))}</strong>
           ${escapeHtml(
             t(
-              'Records saved here stay strictly in your browser localStorage until you export GeoJSON/CSV or intentionally open a public GitHub Issue. For unguarded remote temples or vulnerable sculptures, blur coordinates to village/ward level before public submission.',
-              'यहाँ सुरक्षित अभिलेख तपाईंको ब्राउजरमा मात्र रहन्छ। असुरक्षित ग्रामीण मन्दिर वा मूर्तिहरूको हकमा सार्वजनिक गर्दा वडा/बस्ती स्तरको मात्र स्थान प्रयोग गर्नुहोस्।'
+              'Records saved here stay strictly in your browser localStorage until you export GeoJSON/CSV or intentionally open a public GitHub Issue. For unguarded remote temples or vulnerable sculptures, keep the exact position out of public submissions. Coordinates sent to GitHub are rounded to about 1 km unless you choose otherwise.',
+              'यहाँ सुरक्षित अभिलेख तपाईंको ब्राउजरमा मात्र रहन्छ। असुरक्षित ग्रामीण मन्दिर वा मूर्तिहरूको हकमा सार्वजनिक गर्दा ठ्याक्कै स्थान नराख्नुहोस्। तपाईंले नछानेसम्म गिटहबमा पठाइने स्थान करिब १ कि.मि. मा गोलो गरिन्छ।'
             )
           )}
         </div>
@@ -481,17 +512,26 @@ async function renderRegisterView(root) {
       .join('');
   }
 
-  function updateCoordStatus() {
+  // The outline and district polygons decide, not a rectangle that also covers parts of
+  // India and Tibet.
+  let coordCheck = 0;
+  async function updateCoordStatus() {
+    const run = ++coordCheck;
     const la = Number(latInput.value);
     const lo = Number(lonInput.value);
-    if (isInsideNepal(la, lo)) {
-      coordStatus.className = 'badge badge-malachite';
-      coordStatus.textContent = t(`✓ Valid Nepal WGS84 (${la.toFixed(4)}°N, ${lo.toFixed(4)}°E)`, `✓ मान्य नेपाल WGS84 (${la.toFixed(4)}°उ., ${lo.toFixed(4)}°पू.)`);
-      return true;
+    const place = isInsideNepal(la, lo) ? await findDistrictAt(la, lo) : null;
+    if (run !== coordCheck) return Boolean(place);
+    if (!place) {
+      coordStatus.className = 'badge badge-vermilion';
+      coordStatus.textContent = t('✕ This point is outside Nepal', '✕ यो स्थान नेपालको सीमा बाहिर छ');
+      return false;
     }
-    coordStatus.className = 'badge badge-vermilion';
-    coordStatus.textContent = t('✕ Outside Nepal bounding box (26.35–30.45°N, 80.06–88.20°E)', '✕ नेपालको भौगोलिक सीमा बाहिर');
-    return false;
+    const matches = sameDistrict(place.name, distSel.value);
+    coordStatus.className = `badge ${matches ? 'badge-malachite' : 'badge-gold'}`;
+    coordStatus.textContent = matches
+      ? t(`✓ In ${place.name} District`, `✓ ${place.name} जिल्लाभित्र`)
+      : t(`This point is in ${place.name}, not ${distSel.value}`, `यो स्थान ${place.name} मा पर्छ, ${distSel.value} मा होइन`);
+    return true;
   }
 
   function updateEraPreview() {
@@ -499,7 +539,7 @@ async function renderRegisterView(root) {
     const bs = adToBs(val);
     const ns = adToNs(val);
     const formatted = formatDualEraDate(bs, ns, state.lang);
-    const suffix = bs.outOfRange ? t(' (BS table 2075–2085)', ' (वि.सं. २०७५–२०८५)') : '';
+    const suffix = bs.outOfRange ? t(' · BS date only for 2075–2085', ' · वि.सं. मिति २०७५–२०८५ मात्र') : '';
     eraPreview.textContent = `📅 ${formatted}${suffix}`;
   }
 
@@ -522,9 +562,11 @@ async function renderRegisterView(root) {
       name: root.querySelector('#reg-name').value.trim(),
       lat: Number(latInput.value),
       lon: Number(lonInput.value),
+      shareExact: root.querySelector('#reg-share-exact').checked,
       dateAd,
-      bsIso: bs.isoBs,
-      bsLabel: `${bs.day} ${bs.monthNameEn} ${bs.year} BS`,
+      // Outside the calendar table there is no BS date to give, so leave it empty.
+      bsIso: bs.outOfRange ? '' : bs.isoBs,
+      bsLabel: bs.outOfRange ? '' : `${bs.day} ${bs.monthNameEn} ${bs.year} BS`,
       nsYear: ns.year,
       notes: root.querySelector('#reg-notes').value.trim(),
       createdAt: new Date().toISOString(),
@@ -574,7 +616,7 @@ async function renderRegisterView(root) {
                     <td>
                       <span class="badge ${cond.badge}">${escapeHtml(t(cond.en, cond.ne))}</span>
                       <div class="text-xs mt-1">${escapeHtml(e.dateAd)} AD</div>
-                      <div class="text-xs text-muted">${escapeHtml(e.bsIso)} BS · NS ${escapeHtml(e.nsYear)}</div>
+                      <div class="text-xs text-muted">${e.bsIso ? `${escapeHtml(e.bsIso)} BS · ` : ''}NS ${escapeHtml(e.nsYear)}</div>
                     </td>
                     <td>
                       <div class="flex-row">
@@ -601,15 +643,21 @@ async function renderRegisterView(root) {
     });
   }
 
-  provSel.addEventListener('change', () => populateDistricts());
-  distSel.addEventListener('change', () => populatePalikas());
+  provSel.addEventListener('change', () => {
+    populateDistricts();
+    updateCoordStatus();
+  });
+  distSel.addEventListener('change', () => {
+    populatePalikas();
+    updateCoordStatus();
+  });
   latInput.addEventListener('input', updateCoordStatus);
   lonInput.addEventListener('input', updateCoordStatus);
   dateInput.addEventListener('change', updateEraPreview);
 
-  formEl.addEventListener('submit', (ev) => {
+  formEl.addEventListener('submit', async (ev) => {
     ev.preventDefault();
-    if (!updateCoordStatus()) {
+    if (!(await updateCoordStatus())) {
       showToast(t('Please enter valid coordinates inside Nepal.', 'कृपया नेपालभित्रको मान्य अक्षांश/देशान्तर हाल्नुहोस्।'));
       return;
     }
@@ -623,15 +671,20 @@ async function renderRegisterView(root) {
     renderEntriesTable();
     root.querySelector('#reg-name').value = '';
     root.querySelector('#reg-notes').value = '';
+    root.querySelector('#reg-share-exact').checked = false;
     showToast(t(`Saved "${draft.name}" to session register`, `"${draft.name}" सुरक्षित भयो`));
   });
 
   root.querySelector('#reg-submit-issue-btn').addEventListener('click', () => {
-    if (!updateCoordStatus()) {
+    if (coordStatus.classList.contains('badge-vermilion')) {
       showToast(t('Coordinates must be inside Nepal before submitting.', 'पठाउनुअघि नेपालभित्रको मान्य निर्देशांक हाल्नुहोस्।'));
       return;
     }
     const draft = buildFormDraft();
+    if (draft.name.startsWith('SAMPLE')) {
+      showToast(t('This is the sample. Replace it with your own observation first.', 'यो नमूना हो। पहिले आफ्नो अवलोकन लेख्नुहोस्।'));
+      return;
+    }
     if (!draft.name) {
       showToast(t('Enter a site name first to prefill the GitHub Issue Form.', 'फारम भर्न पहिले स्थलको नाम लेख्नुहोस्।'));
       return;
@@ -647,13 +700,13 @@ async function renderRegisterView(root) {
     root.querySelector('#reg-ward').value = '16';
     root.querySelector('#reg-category').value = 'hiti';
     root.querySelector('#reg-condition').value = 'intact';
-    root.querySelector('#reg-name').value = 'Manga Hiti (मङ्ग: हिति, 570 CE)';
+    root.querySelector('#reg-name').value = 'SAMPLE: Manga Hiti (मङ्ग: हिति)';
     latInput.value = '27.67335';
     lonInput.value = '85.32528';
-    root.querySelector('#reg-notes').value = 'Oldest dated functioning stone spout in Patan (570 CE Licchavi inscription by Bharavi); continuous post-monsoon discharge verified near Patan Durbar Square. DANAM ref: LAL1350.';
+    root.querySelector('#reg-notes').value = 'Sample entry to show how the form works. Not a field observation.';
     updateCoordStatus();
     updateEraPreview();
-    showToast(t('Sample Manga Hiti loaded — click Save or Submit Issue', 'नमूना मङ्ग: हिति लोड भयो'));
+    showToast(t('Sample loaded. Save it to try the exports.', 'नमूना लोड भयो। निर्यात परीक्षण गर्न सुरक्षित गर्नुहोस्।'));
   });
 
   root.querySelector('#reg-export-geojson').addEventListener('click', () => {
@@ -676,6 +729,11 @@ async function renderRegisterView(root) {
 
   root.querySelector('#reg-clear-all').addEventListener('click', () => {
     if (!entries.length) return;
+    const question = t(
+      `Delete all ${entries.length} saved entries from this browser? This cannot be undone.`,
+      `यस ब्राउजरमा सुरक्षित सबै ${formatNumber(entries.length)} प्रविष्टि मेटाउने? यो फिर्ता गर्न सकिँदैन।`
+    );
+    if (!window.confirm(question)) return;
     entries = [];
     writeSavedEntries(entries);
     renderEntriesTable();
@@ -805,11 +863,11 @@ async function renderArchivesDirectoryView(root) {
             <span class="badge badge-gold">CC BY-SA 4.0</span>
           </div>
           <div class="flex-row mb-1">
-            <input type="text" id="wb-wiki-input" value="Patan_Durbar_Square" style="flex:1;min-width:160px;padding:0.35rem 0.55rem;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface);color:var(--ink);font-size:0.82rem" />
+            <input type="text" id="wb-wiki-input" aria-label="${escapeHtml(t('Wikipedia page title', 'विकिपिडिया शीर्षक'))}" value="Patan_Durbar_Square" style="flex:1;min-width:160px;padding:0.35rem 0.55rem;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface);color:var(--ink);font-size:0.82rem" />
             <button type="button" class="btn btn-sm btn-gold" id="wb-wiki-btn">▶ ${escapeHtml(t('Fetch', 'ल्याउनुहोस्'))}</button>
           </div>
           <div class="chip-row mb-1">
-            ${['Patan_Durbar_Square', 'Changu_Narayan', 'Lo_Manthang', 'Swayambhunath', 'Lumbini']
+            ${['Patan_Durbar_Square', 'Changu_Narayan_Temple', 'Boudha_Stupa', 'Swayambhunath', 'Lumbini']
               .map((pg) => `<button type="button" class="chip wb-wiki-preset" data-title="${pg}">${escapeHtml(pg.replace(/_/g, ' '))}</button>`)
               .join('')}
           </div>
@@ -823,7 +881,7 @@ async function renderArchivesDirectoryView(root) {
             <span class="badge badge-terracotta">origin=*</span>
           </div>
           <div class="flex-row mb-1">
-            <input type="text" id="wb-commons-input" value="Dhunge Dhara Nepal" style="flex:1;min-width:160px;padding:0.35rem 0.55rem;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface);color:var(--ink);font-size:0.82rem" />
+            <input type="text" id="wb-commons-input" aria-label="${escapeHtml(t('Search Wikimedia Commons', 'विकिमिडिया कमन्स खोज'))}" value="Dhunge Dhara Nepal" style="flex:1;min-width:160px;padding:0.35rem 0.55rem;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface);color:var(--ink);font-size:0.82rem" />
             <button type="button" class="btn btn-sm btn-malachite" id="wb-commons-btn">▶ ${escapeHtml(t('Search', 'खोज्नुहोस्'))}</button>
           </div>
           <div class="chip-row mb-1">
@@ -832,6 +890,19 @@ async function renderArchivesDirectoryView(root) {
               .join('')}
           </div>
           <div id="wb-commons-out" class="text-xs text-muted">${escapeHtml(t('Searches Commons File namespace (NS 6) with open CC/PD licensing.', 'विकिमिडिया कमन्समा खुला इजाजतपत्र भएका तस्बिर खोज्छ।'))}</div>
+        </div>
+
+        <!-- Workbench 5: The Met Open Access -->
+        <div class="card" style="margin:0;background:var(--surface-elevated)">
+          <div class="flex-between mb-1">
+            <h3>${escapeHtml(t('5. The Met — works from Nepal', '५. द मेट — नेपालका कलाकृति'))}</h3>
+            <span class="badge badge-malachite">CC0</span>
+          </div>
+          <p class="text-xs text-muted">${escapeHtml(t('Searches the museum’s Open Access collection. Each record shows how the museum says it acquired the work.', 'संग्रहालयको खुला संग्रह खोज्छ। हरेक अभिलेखमा संग्रहालयले कलाकृति कसरी प्राप्त गर्‍यो भन्ने विवरण हुन्छ।'))}</p>
+          <div class="flex-row mb-1">
+            <button type="button" class="btn btn-sm btn-primary" id="wb-met-btn">▶ ${escapeHtml(t('Search The Met', 'द मेट खोज्नुहोस्'))}</button>
+          </div>
+          <div id="wb-met-out" class="text-xs text-muted">${escapeHtml(t('Not searched yet.', 'खोजिएको छैन।'))}</div>
         </div>
       </div>
     </div>
@@ -1092,6 +1163,36 @@ async function renderArchivesDirectoryView(root) {
   wbWikiBtn.addEventListener('click', () => runWikiLookup(wbWikiInput.value));
   root.querySelectorAll('.wb-wiki-preset').forEach((btn) => {
     btn.addEventListener('click', () => runWikiLookup(btn.dataset.title));
+  });
+
+  const wbMetBtn = root.querySelector('#wb-met-btn');
+  const wbMetOut = root.querySelector('#wb-met-out');
+  wbMetBtn.addEventListener('click', async () => {
+    wbMetBtn.disabled = true;
+    wbMetOut.textContent = t('Searching The Met…', 'द मेट खोज्दैछ…');
+    try {
+      const { total, objects } = await searchMetNepal();
+      wbMetOut.innerHTML = `
+        <div class="badge badge-malachite mb-1">${escapeHtml(t(`${objects.length} of ${total} results`, `${formatNumber(total)} मध्ये ${formatNumber(objects.length)} नतिजा`))}</div>
+        <div class="data-table-wrap" style="max-height:260px;overflow-y:auto">
+          <table class="data-table">
+            <thead><tr><th>${escapeHtml(t('Work', 'कलाकृति'))}</th><th>${escapeHtml(t('Date', 'मिति'))}</th><th>${escapeHtml(t('Acquired', 'प्राप्ति'))}</th></tr></thead>
+            <tbody>${objects
+              .map(
+                (o) => `<tr>
+                  <td><a href="${escapeHtml(o.objectURL)}" target="_blank" rel="noopener">${escapeHtml(o.title)}</a><div class="text-muted">${escapeHtml([o.culture, o.medium].filter(Boolean).join(' · '))}</div></td>
+                  <td>${escapeHtml(o.objectDate || '—')}</td>
+                  <td>${escapeHtml(o.creditLine || '—')}</td>
+                </tr>`
+              )
+              .join('')}</tbody>
+          </table>
+        </div>`;
+    } catch (err) {
+      wbMetOut.innerHTML = `<div class="callout warn"><strong>${escapeHtml(t('The Met could not be reached:', 'द मेटमा सम्पर्क हुन सकेन:'))}</strong> ${escapeHtml(err.message)}</div>`;
+    } finally {
+      wbMetBtn.disabled = false;
+    }
   });
 
   const wbCommonsInput = root.querySelector('#wb-commons-input');

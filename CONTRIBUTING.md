@@ -8,7 +8,7 @@ We warmly welcome historians, conservation architects, epigraphers, linguists, e
 
 You can submit verified observations directly without writing code:
 
-1. **In-App 753-Palika Heritage Register (`#archives/register`):** Fill out the cascading Province → District → Palika form with live WGS 84 Nepal bounding-box checking and dual Bikram Sambat / Nepal Sambat conversion, export GeoJSON/CSV for your own work, or click **Submit via GitHub Issue Form**.
+1. **In-App 753-Palika Heritage Register (`#archives/register`):** Fill out the cascading Province → District → Palika form, which checks that the point is in the chosen district and adds the Bikram Sambat and Nepal Sambat dates, export GeoJSON/CSV for your own work, or click **Submit via GitHub Issue Form**.
 2. **Direct GitHub Issue Forms:**
    - [Hiti & Pokhari Condition Log](https://github.com/prazg/Nepal_Living_Heritage/issues/new?template=hiti-condition-log.yml)
    - [Monument Seismic / Urban Hazard Report](https://github.com/prazg/Nepal_Living_Heritage/issues/new?template=monument-hazard-report.yml)
@@ -42,6 +42,7 @@ Dharohar Nepal is intentionally **zero-build** (browser-native ES Modules + Pyth
 ```bash
 python scripts/validate.py
 python -m unittest discover -s tests -p "test_*.py" -v
+node --test tests/core.test.mjs
 python scripts/sync_wikidata_heritage.py --dry-run
 python scripts/sync_unesco_nepal.py --dry-run
 python scripts/sync_osm_hiti.py --dry-run

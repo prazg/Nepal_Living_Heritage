@@ -18,7 +18,6 @@ import {
   BS_MONTHS,
   NS_MONTHS,
   BS_MONTH_DAYS,
-  NS_NEW_YEAR_AD,
   adToBs,
   adToNs,
   bsToAd,
@@ -27,11 +26,16 @@ import {
   formatNumber,
   downloadCSV,
   downloadJSON,
+  downloadText,
+  formatDay,
+  todayInNepal,
   generateGitHubIssueUrl,
   showToast,
 } from '../core/heritageCore.js';
 import { createNepalMap } from '../core/mapEngine.js';
 import { renderCalendarMatrix } from '../core/charts.js';
+import { nepalSambatNewYear } from '../core/lunarCalendar.js';
+import { toIcs, upcomingFestivals } from '../core/festivalCalendar.js';
 
 const PROVINCES = ['Koshi', 'Madhesh', 'Bagmati', 'Gandaki', 'Lumbini', 'Karnali', 'Sudurpashchim'];
 
@@ -739,9 +743,7 @@ export async function renderLivingHub(container, ctx) {
       )}</p>
       <div class="hero-actions">
         <a class="btn btn-gold" href="${escapeHtml(
-          generateGitHubIssueUrl('festival-craft-record.yml', 'Living Festival / Craft Field Record', {
-            hub: 'Living Heritage',
-          })
+          generateGitHubIssueUrl('festival-craft-record.yml', '[Living Heritage] ')
         )}" target="_blank" rel="noopener">
           + ${escapeHtml(t('Document a Local Craft or Festival', 'स्थानीय शिल्प वा जात्रा दर्ता गर्नुहोस्'))}
         </a>
@@ -825,8 +827,9 @@ export async function renderLivingHub(container, ctx) {
 async function renderFestivalsTab(root, { festData, festivals, nsMeta, ctx }) {
   const nsToday = ctx?.nsToday || adToNs(new Date());
   const bsToday = ctx?.bsToday || adToBs(new Date());
-  const defaultAdIso = nsToday?.adIso || new Date().toISOString().slice(0, 10);
-  const activeNsMonthIdx = NS_MONTHS.findIndex((m) => m.en === nsToday?.approxMonthEn);
+  const defaultAdIso = todayInNepal();
+  const activeNsMonthIdx = nsToday.monthIdx - 1;
+  const upcoming = upcomingFestivals(festivals, festData.officialHolidayNotices, todayInNepal());
 
   let selectedProv = 'all';
   let selectedCal = 'all';
@@ -842,12 +845,12 @@ async function renderFestivalsTab(root, { festData, festivals, nsMeta, ctx }) {
           <h2 class="card-title">${escapeHtml(t('Nepal Sambat (नेपाल संवत्) — Indigenous Lunisolar Era of Nepal', 'नेपाल संवत् — नेपालको मौलिक चन्द्र–सौर्य संवत्'))}</h2>
           <p class="card-subtitle">${escapeHtml(
             t(
-              'Epoch: October 20, 879 CE (Julian) · Attributed to National Hero Shankhadhar Sakhwa (Nov 18, 1999) · National Era (Oct 2008) · Federal Cabinet Mandate (Nov 13, 2023 / NS 1144 Kachhalāthwa 4)',
-              'प्रारम्भ: ई.सं. ८७९ अक्टोबर २० (जुलियन) · राष्ट्रिय विभूति शङ्खधर साख्वा (२०५६ मंसिर २) · राष्ट्रिय संवत् (२०६५) · मन्त्रिपरिषद् निर्णय (२०८० कार्तिक २७ / ने.सं. ११४४ कछलाथ्व ४)'
+              'Epoch: October 20, 879 CE (Julian) · Attributed to National Hero Shankhadhar Sakhwa (Nov 18, 1999) · National Era (Oct 2008) · Federal Cabinet decision (Nov 13, 2023, the eve of NS 1144)',
+              'प्रारम्भ: ई.सं. ८७९ अक्टोबर २० (जुलियन) · राष्ट्रिय विभूति शङ्खधर साख्वा (२०५६ मंसिर २) · राष्ट्रिय संवत् (२०६५) · मन्त्रिपरिषद् निर्णय (२०८० कार्तिक २७, ने.सं. ११४४ को पूर्वसन्ध्या)'
             )
           )}</p>
         </div>
-        <span class="badge badge-terracotta">${escapeHtml(t(`Current: NS ${nsToday.year} (${nsToday.approxMonthEn})`, `वर्तमान: ने.सं. ${toDevanagariDigits(nsToday.year)} (${nsToday.approxMonthNe})`))}</span>
+        <span class="badge badge-terracotta">${escapeHtml(t(`Today: NS ${nsToday.year} ${nsToday.dayLabelEn}`, `आज: ने.सं. ${toDevanagariDigits(nsToday.year)} ${nsToday.dayLabelNe}`))}</span>
       </div>
       <div class="grid-3">
         <div style="background:var(--bg-subtle);padding:0.75rem 0.9rem;border-radius:var(--radius-sm);border:1px solid var(--border)">
@@ -869,12 +872,30 @@ async function renderFestivalsTab(root, { festData, festivals, nsMeta, ctx }) {
           <div class="text-xs text-muted" style="font-weight:700;text-transform:uppercase">${escapeHtml(t('Official Federal Inclusion', 'सरकारी कागजातमा आधिकारिक प्रयोग'))}</div>
           <p class="text-sm mt-1" style="margin-bottom:0">${escapeHtml(
             t(
-              'On Nov 13, 2023 (NS 1144 Kachhalāthwa 4), the Federal Cabinet mandated Nepal Sambat alongside Bikram Sambat on official government documents.',
-              '२०८० कार्तिक २७ (ने.सं. ११४४ कछलाथ्व ४) मा मन्त्रिपरिषद्ले सरकारी कागजातमा वि.सं. सँगै नेपाल संवत् उल्लेख गर्ने निर्णय गर्‍यो।'
+              'On Nov 13, 2023, the eve of NS 1144, the Federal Cabinet decided that government documents should carry Nepal Sambat alongside Bikram Sambat.',
+              '२०८० कार्तिक २७ मा, ने.सं. ११४४ सुरु हुनुको अघिल्लो दिन, मन्त्रिपरिषद्ले सरकारी कागजातमा वि.सं. सँगै नेपाल संवत् उल्लेख गर्ने निर्णय गर्‍यो।'
             )
           )}</p>
         </div>
       </div>
+    </div>
+
+    <!-- Coming festivals -->
+    <div class="card mb-2">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">${escapeHtml(t('Coming Festivals', 'आउँदा जात्रा तथा पर्व'))}</h2>
+          <p class="card-subtitle">${escapeHtml(
+            t(
+              'Dates in green are from the Government of Nepal holiday notice. The others are calculated, and the printed panchang can differ by a day, so check locally before you travel.',
+              'हरियो चिन्ह भएका मिति नेपाल सरकारको बिदा सूचनाबाट लिइएका हुन्। अरू मिति गणना गरिएका हुन्; पञ्चाङ्गसँग एक दिन फरक पर्न सक्छ, त्यसैले स्थानीय रूपमा पुष्टि गर्नुहोस्।'
+            )
+          )}</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-malachite" id="liv-ics">📅 ${escapeHtml(t('Add the year to my calendar', 'वर्षभरिको पात्रो थप्नुहोस्'))}</button>
+      </div>
+      <ol class="fest-upcoming" id="liv-upcoming"></ol>
+      <button type="button" class="btn btn-sm mt-1" id="liv-upcoming-more"></button>
     </div>
 
     <!-- Live AD <-> BS <-> Nepal Sambat Date Converter -->
@@ -884,8 +905,8 @@ async function renderFestivalsTab(root, { festData, festivals, nsMeta, ctx }) {
           <h2 class="card-title">${escapeHtml(t('Live AD ↔ Bikram Sambat ↔ Nepal Sambat Date Converter', 'प्रत्यक्ष ई.सं. (AD) ↔ विक्रम संवत् ↔ नेपाल संवत् मिति रूपान्तरक'))}</h2>
           <p class="card-subtitle">${escapeHtml(
             t(
-              'Powered by verified 2075–2085 BS month-length tables & verified 2018–2028 CE Kachhala Thwa 1 (Mha Puja) Nepal Sambat New Year cutoffs.',
-              'प्रमाणित २०७५–२०८५ वि.सं. महिना तालिका र २०१८–२०२८ ई.सं. कछला थ्व १ (म्हः पूजा) मितिमा आधारित।'
+              'Bikram Sambat uses published month lengths. The Nepal Sambat month and lunar day are calculated from the sun and moon at sunrise in Kathmandu, and can differ from the printed panchang by a day.',
+              'विक्रम संवत् प्रकाशित महिना तालिकामा आधारित छ। नेपाल संवत्को महिना र तिथि काठमाडौंको सूर्योदयमा सूर्य–चन्द्रको स्थितिबाट गणना गरिएको हो; छापिएको पञ्चाङ्गसँग एक दिन फरक पर्न सक्छ।'
             )
           )}</p>
         </div>
@@ -936,10 +957,9 @@ async function renderFestivalsTab(root, { festData, festivals, nsMeta, ctx }) {
       </div>
 
       <div class="text-xs text-muted mt-1" style="padding-top:0.55rem;border-top:1px solid var(--border)">
-        <strong>${escapeHtml(t('Verified Kachhala Thwa 1 (Nhu Dan) Cutoffs', 'प्रमाणित कछला थ्व १ (न्हूदँ) मिति'))}:</strong>
-        ${Object.entries(NS_NEW_YEAR_AD)
-          .filter(([yr]) => Number(yr) >= 2023 && Number(yr) <= 2028)
-          .map(([yr, iso]) => `NS ${Number(yr) - 879}: ${iso}`)
+        <strong>${escapeHtml(t('Nepal Sambat New Year (Kachhala Thwa 1)', 'नेपाल संवत् नयाँ वर्ष (कछलाथ्व १)'))}:</strong>
+        ${Array.from({ length: 6 }, (_, i) => bsToday.year - 57 - 2 + i)
+          .map((yr) => `NS ${yr - 879}: ${nepalSambatNewYear(yr)}`)
           .join(' · ')}
       </div>
     </div>
@@ -994,8 +1014,8 @@ async function renderFestivalsTab(root, { festData, festivals, nsMeta, ctx }) {
           <h2 class="card-title">${escapeHtml(t('12-Month Nepal Sambat (Kachhala–Kaula) Festival Matrix', '१२-महिने नेपाल संवत् (कछला–कौला) जात्रा पात्रो तालिका'))}</h2>
           <p class="card-subtitle">${escapeHtml(
             t(
-              `Highlighted column shows current approximate Nepal Sambat month (${nsToday.approxMonthEn} / ${nsToday.approxMonthNe}, NS ${nsToday.year}). Multi-month spans reflect seasonal processions or biannual cycles (e.g., Sakela Ubhauli & Udhauli).`,
-              `रङ्गिएको स्तम्भले वर्तमान अनुमानित नेपाल संवत् महिना (${nsToday.approxMonthNe}, ने.सं. ${toDevanagariDigits(nsToday.year)}) देखाउँछ।`
+              `The highlighted column is the current Nepal Sambat month (${nsToday.monthEn} / ${nsToday.monthNe}, NS ${nsToday.year}). Multi-month spans reflect seasonal processions or biannual cycles (e.g., Sakela Ubhauli & Udhauli).`,
+              `रङ्गिएको स्तम्भले वर्तमान नेपाल संवत् महिना (${nsToday.monthNe}, ने.सं. ${toDevanagariDigits(nsToday.year)}) देखाउँछ।`
             )
           )}</p>
         </div>
@@ -1016,14 +1036,77 @@ async function renderFestivalsTab(root, { festData, festivals, nsMeta, ctx }) {
           <p class="card-subtitle">${escapeHtml(t('Click any festival card to focus it on the 7-province atlas above.', 'माथिको मानचित्रमा हेर्न कुनै पनि जात्रा कार्डमा क्लिक गर्नुहोस्।'))}</p>
         </div>
         <a class="btn btn-sm btn-primary" href="${escapeHtml(
-          generateGitHubIssueUrl('festival-craft-record.yml', 'New Living Festival Record', {
-            category: 'Festival',
+          generateGitHubIssueUrl('festival-craft-record.yml', '[Living Heritage] ', {
+            domain: 'Festival / Jatra / Seasonal Ritual',
           })
         )}" target="_blank" rel="noopener">+ ${escapeHtml(t('Submit Local Festival', 'स्थानीय जात्रा पठाउनुहोस्'))}</a>
       </div>
       <div class="grid-2" id="liv-fest-grid"></div>
     </div>
   `;
+
+  // --- Coming festivals ---
+  const upcomingEl = root.querySelector('#liv-upcoming');
+  const moreBtn = root.querySelector('#liv-upcoming-more');
+  let showAllUpcoming = false;
+
+  function renderUpcoming() {
+    const shown = showAllUpcoming ? upcoming : upcoming.slice(0, 6);
+    upcomingEl.innerHTML = shown
+      .map((e) => {
+        const when =
+          e.daysAway === 0
+            ? t('Today', 'आज')
+            : e.daysAway === 1
+              ? t('Tomorrow', 'भोलि')
+              : t(`In ${e.daysAway} days`, `${toDevanagariDigits(e.daysAway)} दिनपछि`);
+        const bs = adToBs(e.iso);
+        return `
+          <li class="fest-item${e.daysAway === 0 ? ' is-today' : ''}">
+            <div class="fest-date">
+              <strong>${escapeHtml(formatDay(`${e.iso}T06:00:00Z`))}</strong>
+              <span class="text-xs text-muted">${escapeHtml(t(`${bs.day} ${bs.monthNameEn} ${bs.year} BS`, `${toDevanagariDigits(bs.day)} ${bs.monthNameNe} ${toDevanagariDigits(bs.year)}`))}</span>
+            </div>
+            <div class="fest-what">
+              <button type="button" class="link-btn" data-up-fest="${escapeHtml(e.festival.id)}">${escapeHtml(t(e.festival.name, e.festival.nepali))}</button>
+              <span class="text-xs text-muted">${escapeHtml(t(e.labelEn, e.labelNe))} · ${escapeHtml(e.festival.district)}</span>
+            </div>
+            <div class="fest-when">
+              <span class="text-sm">${escapeHtml(when)}</span>
+              <span class="badge ${e.notice ? 'badge-malachite' : 'badge-muted'}">${escapeHtml(
+                e.notice ? t('Official', 'आधिकारिक') : t('Calculated', 'गणना गरिएको')
+              )}</span>
+            </div>
+          </li>`;
+      })
+      .join('');
+    moreBtn.hidden = upcoming.length <= 6;
+    moreBtn.textContent = showAllUpcoming
+      ? t('Show fewer', 'कम देखाउनुहोस्')
+      : t(`Show all ${upcoming.length} dates in the next year`, `आउँदो वर्षका सबै ${toDevanagariDigits(upcoming.length)} मिति देखाउनुहोस्`);
+  }
+  renderUpcoming();
+
+  moreBtn.addEventListener('click', () => {
+    showAllUpcoming = !showAllUpcoming;
+    renderUpcoming();
+  });
+  root.querySelector('#liv-ics').addEventListener('click', () => {
+    downloadText('nepal_living_festivals.ics', toIcs(upcoming), 'text/calendar;charset=utf-8');
+  });
+  upcomingEl.addEventListener('click', (ev) => {
+    const btn = ev.target.closest('[data-up-fest]');
+    if (!btn) return;
+    selectedFest = festivals.find((f) => f.id === btn.dataset.upFest);
+    selectedProv = 'all';
+    selectedCal = 'all';
+    searchQuery = '';
+    root.querySelector('#liv-fest-prov').value = 'all';
+    root.querySelector('#liv-fest-cal').value = 'all';
+    root.querySelector('#liv-fest-search').value = '';
+    refreshFestivals();
+    root.querySelector('#liv-fest-spotlight').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
 
   // --- Wire Dual-Era Date Converter ---
   const adInput = root.querySelector('#liv-ad-input');
@@ -1041,21 +1124,16 @@ async function renderFestivalsTab(root, { festData, festivals, nsMeta, ctx }) {
     const bs = adToBs(isoStr);
     const ns = adToNs(isoStr);
     const dualStr = formatDualEraDate(bs, ns, state.lang);
-    const cutoffBadge = ns.isExactCutoff
-      ? `<span class="badge badge-malachite">${escapeHtml(t(`Verified Kachhala Thwa 1 cutoff: ${ns.cutoffUsed}`, `प्रमाणित कछला थ्व १ मिति: ${ns.cutoffUsed}`))}</span>`
-      : `<span class="badge badge-gold">${escapeHtml(t(`Approximate Nov 1 cutoff (${ns.cutoffUsed})`, `अनुमानित मिति (${ns.cutoffUsed})`))}</span>`;
-
     adResultEl.innerHTML = `
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.65rem 0.8rem">
         <div class="text-xs text-muted">${escapeHtml(t('Converted Dual Nepal Era', 'नेपाली दोहोरो संवत् रूपान्तरण'))}</div>
         <div style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--terracotta);margin:0.18rem 0">${escapeHtml(dualStr)}</div>
         <div class="text-xs">
-          <strong>BS:</strong> ${escapeHtml(`${bs.day} ${bs.monthNameEn} ${bs.year} (${toDevanagariDigits(bs.day)} ${bs.monthNameNe} ${toDevanagariDigits(bs.year)})`)}${bs.provisional ? ` <span class="badge badge-muted">${escapeHtml(t('Provisional ≥2083', 'प्रारम्भिक ≥२०८३'))}</span>` : ''}${bs.outOfRange ? ` <span class="badge badge-vermilion">${escapeHtml(t('Out of 2075–2085 BS table', '२०७५–२०८५ तालिका बाहिर'))}</span>` : ''}
+          <strong>BS:</strong> ${bs.outOfRange ? '' : escapeHtml(`${bs.day} ${bs.monthNameEn} ${bs.year} (${toDevanagariDigits(bs.day)} ${bs.monthNameNe} ${toDevanagariDigits(bs.year)})`)}${bs.provisional ? ` <span class="badge badge-muted">${escapeHtml(t('Provisional from 2084', '२०८४ देखि प्रारम्भिक'))}</span>` : ''}${bs.outOfRange ? ` <span class="badge badge-vermilion">${escapeHtml(t('Out of 2075–2085 BS table', '२०७५–२०८५ तालिका बाहिर'))}</span>` : ''}
         </div>
         <div class="text-xs mt-1">
-          <strong>NS:</strong> ${escapeHtml(`NS ${ns.year} (ने.सं. ${toDevanagariDigits(ns.year)}) · ~${ns.approxMonthEn} (${ns.approxMonthNe})`)}
+          <strong>NS:</strong> ${escapeHtml(`NS ${ns.year} (ने.सं. ${toDevanagariDigits(ns.year)}) · ${ns.dayLabelEn} (${ns.dayLabelNe})`)}
         </div>
-        <div class="mt-1">${cutoffBadge}</div>
       </div>
     `;
   }
@@ -1090,7 +1168,7 @@ async function renderFestivalsTab(root, { festData, festivals, nsMeta, ctx }) {
           <strong>${escapeHtml(t('Input BS', 'इनपुट वि.सं.'))}:</strong> ${escapeHtml(`${d} ${monthMeta.en} ${y} BS (${toDevanagariDigits(d)} ${monthMeta.ne} ${toDevanagariDigits(y)})`)}
         </div>
         <div class="text-xs mt-1">
-          <strong>${escapeHtml(t('Approx. NS Month', 'अनुमानित ने.सं. महिना'))}:</strong> ${escapeHtml(`${ns.approxMonthEn} (${ns.approxMonthNe})`)} · <span class="text-muted">${escapeHtml(t(`NY cutoff ${ns.cutoffUsed}`, `नयाँ वर्ष मिति ${ns.cutoffUsed}`))}</span>
+          <strong>${escapeHtml(t('Nepal Sambat', 'नेपाल संवत्'))}:</strong> ${escapeHtml(`${ns.dayLabelEn} (${ns.dayLabelNe})`)}
         </div>
       </div>
     `;
@@ -1151,6 +1229,14 @@ async function renderFestivalsTab(root, { festData, festivals, nsMeta, ctx }) {
     });
   }
 
+  function nextDateText(fest) {
+    const next = upcoming.find((e) => e.festival.id === fest.id);
+    const note = t(fest.dateNote || '', fest.dateNoteNe || '');
+    if (!next) return note || t('Not known', 'थाहा छैन');
+    const basis = next.notice ? t('official', 'आधिकारिक') : t('calculated', 'गणना गरिएको');
+    return `${formatDay(`${next.iso}T06:00:00Z`)} (${basis})${note ? `. ${note}` : ''}`;
+  }
+
   function renderSpotlight(fest) {
     const el = root.querySelector('#liv-fest-spotlight');
     if (!fest) {
@@ -1175,6 +1261,7 @@ async function renderFestivalsTab(root, { festData, festivals, nsMeta, ctx }) {
 
       <div style="background:var(--bg-subtle);padding:0.65rem 0.8rem;border-radius:var(--radius-sm);border:1px solid var(--border);margin-bottom:0.75rem" class="text-xs">
         <div><strong>${escapeHtml(t('Timing', 'समय'))}:</strong> ${escapeHtml(fest.timingText)}</div>
+        <div class="mt-1"><strong>${escapeHtml(t('Next date', 'आउँदो मिति'))}:</strong> ${escapeHtml(nextDateText(fest))}</div>
         <div class="mt-1"><strong>${escapeHtml(t('Primary Alignment', 'प्रमुख महिना'))}:</strong> NS ${escapeHtml(nsMonth ? `${nsMonth.en} (${nsMonth.ne})` : '')} · BS ${escapeHtml(bsMonth ? `${bsMonth.en} (${bsMonth.ne})` : '')}</div>
         <div class="mt-1"><strong>${escapeHtml(t('Location', 'स्थान'))}:</strong> ${escapeHtml(fest.location)} <span class="font-mono text-muted">(${Number(fest.lat).toFixed(4)}°N, ${Number(fest.lon).toFixed(4)}°E)</span></div>
         <div class="mt-1"><strong>${escapeHtml(t('Community', 'समुदाय'))}:</strong> ${escapeHtml(fest.community)}</div>
@@ -1189,10 +1276,12 @@ async function renderFestivalsTab(root, { festData, festivals, nsMeta, ctx }) {
 
       <div class="flex-row mt-1">
         <a class="btn btn-sm" href="${escapeHtml(
-          generateGitHubIssueUrl('festival-craft-record.yml', `Festival Update: ${fest.name}`, {
-            name: fest.name,
+          generateGitHubIssueUrl('festival-craft-record.yml', `[Living Heritage] ${fest.name}`, {
+            site_name: fest.name,
+            domain: 'Festival / Jatra / Seasonal Ritual',
             province: fest.province,
-            location: fest.location,
+            district: fest.district,
+            palika: fest.location,
           })
         )}" target="_blank" rel="noopener">📝 ${escapeHtml(t('Contribute Field Note', 'थप विवरण पठाउनुहोस्'))}</a>
       </div>
@@ -1434,8 +1523,8 @@ async function renderCraftsTab(root, { craftData, crafts }) {
         <button type="button" class="btn btn-sm" id="liv-craft-csv">⬇ CSV</button>
         <button type="button" class="btn btn-sm" id="liv-craft-json">⬇ JSON</button>
         <a class="btn btn-sm btn-primary" href="${escapeHtml(
-          generateGitHubIssueUrl('festival-craft-record.yml', 'Living Craft / Guild Record', {
-            category: 'Living Craft (Shilpa)',
+          generateGitHubIssueUrl('festival-craft-record.yml', '[Living Heritage] ', {
+            domain: 'Traditional Craft (Shilpa)',
           })
         )}" target="_blank" rel="noopener">+ ${escapeHtml(t('Document a Craft', 'शिल्प दर्ता'))}</a>
       </div>
@@ -1547,10 +1636,11 @@ async function renderCraftsTab(root, { craftData, crafts }) {
                 🌿 ${escapeHtml((c.ecologicalLink?.species || 'Botanical Link').split('(')[0].trim())} ↗
               </a>
               <a class="text-xs" href="${escapeHtml(
-                generateGitHubIssueUrl('festival-craft-record.yml', `Living Craft Record: ${c.name}`, {
-                  name: c.name,
+                generateGitHubIssueUrl('festival-craft-record.yml', `[Living Heritage] ${c.name}`, {
+                  site_name: c.name,
+                  domain: 'Traditional Craft (Shilpa)',
                   province: c.province,
-                  hub: c.hub,
+                  palika: c.hub,
                 })
               )}" target="_blank" rel="noopener">${escapeHtml(t('Document Guild ↗', 'अभिलेख थप्नुहोस् ↗'))}</a>
             </div>

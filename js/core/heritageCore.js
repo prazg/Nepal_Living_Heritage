@@ -2,13 +2,16 @@
  * Dharohar Nepal · Nepal Living Heritage Observatory
  * Shared Core Engine:
  *  - Dual Nepal Calendar Engine: Bikram Sambat (2075–2085 BS, NPT UTC+05:45) +
- *    Nepal Sambat (NS, Epoch Oct 20, 879 CE Julian, 12 Amanta lunar months Kachhala–Kaula)
+ *    Nepal Sambat (NS, Epoch Oct 20, 879 CE Julian, 12 Amanta lunar months Kachhala–Kaula),
+ *    with the lunar month and day calculated in lunarCalendar.js
  *  - Bilingual EN / नेपाली helper & Devanagari digits
  *  - 6-Audience Lens state (All, Researcher, Architect, Community/Guthi, Student, Policymaker)
  *  - Cross-ecosystem bridge URLs (Nepal_Heritage_Catalogue, Nepal_Quake_Watch, Nepal_Open_Observatory, Nepal_TRAYA)
  *  - CORS-verified Open Heritage API Clients (Wikidata SPARQL, Wikipedia REST v1,
  *    Wikimedia Commons, UNESCO Open Data v2.1, Art Institute of Chicago IIIF)
  */
+
+import { lunarDate } from './lunarCalendar.js';
 
 export const REPO_SLUG = 'prazg/Nepal_Living_Heritage';
 
@@ -74,36 +77,22 @@ export const NS_MONTHS = [
   { idx: 12, en: 'Kaula', iast: 'Kaulā', ne: 'कौला', bsOverlap: 'Ashwin / Kartik', adOverlap: 'Sep–Oct' },
 ];
 
+/**
+ * Days in each month. 2075 to 2083 match the dates printed on the Government of Nepal's Kalimati
+ * market bulletins and the 2082 and 2083 public-holiday notices; 2084 and 2085 are provisional.
+ */
 export const BS_MONTH_DAYS = {
   2075: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
   2076: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 30],
   2077: [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31],
   2078: [31, 31, 31, 32, 31, 31, 30, 29, 30, 29, 30, 30],
   2079: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
-  2080: [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 30],
-  2081: [31, 31, 32, 31, 32, 30, 30, 30, 29, 30, 30, 30],
-  2082: [31, 31, 32, 31, 31, 30, 30, 30, 29, 30, 30, 30],
+  2080: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 30],
+  2081: [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31],
+  2082: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
   2083: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
   2084: [31, 31, 32, 31, 31, 30, 30, 30, 29, 30, 30, 30],
   2085: [31, 32, 31, 32, 30, 31, 30, 30, 29, 30, 30, 30],
-};
-
-/**
- * Verified Gregorian dates of Nepal Sambat New Year (Kachhala Thwa 1 / Mha Puja)
- * for accurate NS year transitions (2018–2029 CE).
- */
-export const NS_NEW_YEAR_AD = {
-  2018: '2018-11-08', // NS 1139
-  2019: '2019-10-29', // NS 1140
-  2020: '2020-11-16', // NS 1141
-  2021: '2021-11-05', // NS 1142
-  2022: '2022-10-26', // NS 1143
-  2023: '2023-11-14', // NS 1144 (proclaimed Nov 13/14)
-  2024: '2024-11-02', // NS 1145
-  2025: '2025-10-22', // NS 1146
-  2026: '2026-11-10', // NS 1147
-  2027: '2027-10-30', // NS 1148
-  2028: '2028-10-18', // NS 1149
 };
 
 const ANCHOR_AD_UTC = Date.UTC(2018, 3, 14);
@@ -153,7 +142,7 @@ export function adToBs(dateInput) {
           monthNameEn: meta.en,
           monthNameNe: meta.ne,
           isoBs: `${bsYear}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
-          provisional: bsYear >= 2083,
+          provisional: bsYear >= 2084,
         };
       }
       diffDays -= months[mi];
@@ -174,42 +163,60 @@ export function bsToAd(bsYear, bsMonth, bsDay) {
 }
 
 /**
- * Convert Gregorian date to Nepal Sambat year & approximate lunar month.
- * Uses verified Kachhala Thwa 1 (Mha Puja) dates for 2018–2028 CE, and exact
- * Oct 20 / Nov 1 rule (AD - 880 before Kartik Shukla Pratipada; AD - 879 after) outside that table.
+ * Convert a Gregorian date to its Nepal Sambat year, lunar month and lunar day, worked out
+ * from the sun and moon at sunrise in Kathmandu (see lunarCalendar.js). The published
+ * panchang can differ by a day when a tithi changes close to sunrise.
  */
 export function adToNs(dateInput) {
-  const { y, m, d, iso } = normalizeAdYmd(dateInput);
-  const cutoff = NS_NEW_YEAR_AD[y] || `${y}-11-01`;
-  const isPostNewYear = iso >= cutoff;
-  const nsYear = isPostNewYear ? y - 879 : y - 880;
-  // Approximate Amanta lunar month alignment (Oct/Nov = Kachhala idx 1 ... Sep/Oct = Kaula idx 12)
-  const approxIdx = ((m + 1) % 12) + 1;
-  const monthMeta = NS_MONTHS[approxIdx - 1] || NS_MONTHS[0];
+  const { iso } = normalizeAdYmd(dateInput);
+  const lunar = lunarDate(iso);
+  const month = NS_MONTHS[lunar.monthIdx - 1];
+  const half = lunar.half === 'thwa' ? { en: 'Thwa', ne: 'थ्व' } : { en: 'Ga', ne: 'गा' };
   return {
-    year: nsYear,
-    approxMonthEn: monthMeta.en,
-    approxMonthNe: monthMeta.ne,
-    cutoffUsed: cutoff,
-    isExactCutoff: Boolean(NS_NEW_YEAR_AD[y]),
+    ...lunar,
+    monthEn: month.en,
+    monthNe: month.ne,
+    dayLabelEn: `${month.en} ${half.en} ${lunar.day}${lunar.leap ? ' (leap month)' : ''}`,
+    dayLabelNe: `${month.ne}${half.ne} ${toDevanagariDigits(lunar.day)}${lunar.leap ? ' (अधिक मास)' : ''}`,
     adIso: iso,
   };
 }
 
 export function formatDualEraDate(bs, ns, lang = state.lang) {
   if (!bs || !ns) return '';
-  if (lang === 'ne') {
-    return `${toDevanagariDigits(bs.day)} ${bs.monthNameNe} ${toDevanagariDigits(bs.year)} वि.सं. · ने.सं. ${toDevanagariDigits(ns.year)}`;
+  if (bs.outOfRange) {
+    return lang === 'ne' ? `ने.सं. ${toDevanagariDigits(ns.year)} ${ns.dayLabelNe}` : `NS ${ns.year} ${ns.dayLabelEn}`;
   }
-  return `${bs.day} ${bs.monthNameEn} ${bs.year} BS · NS ${ns.year}`;
+  if (lang === 'ne') {
+    return `${toDevanagariDigits(bs.day)} ${bs.monthNameNe} ${toDevanagariDigits(bs.year)} वि.सं. · ने.सं. ${toDevanagariDigits(ns.year)} ${ns.dayLabelNe}`;
+  }
+  return `${bs.day} ${bs.monthNameEn} ${bs.year} BS · NS ${ns.year} ${ns.dayLabelEn}`;
 }
 
 /* ---------- Reactive State ---------- */
 
+// Storage can be blocked (private windows, strict settings); the site must still open.
+function readSetting(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function saveSetting(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    /* the choice lasts for this visit only */
+  }
+}
+
+
 export const state = {
-  lang: localStorage.getItem('nlh_lang') || 'en',
-  lens: localStorage.getItem('nlh_lens') || 'all',
-  theme: localStorage.getItem('nlh_theme') || 'light',
+  lang: readSetting('nlh_lang') || 'en',
+  lens: readSetting('nlh_lens') || 'all',
+  theme: readSetting('nlh_theme') || 'light',
   activeHub: 'overview',
 };
 
@@ -222,10 +229,10 @@ export function onStateChange(fn) {
 
 export function updateState(patch) {
   Object.assign(state, patch);
-  if (patch.lang) localStorage.setItem('nlh_lang', state.lang);
-  if (patch.lens) localStorage.setItem('nlh_lens', state.lens);
+  if (patch.lang) saveSetting('nlh_lang', state.lang);
+  if (patch.lens) saveSetting('nlh_lens', state.lens);
   if (patch.theme) {
-    localStorage.setItem('nlh_theme', state.theme);
+    saveSetting('nlh_theme', state.theme);
     document.documentElement.setAttribute('data-theme', state.theme);
   }
   listeners.forEach((fn) => fn(state, patch));
@@ -285,12 +292,35 @@ export async function loadJson(path) {
   return data;
 }
 
+/** A weekly snapshot, or null when it has not been collected yet or cannot be read. */
+export async function loadSnapshot(path) {
+  try {
+    return await loadJson(path);
+  } catch {
+    return null;
+  }
+}
+
+/** '21 Dec 2026' in Nepal time, from an ISO timestamp. */
+export function formatDay(isoTimestamp) {
+  const { iso } = normalizeAdYmd(new Date(isoTimestamp));
+  const [y, m, d] = iso.split('-').map(Number);
+  const month = new Date(Date.UTC(y, m - 1, d)).toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' });
+  return state.lang === 'ne' ? toDevanagariDigits(iso) : `${d} ${month} ${y}`;
+}
+
+/** Today's date in Nepal, YYYY-MM-DD. */
+export function todayInNepal() {
+  return normalizeAdYmd(new Date()).iso;
+}
+
 export function showToast(msg) {
   let el = document.getElementById('nlh-toast');
   if (!el) {
     el = document.createElement('div');
     el.id = 'nlh-toast';
     el.className = 'toast';
+    el.setAttribute('role', 'status');
     document.body.appendChild(el);
   }
   el.textContent = msg;
@@ -313,11 +343,17 @@ export function downloadCSV(filename, rows, columns = null) {
   const cols = columns || Object.keys(rows[0]);
   const esc = (v) => {
     const s = Array.isArray(v) ? v.join('; ') : String(v ?? '');
-    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   const csv = [cols.join(','), ...rows.map((r) => cols.map((c) => esc(r[c])).join(','))].join('\n');
-  triggerDownload(filename, new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  // The byte-order mark tells Excel the file is UTF-8, so Devanagari opens correctly.
+  triggerDownload(filename, new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' }));
   showToast(t(`Exported ${rows.length} rows to ${filename}`, `${filename} निर्यात भयो`));
+}
+
+export function downloadText(filename, text, type) {
+  triggerDownload(filename, new Blob([text], { type }));
+  showToast(t(`Downloaded ${filename}`, `${filename} डाउनलोड भयो`));
 }
 
 function triggerDownload(filename, blob) {
@@ -403,7 +439,16 @@ export async function fetchUnescoNepal() {
   return fetchJsonWithTimeout(url);
 }
 
+export async function searchMetNepal(query = 'Nepal', limit = 12) {
+  const base = 'https://collectionapi.metmuseum.org/public/collection/v1';
+  const found = await fetchJsonWithTimeout(`${base}.1/search?q=${encodeURIComponent(query)}&hasImages=true&limit=${limit}`);
+  const objects = await Promise.allSettled(
+    (found.objectIDs || []).slice(0, limit).map((id) => fetchJsonWithTimeout(`${base}/objects/${id}`))
+  );
+  return { total: found.total || 0, objects: objects.filter((o) => o.status === 'fulfilled').map((o) => o.value) };
+}
+
 export async function fetchArticArtwork(artworkId = 130700) {
-  const url = `https://api.artic.edu/api/v1/artworks/${encodeURIComponent(artworkId)}?fields=id,title,date_display,place_of_origin,medium_display,credit_line,is_on_view,gallery_title,image_id`;
+  const url = `https://api.artic.edu/api/v1/artworks/${encodeURIComponent(artworkId)}?fields=id,title,date_display,place_of_origin,medium_display,credit_line,is_on_view,gallery_title,image_id,main_reference_number,provenance_text,updated_at`;
   return fetchJsonWithTimeout(url);
 }

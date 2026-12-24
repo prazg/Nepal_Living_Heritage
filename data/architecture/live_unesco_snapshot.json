@@ -1,0 +1,16 @@
+{
+  "metadata": {
+    "source": "UNESCO World Heritage Centre, Open Data (whc001)",
+    "source_url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/records?where=states_names%3D%22Nepal%22&limit=50",
+    "license": "CC BY-SA 3.0 IGO",
+    "synced_at_utc": "2026-12-24T20:02:54+00:00",
+    "content_changed_utc": "2026-12-24T20:02:54+00:00",
+    "record_count": 4
+  },
+  "properties": [
+    {"id_no": "120", "name": "Sagarmatha National Park", "category": "Natural", "inscribed": "1979", "in_danger": false, "criteria": "(vii)", "area_hectares": 124400.0, "points": [{"lat": 27.96528, "lon": 86.91306}]},
+    {"id_no": "121", "name": "Kathmandu Valley", "category": "Cultural", "inscribed": "1979", "in_danger": false, "criteria": "(iii)(iv)", "area_hectares": 167.37, "points": [{"lat": 27.71444, "lon": 85.2925}, {"lat": 27.71052, "lon": 85.34884}, {"lat": 27.72111, "lon": 85.36417}, {"lat": 27.71611, "lon": 85.43}, {"lat": 27.67268, "lon": 85.32519}, {"lat": 27.67243, "lon": 85.42847}, {"lat": 27.70389, "lon": 85.30833}]},
+    {"id_no": "284", "name": "Chitwan National Park", "category": "Natural", "inscribed": "1984", "in_danger": false, "criteria": "(vii)(ix)(x)", "area_hectares": 93200.0, "points": [{"lat": 27.5, "lon": 84.33333}]},
+    {"id_no": "666", "name": "Lumbini, the Birthplace of the Lord Buddha", "category": "Cultural", "inscribed": "1997", "in_danger": false, "criteria": "(iii)", "area_hectares": 1.95, "points": [{"lat": 27.46889, "lon": 83.27611}]}
+  ]
+}
