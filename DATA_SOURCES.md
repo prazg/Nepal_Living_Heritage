@@ -53,6 +53,7 @@ To uphold scholarly honesty, users and downstream researchers **must** note the 
 
 ### 1.9 Weekly snapshots are not curated
 - The Open Sites Register and the register of temples, stupas and monasteries (1.10) show what volunteers have entered in Wikidata and OpenStreetMap. This project filters them to places inside Nepal and adds the district. The entries of the Open Sites Register are not checked one by one; those of the other register were read once, as 1.10 explains.
+- **Historic places from OpenStreetMap** are listed only when their name or kind says what they are: a fort, a palace, a kot, a ruin, a pati, a World Heritage site. Volunteers also use the "historic" tags for their own homes, for people, for road junctions and for new welcome gates, and none of that belongs in a public list. Statues, bells and inscriptions are left out because they can be stolen, and positions are rounded to 0.01 degree (about 1 km). The validator refuses a snapshot that breaks these rules.
 
 ### 1.10 Temples, stupas and monasteries: what the register is, and is not
 - **It is not every temple in Nepal.** No complete list exists. The register (`data/sacred/live_sacred_sites_snapshot.json`) holds what volunteers have mapped in OpenStreetMap, plus the temples and monasteries in Wikidata that are not mapped there. A district with few entries has had few mappers, not few temples: Rolpa had 1 and Kathmandu more than 1,000 in December 2026.

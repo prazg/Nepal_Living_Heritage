@@ -179,6 +179,30 @@ class TestReadingSources(unittest.TestCase):
         self.assertEqual(classify({"historic": "monument", "name": "Dharahara"}), "historic")
         self.assertEqual(classify({"historic": "monument", "heritage": "1", "name": "Patan"}), "heritage")
 
+    def test_private_homes_people_and_statues_are_not_listed(self) -> None:
+        def listed(name: str, historic: str = "monument", **tags: str) -> list[dict]:
+            node = {"type": "node", "id": 1, "lat": 28.00422, "lon": 84.62906, "tags": {"name": name, "historic": historic, **tags}}
+            return sync_osm_hiti.normalize({"elements": [node]})[0]
+
+        for name, historic in [
+            ("Home of A Teacher Sir", "castle"), ("A Family Residence", "castle"), ("Somebody House", "manor"), ("First Middle Last", "castle"),
+            ("Statue of Ganesh", "monument"), ("Taleju Bell", "monument"), ("Milan Chowk", "monument"), ("Municipality Welcome Gate", "city_gate"),
+            ("Stone Stupa", "monument"), ("Laxmi Narsing Mandir", "temple"), ("Destroyed hotel", "ruins"),
+        ]:
+            with self.subTest(name):
+                self.assertEqual(listed(name, historic), [])
+        for name, historic in [("Upper Fort", "ruins"), ("Nuwakot Durbar", "castle"), ("पुरानो कोट", "ruins"), ("Royal Summer Palace", "manor"), ("Nigali Sagar", "archaeological_site")]:
+            with self.subTest(name):
+                self.assertEqual([(r["lat"], r["lon"]) for r in listed(name, historic)], [(28.0, 84.63)])
+        self.assertEqual(len(listed("Kalinchok Bhagwati Temple", "temple", wikidata="Q13357831")), 1)
+        water = sync_osm_hiti.normalize({"elements": [{"type": "node", "id": 2, "lat": 27.76198, "lon": 85.36696, "tags": {"amenity": "drinking_water", "name": "Mathilo Tole Dhara"}}]})[0]
+        self.assertEqual(water[0]["lat"], 27.76198)
+
+    def test_validator_refuses_a_private_home(self) -> None:
+        row = {"osm_id": "node/1", "category": "historic", "name": "Somebody House", "name_ne": None, "historic": "castle", "wikidata": None, "lat": 28.00422, "lon": 84.63}
+        errors = qa_validate.check_historic_places({qa_validate.SNAPSHOTS["OpenStreetMap"][0]: {"features": [row]}})
+        self.assertEqual(len(errors), 2)
+
     def test_a_failed_source_leaves_its_snapshot_alone(self) -> None:
         for module in (sync_wikidata_heritage, sync_unesco_nepal, sync_osm_hiti, sync_sacred_sites, sync_monument_lists):
             with self.subTest(module.__name__), tempfile.TemporaryDirectory() as folder:
