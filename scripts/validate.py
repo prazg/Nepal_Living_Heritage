@@ -18,6 +18,8 @@ Validates:
  11. Links to the issue forms only use field ids and options that the form has.
  12. Weekly snapshots (when present) have the expected shape, and the offline file list in
      sw.js matches the files the site loads.
+ 13. The register of temples, stupas and monasteries: known kinds, municipalities that exist,
+     positions no finer than about 1 km, and monastery totals that add up.
 
 Usage:
     python scripts/validate.py
@@ -40,7 +42,9 @@ from pathlib import Path
 from typing import Any
 
 import build_sw
+import sacred_sites
 import sync_osm_hiti
+import sync_sacred_sites
 from nepal_common import district_of
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -83,6 +87,8 @@ REQUIRED_JS_EXPORTS: dict[str, list[str]] = {
     ],
     "js/core/lunarCalendar.js": ["lunarDate", "nextLunarDate"],
     "js/core/festivalCalendar.js": ["upcomingFestivals", "toIcs"],
+    "js/core/sacredSites.js": ["fold", "readSites", "readMonuments", "matches", "toDots", "coverage"],
+    "js/modules/sacred.js": ["renderSacredHub"],
     "js/modules/openSites.js": ["renderOpenSites"],
     "js/modules/overview.js": ["renderOverviewHub"],
     "js/modules/architecture.js": ["renderArchitectureHub"],
@@ -111,7 +117,13 @@ SNAPSHOTS = {
     "Wikidata": ("data/archives/live_wikidata_snapshot.json", "records", {"qid", "label", "district", "lat", "lon"}),
     "UNESCO": ("data/architecture/live_unesco_snapshot.json", "properties", {"id_no", "name", "points"}),
     "OpenStreetMap": ("data/architecture/live_osm_hiti_snapshot.json", "features", {"osm_id", "category", "name", "lat", "lon"}),
+    # These two are rows of values; metadata.fields names the columns.
+    "Sacred sites": ("data/sacred/live_sacred_sites_snapshot.json", "sites", {"id", "kind", "religion", "name", "name_ne", "local_unit", "lat", "lon"}),
+    "Monument lists": ("data/sacred/live_monument_lists_snapshot.json", "monuments", {"number", "kind", "name", "district", "page"}),
 }
+# The sources that are collected in parts, each of which can fail on its own.
+PARTS_OF = {"OpenStreetMap": sync_osm_hiti.PARTS, "Sacred sites": sync_sacred_sites.PARTS}
+MONASTERY_COUNTS = "data/sacred/monastery_register_counts.json"
 
 REPATRIATION_STATUSES = {
     "Reinstalled In-Situ",
@@ -280,6 +292,9 @@ def check_snapshots(parsed: dict[str, Any]) -> tuple[list[str], list[str]]:
             continue
         rows = parsed[rel].get(key) or []
         when = (parsed[rel].get("metadata") or {}).get("synced_at_utc")
+        if rows and isinstance(rows[0], list):
+            fields = parsed[rel]["metadata"].get("fields", [])
+            rows = [dict(zip(fields, row)) if len(row) == len(fields) else {} for row in rows]
         if not rows or not when:
             errors.append(f"{rel}: no records or no collection time")
         elif missing := [r for r in rows if not required <= set(r)]:
@@ -287,6 +302,44 @@ def check_snapshots(parsed: dict[str, Any]) -> tuple[list[str], list[str]]:
         else:
             present.append(f"{name} {len(rows)}")
     return present, errors
+
+
+def check_sacred_sites(parsed: dict[str, Any]) -> list[str]:
+    """The rows of the two registers under data/sacred/, and the monastery totals."""
+    errors = []
+    units = parsed.get("data/geo/local_units.json", {}).get("units", {})
+    districts = {f["properties"]["name"] for f in parsed.get("data/geo/districts.json", {}).get("features", [])}
+    for name in ("Sacred sites", "Monument lists"):
+        rel, key, _ = SNAPSHOTS[name]
+        snapshot = parsed.get(rel)
+        if not snapshot:
+            continue
+        meta = snapshot["metadata"]
+        rows = [dict(zip(meta["fields"], row)) for row in snapshot[key]]
+        kinds = Counter(r["kind"] for r in rows)
+        if odd := set(kinds) - set(sacred_sites.KINDS):
+            errors.append(f"{rel}: unknown kinds {sorted(odd)}")
+        if odd := {r["religion"] for r in rows} - {None, *sacred_sites.RELIGIONS}:
+            errors.append(f"{rel}: unknown religions {sorted(odd)}")
+        if {k: n for k, n in meta["kind_counts"].items() if n} != dict(kinds) or meta["record_count"] != len(rows):
+            errors.append(f"{rel}: the totals in the metadata do not match the rows")
+        if name == "Monument lists":
+            continue
+        if len({r["id"] for r in rows}) != len(rows):
+            errors.append(f"{rel}: the same id appears twice")
+        if lost := {r["local_unit"] for r in rows} - set(units):
+            errors.append(f"{rel}: {len(lost)} unknown municipality codes, such as {sorted(lost)[0]}")
+        # CONTRIBUTING.md: never publish the exact place of an unguarded shrine.
+        if fine := [r["id"] for r in rows if any(round(r[c], 2) != r[c] for c in ("lat", "lon"))]:
+            errors.append(f"{rel}: {len(fine)} positions are finer than 0.01 degree, such as {fine[0]}")
+    register = parsed.get(MONASTERY_COUNTS)
+    if register:
+        counts, meta = register["registered"], register["metadata"]
+        if set(counts) != districts:
+            errors.append(f"{MONASTERY_COUNTS}: the districts are not the 77 on the map")
+        if sum(counts.values()) + meta["without_district"] != meta["total_registered"]:
+            errors.append(f"{MONASTERY_COUNTS}: the districts do not add up to the total")
+    return errors
 
 
 def stale_sources(repo_root: Path, max_age_days: float) -> list[str]:
@@ -297,7 +350,8 @@ def stale_sources(repo_root: Path, max_age_days: float) -> list[str]:
             late.append(f"{name}: no snapshot has ever been collected")
             continue
         metadata = json.loads(path.read_text(encoding="utf-8"))["metadata"]
-        if missing := set(sync_osm_hiti.PARTS) - set(metadata.get("parts_collected_utc") or sync_osm_hiti.PARTS):
+        parts = PARTS_OF.get(name, {})
+        if missing := set(parts) - set(metadata.get("parts_collected_utc") or parts):
             late.append(f"{name}: never collected {', '.join(sorted(missing))}")
         when = datetime.fromisoformat(metadata["synced_at_utc"])
         age = (now - when).total_seconds() / 86400
@@ -497,6 +551,9 @@ def run_validation(repo_root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
     present, found = check_snapshots(parsed_cache)
     errors += found
     passed.append(f"Weekly snapshots: {', '.join(present) or 'none collected yet'}")
+    if not found:
+        errors += check_sacred_sites(parsed_cache)
+        passed.append("Checked kinds, municipalities, rounding and totals of the sacred-site registers")
     worker = (repo_root / "sw.js").read_text(encoding="utf-8")
     if build_sw.render(worker, repo_root) != worker:
         errors.append("sw.js: the offline file list is out of date. Run: python scripts/build_sw.py")

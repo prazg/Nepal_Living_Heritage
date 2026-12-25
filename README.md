@@ -15,16 +15,17 @@ It serves as the **in-Nepal living counterpart** to [**Nepal Heritage Catalogue*
 
 ---
 
-## Six Integrated Observatory Hubs
+## Seven Integrated Observatory Hubs
 
 | # | Hub | Route | Highlights & Curated Scope |
 |---|---|---|---|
 | 1 | **Overview & Chronology** | `#overview` | Interactive 77-district SVG heritage map, 2,300-year chronology (249 BCE – 2026 CE), today's date in **Bikram Sambat (BS)** and **Nepal Sambat (NS)**, to the lunar day, and 6 audience lenses |
 | 2 | **Architecture, Hiti & Hazards** | `#architecture` | KVWSMB 2019 Valley baseline (**573 Hitis**: 224 flowing, 255 dry/seasonal, 94 vanished; **233 Pokharis**), interactive Hiti hydrological cross-section, **38 UNESCO & regional monuments** (4 inscribed + 15 Tentative including Tilaurakot deferred Jul 2025 Decision `47 COM 8B.19`), 8 regional typologies, 2015 quake (825 of 920 monuments rebuilt by August 2026) & 2024 Thame GLOF hazards, and an **Open Sites Register** refreshed every week from Wikidata, OpenStreetMap and UNESCO |
-| 3 | **Epigraphy, Scripts & 124 Languages** | `#epigraphy` | **13 landmark inscriptions**, **14 scripts** (Unicode encoded blocks + Ranjana `L2/23-028` & Bhujimol `L2/14-283`, both still unencoded), **NSO Census 2021** 6-family exact reconciliation (`29,164,578` population, `124` mother tongues), fluent-vs-heritage endangerment analysis |
-| 4 | **Festivals, Crafts & Baja** | `#living` | **18 pan-Nepal festivals** on a 12-month Nepal Sambat (*Kachhala–Kaula*) & Bikram Sambat matrix, a **Coming Festivals** list with real dates (from Government holiday lists where published, otherwise calculated and marked so) and an `.ics` calendar export, **12 living craft (*shilpa*) lineages**, and **10 traditional instruments (*baja*)** with educational Web Audio synthesis demos |
-| 5 | **Repatriation, Guthi & Sacred Sites** | `#commons` | **25 repatriation & empty-pedestal cases**, each with its sources (11 back in place, 1 with its community, 9 held in Nepal, 4 not yet returned, among them the Taleju Necklace in Chicago), **7 indigenous commons institutions** (*Guthi*, *Kipat*, *Badghar*, *Mukhiya*, *Nawa*, etc.), and **14 sacred landscapes** |
-| 6 | **Palika Register & Open Archives** | `#archives` | Zero-backend **753-Palika (+22 PA) Heritage Register Builder** (checks each point against the national outline and the chosen district, adds BS/NS dates, rounds coordinates to about 1 km in public GitHub issues unless told otherwise, `localStorage` persistence, **RFC 7946 GeoJSON & CSV** export, 1-click GitHub Issue handoff), searchable **39-source Open Archives & APIs Directory**, and **Live Browser CORS Heritage API Workbench** |
+| 3 | **Temples, Stupas & Monasteries** | `#sacred` | The temples, gumbas, viharas, stupas, chortens and thans that volunteers have put on the open map of Nepal: about **9,500 sites in all 77 districts** (December 2026), refreshed every week from OpenStreetMap and Wikidata, with a map, a search that copes with spellings and both scripts, and CSV and GeoJSON downloads. Also about 960 entries from the **Department of Archaeology's monument lists**, and a page on **what is still missing**, measured against the 3,312 monasteries registered with the Government. It is not a complete list, and positions are rounded to about 1 km |
+| 4 | **Epigraphy, Scripts & 124 Languages** | `#epigraphy` | **13 landmark inscriptions**, **14 scripts** (Unicode encoded blocks + Ranjana `L2/23-028` & Bhujimol `L2/14-283`, both still unencoded), **NSO Census 2021** 6-family exact reconciliation (`29,164,578` population, `124` mother tongues), fluent-vs-heritage endangerment analysis |
+| 5 | **Festivals, Crafts & Baja** | `#living` | **18 pan-Nepal festivals** on a 12-month Nepal Sambat (*Kachhala–Kaula*) & Bikram Sambat matrix, a **Coming Festivals** list with real dates (from Government holiday lists where published, otherwise calculated and marked so) and an `.ics` calendar export, **12 living craft (*shilpa*) lineages**, and **10 traditional instruments (*baja*)** with educational Web Audio synthesis demos |
+| 6 | **Repatriation, Guthi & Sacred Sites** | `#commons` | **25 repatriation & empty-pedestal cases**, each with its sources (11 back in place, 1 with its community, 9 held in Nepal, 4 not yet returned, among them the Taleju Necklace in Chicago), **7 indigenous commons institutions** (*Guthi*, *Kipat*, *Badghar*, *Mukhiya*, *Nawa*, etc.), and **14 sacred landscapes** |
+| 7 | **Palika Register & Open Archives** | `#archives` | Zero-backend **753-Palika (+22 PA) Heritage Register Builder** (checks each point against the national outline and the chosen district, adds BS/NS dates, rounds coordinates to about 1 km in public GitHub issues unless told otherwise, `localStorage` persistence, **RFC 7946 GeoJSON & CSV** export, 1-click GitHub Issue handoff), searchable **39-source Open Archives & APIs Directory**, and **Live Browser CORS Heritage API Workbench** |
 
 ---
 
@@ -62,6 +63,8 @@ python -m http.server 8000
 python scripts/sync_wikidata_heritage.py --dry-run
 python scripts/sync_unesco_nepal.py --dry-run
 python scripts/sync_osm_hiti.py --dry-run
+python scripts/sync_sacred_sites.py --dry-run
+python scripts/sync_monument_lists.py --dry-run
 ```
 
 Automated weekly snapshots run via [`.github/workflows/sync-heritage-data.yml`](./.github/workflows/sync-heritage-data.yml), which then triggers a new deployment. The run ends red when a source has not been collected for more than three weeks.
@@ -78,11 +81,12 @@ Nepal_Living_Heritage/
 ├── css/style.css                     # Terracotta/Paubha/Lokta design tokens (light/dark)
 ├── js/
 │   ├── app.js                        # Hash router & bilingual chrome
-│   ├── core/                         # heritageCore, lunarCalendar, festivalCalendar, mapEngine, charts
-│   └── modules/                      # overview, architecture, openSites, epigraphy, living, commons, archives
+│   ├── core/                         # heritageCore, lunarCalendar, festivalCalendar, sacredSites, mapEngine, charts
+│   └── modules/                      # overview, architecture, openSites, sacred, epigraphy, living, commons, archives
 ├── data/
 │   ├── geo/                          # nepal_outline.json, districts.json (77), local_units.json (753+22)
 │   ├── architecture/                 # hiti_water_commons, monuments_unesco, typology_hazards
+│   ├── sacred/                       # weekly registers of temples, stupas and monasteries; monastery totals
 │   ├── epigraphy/                    # inscriptions, scripts_unicode, languages_census2021
 │   ├── living/                       # festivals_ns, crafts_shilpa, instruments_baja
 │   ├── commons/                      # chronology, repatriation_insitu, indigenous_governance, sacred_landscapes

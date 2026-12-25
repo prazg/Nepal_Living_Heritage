@@ -16,6 +16,7 @@ import {
 
 import { renderOverviewHub } from './modules/overview.js';
 import { renderArchitectureHub } from './modules/architecture.js';
+import { renderSacredHub } from './modules/sacred.js';
 import { renderEpigraphyHub } from './modules/epigraphy.js';
 import { renderLivingHub } from './modules/living.js';
 import { renderCommonsHub } from './modules/commons.js';
@@ -24,6 +25,7 @@ import { renderArchivesHub } from './modules/archives.js';
 const HUBS = [
   { id: 'overview', icon: '🏛', en: 'Overview & Chronology', ne: 'सारांश र कालक्रम', render: renderOverviewHub },
   { id: 'architecture', icon: '💧', en: 'Architecture & Hiti', ne: 'वास्तुकला र हिति', render: renderArchitectureHub },
+  { id: 'sacred', icon: '🛕', en: 'Temples, Stupas & Monasteries', ne: 'मन्दिर, स्तूप र गुम्बा', render: renderSacredHub },
   { id: 'epigraphy', icon: '📜', en: 'Epigraphy & 124 Languages', ne: 'अभिलेख र १२४ भाषा', render: renderEpigraphyHub },
   { id: 'living', icon: '🥁', en: 'Festivals, Crafts & Baja', ne: 'जात्रा, शिल्प र बाजा', render: renderLivingHub },
   { id: 'commons', icon: '🪔', en: 'Repatriation & Commons', ne: 'सम्पदा फिर्ता र गुठी', render: renderCommonsHub },

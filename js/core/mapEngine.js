@@ -148,6 +148,10 @@ export async function findDistrictAt(lat, lon) {
  *  - selectedDistrict: string | null
  *  - points: [{ lat, lon, label, color, radius, tooltipHtml, onClick }]
  *  - lines: [{ coords: [[lon,lat],...], label, color, width, dashed, tooltipHtml }]
+ *  - dots: [{ color, size, coords: [[lon, lat], ...] }] — thousands of small marks, drawn as one
+ *    path for each entry. `size` is in map units at full view; the marks grow slowly on zooming.
+ *  - onDotClick(coords entry, event) — a click close to a dot, once the map is zoomed in
+ *  - maxZoom: number (default 4.2)
  *  - legend: [{ color, label }]
  *  - showProvinceLabels: boolean
  */
@@ -168,6 +172,7 @@ export async function createNepalMap(container, options = {}) {
     onDistrictClick: options.onDistrictClick || null,
     points: options.points || [],
     lines: options.lines || [],
+    dots: options.dots || [],
     legend: options.legend || [],
     showProvinceLabels: options.showProvinceLabels !== false,
   };
@@ -192,6 +197,7 @@ export async function createNepalMap(container, options = {}) {
   const viewport = container.querySelector('.map-viewport');
   const tooltip = container.querySelector('.map-tooltip');
   const legendEl = container.querySelector('.map-legend');
+  const maxZoom = options.maxZoom || 4.2;
   let drag = null;
   let dragged = false;
 
@@ -203,6 +209,51 @@ export async function createNepalMap(container, options = {}) {
       'transform',
       `translate(${(cx + state.panX).toFixed(1)}, ${(cy + state.panY).toFixed(1)}) scale(${state.zoom.toFixed(2)}) translate(${-cx}, ${-cy})`
     );
+    viewport.style.setProperty('--map-zoom', state.zoom.toFixed(2));
+    // On a phone the whole map is a third of its size, so the marks need a floor once zoomed in.
+    const screen = (svg.getBoundingClientRect().width || VIEW_W) / VIEW_W;
+    viewport.querySelectorAll('.map-dots').forEach((path) => {
+      const size = Number(path.dataset.size);
+      const floor = state.zoom >= 2.5 ? (size * 2.8) / (state.zoom * screen) : 0;
+      path.setAttribute('stroke-width', Math.max(size * state.zoom ** -0.45, floor).toFixed(3));
+    });
+  }
+
+  /** The dot nearest to a click, if it is within a finger's width. */
+  function dotNear(e) {
+    const box = svg.getBoundingClientRect();
+    const perPixel = VIEW_W / box.width / state.zoom;
+    const x = ((e.clientX - box.left) * VIEW_W) / box.width;
+    const y = ((e.clientY - box.top) * VIEW_H) / box.height;
+    const mx = (x - VIEW_W / 2 - state.panX) / state.zoom + VIEW_W / 2;
+    const my = (y - VIEW_H / 2 - state.panY) / state.zoom + VIEW_H / 2;
+    let best = null;
+    for (const group of state.dots) {
+      for (const at of group.coords) {
+        const [px, py] = projectPoint(at[0], at[1]);
+        const distance = Math.hypot(px - mx, py - my);
+        if (distance <= 14 * perPixel && (!best || distance < best.distance)) best = { distance, at };
+      }
+    }
+    return best && best.at;
+  }
+
+  /** Zoom to one district, or back to the whole country for null. */
+  function focusDistrict(name) {
+    const feature = name && geo.districts.find((f) => f.properties.name === name);
+    state.zoom = 1;
+    state.panX = 0;
+    state.panY = 0;
+    if (feature) {
+      const points = polygonsOf(feature.geometry).flatMap((poly) => poly[0]).map(([lon, lat]) => projectPoint(lon, lat));
+      const xs = points.map((p) => p[0]);
+      const ys = points.map((p) => p[1]);
+      const [w, h] = [Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
+      state.zoom = Math.max(1, Math.min(maxZoom, 0.86 * Math.min(VIEW_W / w, VIEW_H / h)));
+      state.panX = (VIEW_W / 2 - (Math.max(...xs) + Math.min(...xs)) / 2) * state.zoom;
+      state.panY = (VIEW_H / 2 - (Math.max(...ys) + Math.min(...ys)) / 2) * state.zoom;
+    }
+    applyTransform();
   }
 
   function showTooltip(e, html) {
@@ -255,9 +306,11 @@ export async function createNepalMap(container, options = {}) {
       })
       .join('');
 
-    const outlines = geo.outlinePaths
-      .map((d) => `<path class="map-outline" d="${d}"></path>`)
-      .join('');
+    // Drawn again on top, because the neighbours cover half of the selected district's border.
+    const chosen = hasSelection && geo.districts.find((f) => f.properties.name.toLowerCase() === state.selectedDistrict.toLowerCase());
+    const outlines =
+      geo.outlinePaths.map((d) => `<path class="map-outline" d="${d}"></path>`).join('') +
+      (chosen ? `<path class="map-chosen" d="${chosen._path}"></path>` : '');
 
     const linesSvg = (state.lines || [])
       .map((ln, idx) => {
@@ -307,7 +360,15 @@ export async function createNepalMap(container, options = {}) {
           .join('')
       : '';
 
-    viewport.innerHTML = `${districtPaths}${outlines}${provLabels}${linesSvg}${pointsSvg}`;
+    const dotsSvg = state.dots
+      .filter((group) => group.coords.length)
+      .map((group) => {
+        const d = group.coords.map(([lon, lat]) => `M${projectPoint(lon, lat).map((v) => v.toFixed(2)).join(',')}h0`).join('');
+        return `<path class="map-dots" data-size="${group.size}" d="${d}" stroke="${group.color}" stroke-width="${group.size}"></path>`;
+      })
+      .join('');
+
+    viewport.innerHTML = `${districtPaths}${outlines}${dotsSvg}${provLabels}${linesSvg}${pointsSvg}`;
     applyTransform();
 
     if (state.legend && state.legend.length) {
@@ -376,6 +437,13 @@ export async function createNepalMap(container, options = {}) {
       if (pt && typeof pt.onClick === 'function') pt.onClick(pt);
       return;
     }
+    if (options.onDotClick && state.zoom >= 2.5) {
+      const at = dotNear(e);
+      if (at) {
+        options.onDotClick(at, e);
+        return;
+      }
+    }
     const dEl = e.target.closest('[data-didx]');
     if (dEl) {
       const feat = geo.districts[Number(dEl.dataset.didx)];
@@ -424,7 +492,7 @@ export async function createNepalMap(container, options = {}) {
   container.querySelectorAll('.map-controls button').forEach((btn) => {
     btn.addEventListener('click', () => {
       const act = btn.dataset.zoom;
-      if (act === 'in') state.zoom = Math.min(4.2, state.zoom * 1.35);
+      if (act === 'in') state.zoom = Math.min(maxZoom, state.zoom * 1.35);
       else if (act === 'out') {
         state.zoom = Math.max(1, state.zoom / 1.35);
         if (state.zoom === 1) {
@@ -447,6 +515,7 @@ export async function createNepalMap(container, options = {}) {
       Object.assign(state, patch);
       render();
     },
+    focusDistrict,
     getDistricts() {
       return geo.districts;
     },

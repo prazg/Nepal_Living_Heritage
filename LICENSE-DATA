@@ -29,8 +29,12 @@ Under the following terms:
     measures that legally restrict others from doing anything the license permits.
 
 Upstream License Preservation Notice:
-  - OpenStreetMap Overpass snapshots (`data/architecture/live_osm_hiti_snapshot.json`)
-    are licensed under the Open Database License (ODbL 1.0): © OpenStreetMap contributors.
+  - OpenStreetMap Overpass snapshots (`data/architecture/live_osm_hiti_snapshot.json` and
+    `data/sacred/live_sacred_sites_snapshot.json`) are licensed under the Open Database
+    License (ODbL 1.0): © OpenStreetMap contributors. A database made from them must carry
+    the same licence and credit.
+  - The Department of Archaeology monument lists (`data/sacred/live_monument_lists_snapshot.json`)
+    are adapted from English Wikipedia and licensed under CC BY-SA 4.0.
   - Administrative boundaries (`data/geo/`) incorporate UN OCHA COD-AB (CC BY-IGO)
     and Government of Nepal National Geoportal local unit names.
   - UNESCO World Heritage Open Data records (`whc001`) are licensed under CC BY-SA 3.0 IGO.

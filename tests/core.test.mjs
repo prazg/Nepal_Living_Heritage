@@ -14,6 +14,7 @@ const lunar = await import('../js/core/lunarCalendar.js');
 const { upcomingFestivals, toIcs } = await import('../js/core/festivalCalendar.js');
 const { findDistrictAt } = await import('../js/core/mapEngine.js');
 const archives = await import('../js/modules/archives.js');
+const sacred = await import('../js/core/sacredSites.js');
 const calendar = json('data/living/festivals_ns.json');
 
 test('Bikram Sambat agrees with published dates, both ways', () => {
@@ -131,4 +132,75 @@ test('every register category fills in fields its form really has', () => {
       assert.match(form, new RegExp(`id: ${key}\\b`), `${template}: ${key}`);
     }
   }
+});
+
+test('a search finds the usual spellings of a name, in either script', () => {
+  for (const same of [
+    ['Shiva Mandir', 'Shiv Temple', 'शिव मन्दिर'],
+    ['Bhagwati', 'Bhagawati', 'भगवती'],
+    ['Ganesh', 'गणेश'],
+    ['Boudha', 'Bauddha', 'बौद्ध'],
+    ['Laxmi', 'Lakshmi', 'लक्ष्मी'],
+    ['Gompa', 'Gumba', 'Gonpa', 'Monastery', 'गुम्बा'],
+    ['Bhairab', 'Bhairav', 'भैरव'],
+    ['Swayambhu', 'Swoyambhu', 'स्वयम्भू'],
+    ['Pashupatinath', 'पशुपतिनाथ'],
+  ]) {
+    assert.equal(new Set(same.map(sacred.fold)).size, 1, `${same}: ${same.map(sacred.fold)}`);
+  }
+  assert.notEqual(sacred.fold('Kali'), sacred.fold('Krishna'));
+});
+
+const sacredFields = ['id', 'kind', 'religion', 'religion_from_name', 'name', 'name_ne', 'local_unit', 'lat', 'lon', 'wikidata', 'part'];
+const sampleSites = () =>
+  sacred.readSites(
+    {
+      metadata: { fields: sacredFields, synced_at_utc: '2026-12-25T00:00:00+00:00' },
+      sites: [
+        ['n1', 'temple', 'hindu', 0, 'Shiva Mandir', null, 'NP0326', 27.67, 85.43, null, 'hindu'],
+        ['w2', 'monastery', 'buddhist', 0, null, 'सानो गुम्बा', 'NP0326', 27.67, 85.43, null, 'buddhist'],
+        ['Q3', 'stupa', null, 0, 'Old Stupa', null, 'NP0548', 27.5, 83.45, 'Q3', 'wikidata'],
+      ],
+    },
+    { units: { NP0326: { name: 'Bhaktapur', district: 'Bhaktapur', province: 'Bagmati', is_local_level: true }, NP0548: { name: 'Bardaghat', district: 'Nawalparasi_W', province: 'Lumbini', is_local_level: true } } }
+  );
+
+test('sites are filtered by word, kind, religion, place and square', () => {
+  const sites = sampleSites();
+  const ids = (filter) => sites.filter((s) => sacred.matches(s, filter)).map((s) => s.id);
+  assert.deepEqual(ids({}), ['n1', 'w2', 'Q3']);
+  assert.deepEqual(ids({ text: 'शिव bhaktapur' }), ['n1']);
+  assert.deepEqual(ids({ text: 'gompa' }), ['w2']);
+  assert.deepEqual(ids({ religion: '' }), ['Q3']);
+  assert.deepEqual(ids({ religion: null, kind: 'monastery' }), ['w2']);
+  assert.deepEqual(ids({ district: 'Nawalparasi West' }), ['Q3']);
+  assert.deepEqual(ids({ square: [85.43, 27.67] }), ['n1', 'w2']);
+});
+
+test('map marks, links and the GeoJSON download', () => {
+  const sites = sampleSites();
+  const marks = sacred.toDots(sites, (kind) => kind).flatMap((g) => g.coords);
+  assert.equal(marks.length, 3);
+  assert.notDeepEqual(marks[0].slice(0, 2), marks[1].slice(0, 2)); // two kinds in one square do not hide each other
+  assert.deepEqual(marks[1].slice(2), [85.43, 27.67]);
+  assert.deepEqual(sites.map(sacred.recordUrl), [
+    'https://www.openstreetmap.org/node/1',
+    'https://www.openstreetmap.org/way/2',
+    'https://www.wikidata.org/wiki/Q3',
+  ]);
+  const geo = sacred.toGeoJson(sites, { synced_at_utc: '2026-12-25T00:00:00+00:00' });
+  assert.match(geo.license, /ODbL/);
+  assert.deepEqual(geo.features[0].geometry.coordinates, [85.43, 27.67]);
+});
+
+test('the collected registers can be read, and every district has its row in the coverage table', () => {
+  const units = json('data/geo/local_units.json');
+  const districts = json('data/geo/districts.json').features.map((f) => f.properties);
+  const sites = sacred.readSites(json('data/sacred/live_sacred_sites_snapshot.json'), units);
+  const monuments = sacred.readMonuments(json('data/sacred/live_monument_lists_snapshot.json'), Object.fromEntries(districts.map((d) => [d.name, d.province])));
+  const rows = sacred.coverage(sites, monuments, json('data/sacred/monastery_register_counts.json').registered, districts);
+  assert.equal(rows.length, 77);
+  assert.equal(rows.reduce((n, r) => n + r.total, 0), sites.length);
+  assert.ok(rows.every((r) => Number.isInteger(r.registered)));
+  assert.ok(sites.some((s) => sacred.matches(s, { text: 'पशुपतिनाथ', district: 'Kathmandu' })));
 });

@@ -36,6 +36,7 @@ const APP_FILES = [
   './data/living/crafts_shilpa.json',
   './data/living/festivals_ns.json',
   './data/living/instruments_baja.json',
+  './data/sacred/monastery_register_counts.json',
   './icons/icon-192.png',
   './index.html',
   './js/app.js',
@@ -44,6 +45,7 @@ const APP_FILES = [
   './js/core/heritageCore.js',
   './js/core/lunarCalendar.js',
   './js/core/mapEngine.js',
+  './js/core/sacredSites.js',
   './js/modules/architecture.js',
   './js/modules/archives.js',
   './js/modules/commons.js',
@@ -51,6 +53,7 @@ const APP_FILES = [
   './js/modules/living.js',
   './js/modules/openSites.js',
   './js/modules/overview.js',
+  './js/modules/sacred.js',
   './manifest.webmanifest',
 ];
 
@@ -58,6 +61,8 @@ const SNAPSHOT_FILES = [
   './data/architecture/live_osm_hiti_snapshot.json',
   './data/architecture/live_unesco_snapshot.json',
   './data/archives/live_wikidata_snapshot.json',
+  './data/sacred/live_monument_lists_snapshot.json',
+  './data/sacred/live_sacred_sites_snapshot.json',
 ];
 
 const asUrl = (path) => new URL(path, self.registration.scope).href;

@@ -23,6 +23,8 @@ SNAPSHOT_FILES = [
     "data/architecture/live_osm_hiti_snapshot.json",
     "data/architecture/live_unesco_snapshot.json",
     "data/archives/live_wikidata_snapshot.json",
+    "data/sacred/live_monument_lists_snapshot.json",
+    "data/sacred/live_sacred_sites_snapshot.json",
 ]
 APP_PATTERNS = ["css/*.css", "js/**/*.js", "icons/icon-192.png", "data/**/*.json"]
 
