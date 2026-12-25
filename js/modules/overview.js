@@ -38,6 +38,7 @@ const LENS_COPY = {
     descNe:
       'नेपालभित्रका २,०६७+ स्मारक, ५७३ ढुङ्गेधारा, १२४ मातृभाषा, १४ लिपि, विक्रम र नेपाल संवत् जात्रा चक्र, आदिवासी सामुदायिक संस्था र मूल मन्दिरमा फर्किँदै गरेका देवमूर्तिको एकीकृत खुला वेधशाला।',
     ctas: [
+      { labelEn: 'Find a Temple, Stupa or Gumba', labelNe: 'मन्दिर, स्तूप वा गुम्बा खोज्नुहोस्', hub: 'sacred', sub: 'register', style: 'btn-malachite' },
       { labelEn: 'Explore 573 Hitis & Monuments', labelNe: 'हिति र स्मारक हेर्नुहोस्', hub: 'architecture', sub: 'hiti', style: 'btn-primary' },
       { labelEn: 'Repatriated Gods In-Situ', labelNe: 'सम्पदा फिर्ता अभिलेख', hub: 'commons', sub: 'repatriation', style: 'btn-gold' },
       { labelEn: '124 Languages & 14 Scripts', labelNe: '१२४ भाषा र १४ लिपि', hub: 'epigraphy', sub: 'languages', style: 'btn-lapis' },

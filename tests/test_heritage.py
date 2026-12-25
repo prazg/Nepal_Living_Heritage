@@ -10,6 +10,7 @@ Tests:
   - Open Archives catalog schema (>= 35 entries, 6 categories, verified URLs)
   - Scholarly integrity guards (Tilaurakot 47 COM 8B.19 deferral, Taleju AIC 130700 pending, Laxmi-Narayan Dec 2021)
   - Sync scripts: how they read each source, and that a failed source leaves its snapshot alone
+  - Temples, stupas and monasteries: telling them apart, merging, rounding of positions
   - Sync script --dry-run / --help execution & scripts/validate.py CLI exit 0
 """
 
@@ -29,7 +30,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import nepal_common  # noqa: E402
+import sync_monument_lists  # noqa: E402
 import sync_osm_hiti  # noqa: E402
+import sync_sacred_sites  # noqa: E402
 import sync_unesco_nepal  # noqa: E402
 import sync_wikidata_heritage  # noqa: E402
 import validate as qa_validate  # noqa: E402
@@ -177,13 +180,15 @@ class TestReadingSources(unittest.TestCase):
         self.assertEqual(classify({"historic": "monument", "heritage": "1", "name": "Patan"}), "heritage")
 
     def test_a_failed_source_leaves_its_snapshot_alone(self) -> None:
-        for module in (sync_wikidata_heritage, sync_unesco_nepal, sync_osm_hiti):
+        for module in (sync_wikidata_heritage, sync_unesco_nepal, sync_osm_hiti, sync_sacred_sites, sync_monument_lists):
             with self.subTest(module.__name__), tempfile.TemporaryDirectory() as folder:
                 target = Path(folder) / "snapshot.json"
                 target.write_text('{"kept": true}', encoding="utf-8")
+                # The sacred sites are fetched through sync_osm_hiti's own function.
+                caller = sync_osm_hiti if module is sync_sacred_sites else module
                 with (
                     mock.patch.object(module, "OUTPUT", target),
-                    mock.patch.object(module, "fetch_json", side_effect=OSError("down")),
+                    mock.patch.object(caller, "fetch_json", side_effect=OSError("down")),
                     mock.patch("time.sleep"),
                     contextlib.redirect_stderr(io.StringIO()),
                 ):
@@ -218,6 +223,209 @@ class TestReadingSources(unittest.TestCase):
             saved = json.loads(target.read_text(encoding="utf-8"))
         self.assertEqual(len(saved["features"]), 61)
         self.assertEqual(saved["metadata"]["synced_at_utc"], earlier["listed heritage"])
+
+
+class TestSacredSites(unittest.TestCase):
+    """How temples, stupas and monasteries are told apart, merged and written."""
+
+    def describe(self, **tags: str) -> tuple[str | None, str | None]:
+        found, _ = sync_sacred_sites.describe({k.replace("__", ":"): v for k, v in tags.items()})
+        return (found["kind"], found["religion"]) if found else (None, None)
+
+    def test_kinds_from_real_names(self) -> None:
+        worship = {"amenity": "place_of_worship"}
+        for name, religion, expected in [
+            ("Shiva Mandir", "hindu", ("temple", "hindu")),
+            ("Kavre Deurali", "hindu", ("temple", "hindu")),  # nothing in the name: a Hindu place of worship is a temple
+            ("कृष्ण मन्दिर", None, ("temple", "hindu")),
+            ("Tengboche Monastery", "buddhist", ("monastery", "buddhist")),
+            ("Ka-Nying Shedrup Ling", "buddhist", ("monastery", "buddhist")),
+            ("Simara Gumba", "hindu", ("monastery", "buddhist")),  # the tag is a slip
+            ("त्रि रत्न बिहार", None, ("monastery", "buddhist")),
+            ("Om Bahal", None, ("monastery", "buddhist")),
+            ("Shipchok Bon Gompa", "buddhist", ("monastery", "bon")),
+            ("Tukambahal Buddha Stupa", "buddhist", ("stupa", "buddhist")),
+            ("चिलान्देओ स्तूप", None, ("stupa", "buddhist")),
+            ("Pujari Math", "hindu", ("math", "hindu")),
+            ("Dhulla mahadevsthan", None, ("shrine", "hindu")),
+            ("Kirat Manghim", None, ("temple", "kirat")),
+            ("Namobuddha", "buddhist", ("unspecified", "buddhist")),
+            ("Shri Tana Devi Tarini Bhawani Shakti Pith", "hindu", ("temple", "hindu")),  # not a "bhawan"
+            ("Hrisheshwar Mahadev Mandir", "buddhist", ("temple", "hindu")),  # the tag is a slip here too
+            ("Nardevi Ajima Temple", "buddhist", ("temple", "buddhist")),  # but Ajima belongs to both
+            ("Kalika Maandu", "hindu", ("temple", "hindu")),  # a temple, in Karnali
+            ("Buddha Bihar Mandir", "hindu", ("monastery", "buddhist")),
+            ("Melamchi Ghyang", "buddhist", ("monastery", "buddhist")),
+            ("kani gate", "buddhist", ("stupa", "buddhist")),  # a chorten with a path through it
+            ("Kirateshwar Mahadev", None, ("temple", "hindu")),  # Shiva, not the Kirat faith
+            ("Budha Subba", "hindu", ("temple", "hindu")),
+            ("Baudhanath", None, ("unspecified", "buddhist")),
+        ]:
+            with self.subTest(name):
+                tags = {**worship, "name": name, **({"religion": religion} if religion else {})}
+                self.assertEqual(self.describe(**tags), expected)
+
+    def test_what_is_left_out(self) -> None:
+        worship = {"amenity": "place_of_worship"}
+        for name, religion in [
+            ("Bandipur Binaya Church", None), ("Rahamania Jame Masjid", "hindu"), ("Gurudwara Guru Nanak Satsang", None),
+            ("Bibaha Mandap", "hindu"), ("धर्मशाला", "hindu"), ("हवन कुन्ड", "hindu"), ("Gumba Chaur Picnic Spot", "buddhist"), ("code 3191", None), (None, None),
+            ("Dahal Pratisthan", "hindu"), ("हाजी मलंग साह बाबा", "hindu"), ("Siddheshwor Chalchitra Mandir", "hindu"), ("Rani pokheri", "hindu"), ("Thati", "hindu"),
+        ]:
+            with self.subTest(name):
+                tags = {**worship, **({"name": name} if name else {}), **({"religion": religion} if religion else {})}
+                self.assertEqual(self.describe(**tags), (None, None))
+        self.assertEqual(self.describe(tourism="hotel", name="Monastery Guest House", religion="buddhist"), (None, None))
+        self.assertEqual(self.describe(historic="monument", name="King Tribhuvan Statue"), (None, None))
+
+    def test_kinds_from_tags_without_a_name(self) -> None:
+        self.assertEqual(self.describe(historic="wayside_shrine", wayside_shrine="chorten", religion="buddhist")[0], "stupa")
+        self.assertEqual(self.describe(historic="wayside_shrine")[0], "shrine")
+        self.assertEqual(self.describe(building="temple"), ("temple", None))
+        self.assertEqual(self.describe(amenity="monastery"), ("monastery", "buddhist"))
+        self.assertEqual(self.describe(amenity="place_of_worship", religion="buddhist", tower__type="stupa"), ("stupa", "buddhist"))
+        self.assertEqual(self.describe(historic="monastery", religion="hindu"), ("math", "hindu"))
+
+    def test_names_in_two_scripts(self) -> None:
+        self.assertEqual(sync_sacred_sites.names_of({"name": "शिव मन्दिर"}), (None, "शिव मन्दिर"))
+        self.assertEqual(sync_sacred_sites.names_of({"name": "शिव मन्दिर", "name:en": "Shiva Mandir"}), ("Shiva Mandir", "शिव मन्दिर"))
+        self.assertEqual(sync_sacred_sites.names_of({"name": "Temple", "name:ne": "मन्दिर"}), (None, None))
+        self.assertEqual(sync_sacred_sites.names_of({"name": "Shiva Mandir Dasharathpur", "name:en": "Temple"}), ("Shiva Mandir Dasharathpur", None))
+
+    def node(self, number: int, lat: float, lon: float, **tags: str) -> dict:
+        return {"type": "node", "id": number, "lat": lat, "lon": lon, "tags": {"amenity": "place_of_worship", "religion": "hindu", **tags}}
+
+    def rows(self, *nodes: dict) -> list[dict]:
+        return sync_sacred_sites.normalize(list(nodes), "hindu", sync_sacred_sites.Counter())
+
+    def test_two_records_of_one_temple_become_one(self) -> None:
+        kept, merged = sync_sacred_sites.merge_duplicates(self.rows(
+            self.node(1, 27.7000, 85.3000, name="Shiva Mandir"),
+            self.node(2, 27.7002, 85.3001, name="Shiv Temple", **{"name:ne": "शिव मन्दिर"}),
+            self.node(3, 27.7002, 85.3001, name="Ganesh Mandir"),
+            self.node(4, 27.7100, 85.3000, name="Shiva Mandir"),
+        ))
+        self.assertEqual((len(kept), merged), (3, 1))
+
+    def test_corrections_hold_only_while_the_name_is_the_one_read(self) -> None:
+        def nodes() -> list[dict]:
+            return self.rows(
+                self.node(1, 27.70, 85.30, name="Ranipauwa Mandir"), self.node(2, 27.71, 85.30, name="Nala Karunamaya"),
+                self.node(3, 27.72, 85.30, name="Jor Baudha"), self.node(4, 27.73, 85.30, name="Jor Bouddha Stupa"), self.node(5, 27.74, 85.30, name="New name"),
+            )
+
+        fixes = {
+            "n1": {"read_as": "Ranipauwa Mandir", "leave_out": "a rest house"}, "n2": {"read_as": "Nala Karunamaya", "kind": "shrine", "religion": "mixed"},
+            "n3": {"read_as": "Jor Baudha", "same_as": "n4"}, "n5": {"read_as": "Old name", "leave_out": "a shop"}, "n9": {"read_as": None, "leave_out": "gone"},
+        }
+        kept, done, outdated = sync_sacred_sites.apply_corrections(nodes(), fixes)
+        self.assertEqual([r["id"] for r in kept], ["n2", "n4", "n5"])
+        self.assertEqual((kept[0]["kind"], kept[0]["religion"], kept[0]["religion_from_name"]), ("shrine", "mixed", 1))
+        self.assertEqual((dict(done), outdated), ({"left_out": 1, "changed": 1, "merged": 1}, ["n5"]))
+        # A second record can give its name to the first without upsetting the first one's own correction.
+        pair = self.rows(self.node(6, 27.70, 85.30, name="काँक्रेविहार मन्दिर"), self.node(7, 27.70, 85.30, name="Kakre Bihar"))
+        kept, _, outdated = sync_sacred_sites.apply_corrections(pair, {"n7": {"read_as": "Kakre Bihar", "same_as": "n6"}, "n6": {"read_as": "काँक्रेविहार मन्दिर", "religion": "mixed"}})
+        self.assertEqual([(r["name"], r["religion"]) for r in kept], [("Kakre Bihar", "mixed")])
+        self.assertEqual(outdated, [])
+        # When the other record of a place is gone from the map, this one stays; when it was only kept from last week, it does not.
+        alone = [r for r in nodes() if r["id"] == "n3"]
+        self.assertEqual(len(sync_sacred_sites.apply_corrections(alone, fixes)[0]), 1)
+        self.assertEqual(len(sync_sacred_sites.apply_corrections(alone, fixes, {"n4"})[0]), 0)
+
+    def test_wikidata_adds_only_what_is_not_mapped(self) -> None:
+        mapped = self.rows(self.node(1, 27.7110, 85.3470, name="Guheshowari Mata"))
+        items = [
+            {"qid": "Q1", "label": "Guhyeshwari Temple", "types": ["Hindu temple"], "lat": 27.7111, "lon": 85.3471},
+            {"qid": "Q2", "label": "Dolakha Bhimsen Temple", "types": ["Hindu temple"], "lat": 27.676, "lon": 86.077},
+            {"qid": "Q3", "label": "Assumption Church", "types": ["Catholic cathedral"], "lat": 27.66, "lon": 85.31},
+        ]
+        both, linked = sync_sacred_sites.add_wikidata(mapped, sync_sacred_sites.wikidata_sites(items))
+        self.assertEqual([r["id"] for r in both], ["n1", "Q2"])
+        self.assertEqual((linked, both[0]["wikidata"]), (1, "Q1"))
+
+    def test_positions_are_rounded_and_a_failed_part_keeps_its_rows(self) -> None:
+        def fake_fetch(query: str) -> tuple[dict, str]:
+            if sync_sacred_sites.PARTS["hindu"] not in query:
+                raise OSError("busy")
+            return {"elements": [self.node(i, 27.71234, 85.31234 + i / 1000, name=f"Temple {i}") for i in range(20)]}, "https://example.org/api"
+
+        old = ["n999", "monastery", "buddhist", 0, "Old Gumba", None, "NP0327", 27.7, 85.3, None, "buddhist"]
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "snapshot.json"
+            target.write_text(json.dumps({"metadata": {"parts_collected_utc": {"buddhist": "2026-01-01T00:00:00+00:00"}}, "sites": [old]}), encoding="utf-8")
+            with (
+                mock.patch.object(sync_sacred_sites, "OUTPUT", target),
+                mock.patch.object(sync_sacred_sites, "WIKIDATA", Path(folder) / "none.json"),
+                mock.patch.object(sync_sacred_sites, "MINIMUM", 5),
+                mock.patch.object(sync_sacred_sites, "fetch", fake_fetch),
+                contextlib.redirect_stderr(io.StringIO()),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                self.assertEqual(sync_sacred_sites.main([]), 1)
+            saved = json.loads(target.read_text(encoding="utf-8"))
+        self.assertEqual(len(saved["sites"]), 21)
+        self.assertIn(old, saved["sites"])
+        self.assertEqual({(r[7]) for r in saved["sites"] if r[0] != "n999"}, {27.71})
+        self.assertEqual(saved["metadata"]["synced_at_utc"], "2026-01-01T00:00:00+00:00")
+
+    def test_municipality_of_a_point(self) -> None:
+        units = json.loads((REPO_ROOT / "data" / "geo" / "local_units.json").read_text(encoding="utf-8"))["units"]
+        place = lambda lat, lon: units[nepal_common.local_unit_of(lat, lon)]["name"]  # noqa: E731
+        self.assertEqual(place(27.7215, 85.3620), "Kathmandu")  # Boudhanath
+        self.assertEqual(place(28.2096, 83.9856), "Pokhara")
+        self.assertIsNone(nepal_common.local_unit_of(26.85, 80.95))  # Lucknow
+
+    def test_official_list_rows(self) -> None:
+        wikitext = """{{Nepal Monument header}}
+{{Nepal Monument row | number = NP-KK-01 | description = [[Bindhyabasini Temple|Vindhyavasini Temple]]<ref>{{cite web|url=x}}</ref> | location = | address = Pokhara | district = Kaski | lat = | lon = | image = }}
+{{Nepal Monument row | number = NP-KK-02 | description = Statue of Vishnu | location = | address = Pokhara | district = Kaski | lat = | lon = | image = }}
+{{Nepal Monument row | number = NP-KK-03 | description = Ganesh | location = | address = Pokhara | district = Kaski | lat = | lon = | image = }}"""
+        rows = sync_monument_lists.parse_rows(wikitext)
+        self.assertEqual(len(rows), 3)
+        records = [sync_monument_lists.to_record(r, "List of monuments in Kaski, Nepal") for r in rows]
+        self.assertEqual(records[0], {
+            "number": "NP-KK-01", "kind": "temple", "religion": "hindu", "name": "Vindhyavasini Temple", "place": "Pokhara",
+            "district": "Kaski", "page": "Kaski, Nepal", "article": "Bindhyabasini Temple",
+        })
+        self.assertEqual(records[1:], [None, None])  # a statue, and a name that does not say what stands there
+        for name, kind in [
+            ("Bhatbhateni Temple Lions", None), ("God inside the Narayan Temple", None), ("Toran of Bhagwati Temple", None), ("Ramachandra temple Shilapatra", None),
+            ("Temple with Toran", "temple"), ("Ramjanki temple and Sattal", "temple"), ("Kali Temple and stone inscriptions", "temple"), ("Chaitya and Pati", "stupa"),
+        ]:
+            with self.subTest(name):
+                self.assertEqual(sync_monument_lists.kind_of(name), kind)
+
+    def test_official_lists_are_read_across_split_answers(self) -> None:
+        page = lambda title, text=None: {"title": title, **({"revisions": [{"slots": {"main": {"content": text}}}]} if text else {})}  # noqa: E731
+        answers = [
+            {"query": {"pages": [page("List of monuments in Kaski, Nepal", "one"), page("List of monuments in Doti, Nepal")]}, "continue": {"rvcontinue": "x", "continue": "||"}},
+            {"query": {"pages": [page("List of monuments in Doti, Nepal", "two"), page("List of monuments in Rome", "no")]}},
+        ]
+        asked = []
+        with mock.patch.object(sync_monument_lists, "ask", side_effect=lambda **p: asked.append(p) or answers[len(asked) - 1]), mock.patch("time.sleep"):
+            pages = sync_monument_lists.read_lists()
+        self.assertEqual(pages, {"List of monuments in Kaski, Nepal": "one", "List of monuments in Doti, Nepal": "two"})
+        self.assertEqual(asked[1]["rvcontinue"], "x")
+
+    def test_validator_refuses_exact_positions(self) -> None:
+        fields = sync_sacred_sites.FIELDS
+        row = ["n1", "temple", "hindu", 0, "A", None, "NP0327", 27.7123, 85.31, None, "hindu"]
+        rel = qa_validate.SNAPSHOTS["Sacred sites"][0]
+        parsed = {
+            rel: {"metadata": {"fields": fields, "record_count": 1, "kind_counts": {"temple": 1}}, "sites": [row]},
+            "data/geo/local_units.json": {"units": {"NP0327": {}}},
+        }
+        errors = qa_validate.check_sacred_sites(parsed)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("finer than", errors[0])
+
+    def test_validator_refuses_a_correction_that_was_not_applied(self) -> None:
+        key, fix = next((k, f) for k, f in json.loads((REPO_ROOT / qa_validate.SITE_CORRECTIONS).read_text(encoding="utf-8"))["sites"].items() if "leave_out" in f)
+        row = [key, "temple", "hindu", 0, fix["read_as"], None, "NP0327", 27.71, 85.31, None, "hindu"]
+        parsed = {qa_validate.SNAPSHOTS["Sacred sites"][0]: {"metadata": {"fields": sync_sacred_sites.FIELDS}, "sites": [row]}}
+        self.assertTrue(any(key in e for e in qa_validate.check_site_corrections(parsed)))
+        row[4] = "Another name"
+        self.assertFalse(any(key in e for e in qa_validate.check_site_corrections(parsed)))
 
 
 class TestValidatorChecks(unittest.TestCase):
@@ -261,6 +469,20 @@ class TestValidatorChecks(unittest.TestCase):
                 (root / rel).write_text(json.dumps({"metadata": {"synced_at_utc": when}}), encoding="utf-8")
             self.assertEqual(len(qa_validate.stale_sources(root, 21)), 2)
 
+    def test_each_source_is_checked_for_its_own_parts(self) -> None:
+        when = "2999-01-01T00:00:00+00:00"
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name, (rel, _, _) in qa_validate.SNAPSHOTS.items():
+                metadata = {"synced_at_utc": when}
+                if parts := qa_validate.PARTS_OF.get(name):
+                    metadata["parts_collected_utc"] = dict.fromkeys(parts, when)
+                if name == "Sacred sites":
+                    del metadata["parts_collected_utc"]["buddhist"]
+                (root / rel).parent.mkdir(parents=True, exist_ok=True)
+                (root / rel).write_text(json.dumps({"metadata": metadata}), encoding="utf-8")
+            self.assertEqual(qa_validate.stale_sources(root, 21), ["Sacred sites: never collected buddhist"])
+
 
 class TestPipelinesAndCLI(unittest.TestCase):
     def test_sync_scripts_dry_run_and_help(self) -> None:
@@ -268,6 +490,8 @@ class TestPipelinesAndCLI(unittest.TestCase):
             "scripts/sync_wikidata_heritage.py",
             "scripts/sync_unesco_nepal.py",
             "scripts/sync_osm_hiti.py",
+            "scripts/sync_sacred_sites.py",
+            "scripts/sync_monument_lists.py",
         ]
         for rel in scripts:
             script_path = REPO_ROOT / rel

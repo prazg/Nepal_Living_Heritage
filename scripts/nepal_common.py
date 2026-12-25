@@ -131,6 +131,44 @@ def district_of(lat: Any, lon: Any) -> tuple[str, str] | None:
     return name, province
 
 
+def _unpack_ring(steps: list[int]) -> Ring:
+    """Undo the step encoding described in local_unit_shapes.json."""
+    x, y = steps[0], steps[1]
+    ring = [[x / 1e4, y / 1e4]]
+    for i in range(2, len(steps), 2):
+        x, y = x + steps[i], y + steps[i + 1]
+        ring.append([x / 1e4, y / 1e4])
+    return ring
+
+
+@functools.lru_cache(maxsize=1)
+def _local_units() -> tuple[tuple[str, dict[str, Any], tuple[float, float, float, float]], ...]:
+    path = REPO_ROOT / "scripts" / "reference" / "local_unit_shapes.json"
+    out = []
+    for pcode, polygons in json.loads(path.read_text(encoding="utf-8"))["shapes"].items():
+        geometry = {"type": "MultiPolygon", "coordinates": [[_unpack_ring(r) for r in p] for p in polygons]}
+        points = [pt for polygon in geometry["coordinates"] for pt in polygon[0]]
+        lons, lats = [pt[0] for pt in points], [pt[1] for pt in points]
+        out.append((pcode, geometry, (min(lons), min(lats), max(lons), max(lats))))
+    return tuple(out)
+
+
+def local_unit_of(lat: Any, lon: Any) -> str | None:
+    """P-code of the municipality or protected area a point lies in, or None outside Nepal.
+
+    The shapes are simplified to about 200 m, so a point that close to a boundary can be
+    given the neighbouring municipality.
+    """
+    if not in_nepal(lat, lon):
+        return None
+    la, lo = float(lat), float(lon)
+    for pcode, geometry, (w, s, e, n) in _local_units():
+        if w <= lo <= e and s <= la <= n and point_in_geometry(la, lo, geometry):
+            return pcode
+    near = [u for u in _local_units() if u[2][0] - 0.02 <= lo <= u[2][2] + 0.02 and u[2][1] - 0.02 <= la <= u[2][3] + 0.02]
+    return min(near, key=lambda u: _distance_to_geometry(la, lo, u[1]))[0] if near else None
+
+
 # ---------------------------------------------------------------------------
 # Snapshots
 # ---------------------------------------------------------------------------
@@ -164,7 +202,7 @@ def dumps_rows(obj: Any, level: int = 0) -> str:
             f"{inner}{json.dumps(str(k), ensure_ascii=False)}: {dumps_rows(v, level + 1)}" for k, v in obj.items()
         )
         return "{\n" + body + "\n" + pad + "}"
-    if isinstance(obj, list) and obj and isinstance(obj[0], dict):
+    if isinstance(obj, list) and obj and isinstance(obj[0], (dict, list)):
         body = ",\n".join(inner + json.dumps(item, ensure_ascii=False) for item in obj)
         return "[\n" + body + "\n" + pad + "]"
     return json.dumps(obj, ensure_ascii=False)
@@ -182,13 +220,17 @@ def fetch_json(
     tries: int = 3,
     wait: float = 5,
 ) -> Any:
-    """GET, or POST when `form` is given, and decode JSON. Retries, then raises the last error."""
+    """GET, or POST when `form` is given, and decode JSON. Retries, then raises the last error.
+
+    When a server says how long to wait ("Retry-After"), it waits that long, up to 3 minutes.
+    """
     body = urllib.parse.urlencode(form).encode("utf-8") if form else None
     request = urllib.request.Request(url, data=body, headers={"Accept": accept, "User-Agent": USER_AGENT})
     last: Exception | None = None
     for attempt in range(tries):
         if attempt:
-            time.sleep(wait * attempt)
+            asked = str(getattr(last, "headers", None) and last.headers.get("Retry-After") or "")  # type: ignore[union-attr]
+            time.sleep(max(wait * attempt, min(int(asked) + 5, 180) if asked.isdigit() else 0))
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 return json.loads(response.read().decode("utf-8"))
@@ -197,7 +239,7 @@ def fetch_json(
     raise last or RuntimeError("no attempt was made")
 
 
-def write_if_changed(path: Path, metadata: dict[str, Any], key: str, records: list[dict[str, Any]]) -> None:
+def write_if_changed(path: Path, metadata: dict[str, Any], key: str, records: list[Any]) -> None:
     """Write a snapshot, with the time it was collected.
 
     `content_changed_utc` moves only when a record does, so a reader can tell "checked this

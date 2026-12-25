@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   sync:
-    name: Sync Wikidata, UNESCO & OSM Hiti Snapshots
+    name: Sync Wikidata, UNESCO, OpenStreetMap & Wikipedia Snapshots
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -40,6 +40,15 @@ jobs:
         continue-on-error: true
         run: python scripts/sync_osm_hiti.py
 
+      # After Wikidata, because it adds that snapshot's temples to the mapped ones.
+      - name: Sync temples, monasteries and stupas (OpenStreetMap, Wikidata)
+        continue-on-error: true
+        run: python scripts/sync_sacred_sites.py
+
+      - name: Sync the Department of Archaeology's monument lists (Wikipedia)
+        continue-on-error: true
+        run: python scripts/sync_monument_lists.py
+
       - name: Validate updated datasets
         run: python scripts/validate.py
 
@@ -52,7 +61,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/archives/ data/architecture/
+          git add data/archives/ data/architecture/ data/sacred/
           if git diff --cached --quiet; then
             echo "No snapshot changes to commit."
           else

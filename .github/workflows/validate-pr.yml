@@ -38,3 +38,5 @@ jobs:
           python scripts/sync_wikidata_heritage.py --dry-run
           python scripts/sync_unesco_nepal.py --dry-run
           python scripts/sync_osm_hiti.py --dry-run
+          python scripts/sync_sacred_sites.py --dry-run
+          python scripts/sync_monument_lists.py --dry-run
