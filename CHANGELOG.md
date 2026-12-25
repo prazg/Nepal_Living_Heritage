@@ -11,6 +11,7 @@
 - **2015 earthquake.** 32 affected districts (was 20), and 825 of 920 monuments rebuilt by August 2026.
 - **Other facts.** Nyatapola's building time, the Thame flood mechanism and house count, the Ranjana proposal's status, the Gandaki language act, Jitiya's lunar month, and the species of newt at Mai Pokhari.
 - **Map positions** of 18 records, and 11 Wikipedia links that opened the wrong article or none. "Thame" opened a town in Oxfordshire.
+- **Open Sites Register.** The first full collection from OpenStreetMap brought in private homes, people's names, road junctions, welcome gates and statues with exact positions. They are no longer listed, and historic places are rounded to about 1 km.
 - **Dead links** to The Met's old search, OpenDataNepal, the Ranjana proposal, Documenta Nepalica, NHDP and Callijatra.
 - Removed the "~2.4 MLD" hiti flow, for which no source was found.
 

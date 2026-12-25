@@ -7,6 +7,10 @@ Written to data/architecture/live_osm_hiti_snapshot.json. Run once a week in Git
 so visitors' browsers never query the public Overpass servers. Those servers are often
 busy, so the request is split into small parts and several servers are tried for each. A part
 that fails keeps its records from the last time it worked, and the script then exits 1.
+
+Volunteers also use the "historic" tags for their own homes, for people and for road junctions.
+Those are nobody's heritage and may be private, so a historic site is listed only when its name
+or its kind says that it is one: see is_listed().
 """
 
 from __future__ import annotations
@@ -18,6 +22,7 @@ import time
 from datetime import datetime, timezone
 from typing import Any
 
+import sacred_sites
 from nepal_common import (
     NEPAL_EAST, NEPAL_NORTH, NEPAL_SOUTH, NEPAL_WEST, REPO_ROOT, district_of, fetch_json, read_json,
     write_if_changed,
@@ -47,6 +52,19 @@ PARTS = {
     ),
 }
 _WATER = re.compile(WATER_NAME, re.IGNORECASE)
+COORDINATE_DECIMALS = 2  # about 1 km for historic places, as CONTRIBUTING.md asks; water points keep theirs
+
+# Images, inscriptions and bells can be carried off. Where they stand is not for a public list.
+_MOVABLE = re.compile(r"statue|sh?aa?lik|murti|idol|icon|inscription|image|linga|\bbell\b|मूर्ति|सालिक|शालिक|शिलालेख|लिङ्ग|घण्ट", re.IGNORECASE)
+_PRIVATE_OR_MODERN = re.compile(
+    r"\b(?:house|home|residence|niwas|nivas|hotel|banquet|building|centre|center|garden|office|school|campus|entrance|gate|cho[wu]?k|chwok|marg|marga|basti|tower|udhyog|shed|sir)\b|घर|निवास|चोक",
+    re.IGNORECASE,
+)
+_OLD_PLACE = re.compile(
+    r"d[ua]rbar|dzon|palace|mahal|\bfort\b|castle|ga?dh?i\b|gadhi|killa|\bkot\b|stamb|obel|\bspout|hiti|dhara|pokhari|pukhu|\bpati\b|patti\b|sattal|thati|\bdabu\b|dabali|dobar|"
+    r"(?:old|ruined) village|world heritage|दरबार|गढी|कोट|किल्ला|महल|स्तम्भ|धारा|पोखरी|पाटी|सत्तल",
+    re.IGNORECASE,
+)
 
 
 def classify(tags: dict[str, str]) -> str:
@@ -55,6 +73,19 @@ def classify(tags: dict[str, str]) -> str:
     if re.search("hiti|dhunge_dhara|waterspout", tags.get("historic", ""), re.IGNORECASE) or (is_water and _WATER.search(names)):
         return "hiti"
     return "heritage" if tags.get("heritage") else "historic"
+
+
+def is_listed(category: str, names: str, historic: str | None, wikidata: str | None) -> bool:
+    """Whether a record belongs in a public list of historic places."""
+    if category == "hiti":
+        return True
+    if _MOVABLE.search(names):
+        return False
+    if category == "heritage" or wikidata:
+        return True
+    if sacred_sites.kind_from_name(names) or _PRIVATE_OR_MODERN.search(names):
+        return False  # temples, stupas and monasteries have a register of their own
+    return historic == "archaeological_site" or bool(_OLD_PLACE.search(names))
 
 
 def build_query(part: str) -> str:
@@ -74,18 +105,23 @@ def normalize(raw: dict[str, Any], part: str = "") -> tuple[list[dict[str, Any]]
             outside += 1
             continue
         osm_id = f"{el['type']}/{el['id']}"
+        category = classify(tags)
+        names = " | ".join(tags[k] for k in ("name", "name:en", "name:ne") if tags.get(k))
+        if not is_listed(category, names, tags.get("historic"), tags.get("wikidata")):
+            continue
+        decimals = 5 if category == "hiti" else COORDINATE_DECIMALS
         records[osm_id] = {
             "osm_id": osm_id,
             "part": part,
-            "category": classify(tags),
+            "category": category,
             "name": tags.get("name:en") or tags.get("name") or "Unnamed hiti",
             "name_ne": tags.get("name:ne") or None,
             "historic": tags.get("historic"),
             "wikidata": tags.get("wikidata"),
             "district": place[0],
             "province": place[1],
-            "lat": round(float(lat), 5),
-            "lon": round(float(lon), 5),
+            "lat": round(float(lat), decimals),
+            "lon": round(float(lon), decimals),
         }
     return list(records.values()), outside
 

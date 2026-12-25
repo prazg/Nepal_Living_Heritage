@@ -305,6 +305,18 @@ def check_snapshots(parsed: dict[str, Any]) -> tuple[list[str], list[str]]:
     return present, errors
 
 
+def check_historic_places(parsed: dict[str, Any]) -> list[str]:
+    """No private homes, people, statues or exact positions among the historic places from OpenStreetMap."""
+    rel, key, _ = SNAPSHOTS["OpenStreetMap"]
+    rows = [r for r in (parsed.get(rel) or {}).get(key, []) if r["category"] != "hiti"]
+    errors = []
+    if odd := [r["osm_id"] for r in rows if not sync_osm_hiti.is_listed(r["category"], " | ".join(n for n in (r["name"], r.get("name_ne")) if n), r.get("historic"), r.get("wikidata"))]:
+        errors.append(f"{rel}: {len(odd)} records are not historic places by the rules in sync_osm_hiti.py, such as {odd[0]}")
+    if fine := [r["osm_id"] for r in rows if any(round(r[c], 2) != r[c] for c in ("lat", "lon"))]:
+        errors.append(f"{rel}: {len(fine)} positions are finer than 0.01 degree, such as {fine[0]}")
+    return errors
+
+
 def check_site_corrections(parsed: dict[str, Any]) -> list[str]:
     """Each hand correction says one thing, and it shows in the register while the record has the name that was read."""
     path = REPO_ROOT / SITE_CORRECTIONS
@@ -357,7 +369,7 @@ def check_sacred_sites(parsed: dict[str, Any]) -> list[str]:
         # CONTRIBUTING.md: never publish the exact place of an unguarded shrine.
         if fine := [r["id"] for r in rows if any(round(r[c], 2) != r[c] for c in ("lat", "lon"))]:
             errors.append(f"{rel}: {len(fine)} positions are finer than 0.01 degree, such as {fine[0]}")
-    errors += check_site_corrections(parsed)
+    errors += check_site_corrections(parsed) + check_historic_places(parsed)
     register = parsed.get(MONASTERY_COUNTS)
     if register:
         counts, meta = register["registered"], register["metadata"]

@@ -93,8 +93,8 @@ export async function renderOpenSites(container) {
           <h2 class="card-title">${escapeHtml(t('Open Sites Register', 'खुला सम्पदा स्थल सूची'))}</h2>
           <p class="card-subtitle">${escapeHtml(
             t(
-              'Heritage sites in Nepal recorded by volunteers in open databases, collected every week. Not checked one by one by this project.',
-              'खुला डाटाबेसमा स्वयंसेवकहरूले राखेका नेपालका सम्पदा स्थल, हरेक हप्ता संकलित। यस परियोजनाले एक-एक गरी जाँचेको होइन।'
+              'Heritage sites in Nepal recorded by volunteers in open databases, collected every week. Not checked one by one by this project. Temples, stupas and monasteries have a page of their own, and positions of historic places are rounded.',
+              'खुला डाटाबेसमा स्वयंसेवकहरूले राखेका नेपालका सम्पदा स्थल, हरेक हप्ता संकलित। यस परियोजनाले एक-एक गरी जाँचेको होइन। मन्दिर, स्तूप र गुम्बाको छुट्टै पृष्ठ छ, र ऐतिहासिक स्थलको स्थान अनुमानित छ।'
             )
           )}</p>
         </div>
