@@ -1,24 +1,24 @@
 {
   "metadata": {
-    "synced_at_utc": "2026-12-25T15:36:31+00:00",
+    "synced_at_utc": "2026-12-25T16:28:46+00:00",
     "source": "OpenStreetMap contributors, via Overpass; Wikidata (CC0) for sites not mapped there",
     "source_url": "https://www.openstreetmap.org/copyright",
     "license": "ODbL 1.0",
     "parts_collected_utc": {
-      "hindu": "2026-12-25T15:36:31+00:00",
-      "buddhist": "2026-12-25T15:36:31+00:00",
-      "no_or_other_religion": "2026-12-25T15:36:31+00:00",
-      "monastery": "2026-12-25T15:36:31+00:00",
-      "building": "2026-12-25T15:36:31+00:00",
-      "historic": "2026-12-25T15:36:31+00:00",
-      "man_made": "2026-12-25T15:36:31+00:00",
-      "religion_only": "2026-12-25T15:36:31+00:00",
-      "historic_by_name": "2026-12-25T15:36:31+00:00",
-      "attraction": "2026-12-25T15:36:31+00:00"
+      "hindu": "2026-12-25T16:28:46+00:00",
+      "buddhist": "2026-12-25T16:28:46+00:00",
+      "no_or_other_religion": "2026-12-25T16:28:46+00:00",
+      "monastery": "2026-12-25T16:28:46+00:00",
+      "building": "2026-12-25T16:28:46+00:00",
+      "historic": "2026-12-25T16:28:46+00:00",
+      "man_made": "2026-12-25T16:28:46+00:00",
+      "religion_only": "2026-12-25T16:28:46+00:00",
+      "historic_by_name": "2026-12-25T16:28:46+00:00",
+      "attraction": "2026-12-25T16:28:46+00:00"
     },
     "note": "Positions are rounded to 0.01 degree (about 1 km). Kinds come from map tags and names, not from a visit. Records were read one by one on 25 December 2026, not since. Not a complete list.",
     "kind_counts": {
-      "temple": 6782,
+      "temple": 6783,
       "monastery": 570,
       "stupa": 645,
       "math": 89,
@@ -40,8 +40,8 @@
     },
     "linked_to_wikidata": 77,
     "fields": ["id", "kind", "religion", "religion_from_name", "name", "name_ne", "local_unit", "lat", "lon", "wikidata", "part"],
-    "content_changed_utc": "2026-12-25T15:42:30+00:00",
-    "record_count": 9300
+    "content_changed_utc": "2026-12-25T16:31:15+00:00",
+    "record_count": 9301
   },
   "sites": [
     ["n5021813535", "monastery", "buddhist", 0, "Thisong Bouda Gumba", null, "NP0101301", 27.37, 87.69, null, "buddhist"],
@@ -912,6 +912,7 @@
     ["n9768409897", "shrine", "hindu", 0, "Dihibaar Than", null, "NP0215409", 26.49, 86.82, null, "hindu"],
     ["n9768409900", "shrine", "hindu", 0, "Dihibaar Thaan", null, "NP0215409", 26.48, 86.82, null, "hindu"],
     ["n9768409901", "shrine", "hindu", 0, "Dihibaar Than Banarjhula", null, "NP0215409", 26.49, 86.84, null, "hindu"],
+    ["Q4766114", "temple", "hindu", 0, "Ankuri Mahadev", null, "NP0215409", 26.52, 86.82, "Q4766114", "wikidata"],
     ["n2798391888", "temple", "hindu", 0, null, null, "NP0215409", 26.48, 86.82, null, "hindu"],
     ["n2798508029", "temple", "hindu", 0, null, null, "NP0215409", 26.48, 86.84, null, "hindu"],
     ["n2798519200", "temple", "hindu", 0, "Hanuman mandir", null, "NP0215409", 26.48, 86.83, null, "hindu"],

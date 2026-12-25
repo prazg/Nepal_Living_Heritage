@@ -1,13 +1,13 @@
 {
   "metadata": {
+    "synced_at_utc": "2026-12-25T16:28:08+00:00",
     "source": "Wikidata",
     "source_url": "https://www.wikidata.org/",
     "endpoint": "https://query.wikidata.org/sparql",
     "license": "CC0 1.0",
     "dropped_outside_nepal": 2,
-    "synced_at_utc": "2026-12-24T20:12:35+00:00",
-    "content_changed_utc": "2026-12-24T20:04:50+00:00",
-    "record_count": 185
+    "content_changed_utc": "2026-12-25T16:28:08+00:00",
+    "record_count": 186
   },
   "records": [
     {"qid": "Q9213", "label": "Lumbini", "label_ne": "लुम्बिनी", "types": ["World Heritage Site", "pilgrimage site"], "district": "Rupandehi", "province": "Lumbini", "lat": 27.4814, "lon": 83.27583, "article": "https://en.wikipedia.org/wiki/Lumbini", "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Lumbini%204.jpg"},
@@ -39,6 +39,7 @@
     {"qid": "Q3457358", "label": "Singha Durbar", "label_ne": "सिंहदरवार", "types": ["building of public administration", "palace"], "district": "Kathmandu", "province": "Bagmati", "lat": 27.69827, "lon": 85.32525, "article": "https://en.wikipedia.org/wiki/Singha_Durbar", "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Kathmandu-35.JPG"},
     {"qid": "Q3811730", "label": "Maitighar Mandala", "label_ne": "माइतीघर मण्डला", "types": ["monument"], "district": "Kathmandu", "province": "Bagmati", "lat": 27.69444, "lon": 85.32027, "article": "https://en.wikipedia.org/wiki/Maitighar_Mandala", "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Maitighar%20Mandala.jpg"},
     {"qid": "Q4741483", "label": "Ambikeshwori Temple", "label_ne": "अम्बिकेश्वरी मन्दिर, दाङ", "types": ["Hindu temple"], "district": "Dang", "province": "Lumbini", "lat": 28.045, "lon": 82.48778, "article": "https://en.wikipedia.org/wiki/Ambikeshwori_Temple", "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Ambikeshwari%20Temple%20%E0%A4%85%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%BF%E0%A4%95%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A5%80%20%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0%2C%20Ghorahi.jpg"},
+    {"qid": "Q4766114", "label": "Ankuri Mahadev", "label_ne": null, "types": ["Hindu temple"], "district": "Saptari", "province": "Madhesh", "lat": 26.5178, "lon": 86.8244, "article": "https://en.wikipedia.org/wiki/Ankuri_Mahadev", "image": null},
     {"qid": "Q4848945", "label": "Bajrayogini Temple", "label_ne": "बज्रयोगिनी मन्दिर", "types": ["protected area"], "district": "Kathmandu", "province": "Bagmati", "lat": 27.747, "lon": 85.483, "article": "https://en.wikipedia.org/wiki/Bajrayogini_Temple", "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Bajrayogini%20Temple%20at%20Bajrayogini.jpg"},
     {"qid": "Q4880120", "label": "Bishazari Tal", "label_ne": "बिसहजारी ताल", "types": ["group of lakes"], "district": "Chitawan", "province": "Bagmati", "lat": 27.61806, "lon": 84.43639, "article": "https://en.wikipedia.org/wiki/Bishazari_Tal", "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Bishazaari%20Taal.jpg"},
     {"qid": "Q4900869", "label": "Bhaktapur Durbar Square", "label_ne": "भक्तपुर दरवार क्षेत्र", "types": ["Durbar Square", "square"], "district": "Bhaktapur", "province": "Bagmati", "lat": 27.67218, "lon": 85.42845, "article": "https://en.wikipedia.org/wiki/Bhaktapur_Durbar_Square", "image": "http://commons.wikimedia.org/wiki/Special:FilePath/View%20of%20Bhaktapur%20Durbar%20Square.jpg"},
