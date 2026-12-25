@@ -123,6 +123,7 @@ SNAPSHOTS = {
 }
 # The sources that are collected in parts, each of which can fail on its own.
 PARTS_OF = {"OpenStreetMap": sync_osm_hiti.PARTS, "Sacred sites": sync_sacred_sites.PARTS}
+SITE_CORRECTIONS = "scripts/reference/sacred_site_corrections.json"
 MONASTERY_COUNTS = "data/sacred/monastery_register_counts.json"
 
 REPATRIATION_STATUSES = {
@@ -304,6 +305,30 @@ def check_snapshots(parsed: dict[str, Any]) -> tuple[list[str], list[str]]:
     return present, errors
 
 
+def check_site_corrections(parsed: dict[str, Any]) -> list[str]:
+    """Each hand correction says one thing, and it shows in the register while the record has the name that was read."""
+    path = REPO_ROOT / SITE_CORRECTIONS
+    snapshot = parsed.get(SNAPSHOTS["Sacred sites"][0])
+    if not path.is_file() or not snapshot:
+        return []
+    fixes = json.loads(path.read_text(encoding="utf-8"))["sites"]
+    fields = snapshot["metadata"]["fields"]
+    rows = {row[0]: dict(zip(fields, row)) for row in snapshot[SNAPSHOTS["Sacred sites"][1]]}
+    errors = []
+    for key, fix in fixes.items():
+        what = set(fix) - {"read_as", "why"}
+        if "read_as" not in fix or not (what in ({"leave_out"}, {"same_as"}) or (what and what <= {"kind", "religion", "name", "name_ne"})):
+            errors.append(f"{SITE_CORRECTIONS}: {key} must have read_as, and leave_out, same_as or the corrected values")
+        elif fix.get("kind", "temple") not in sacred_sites.KINDS or fix.get("religion") not in {None, *sacred_sites.RELIGIONS}:
+            errors.append(f"{SITE_CORRECTIONS}: {key} has an unknown kind or religion")
+        elif "same_as" in fix and ("same_as" in fixes.get(fix["same_as"], {}) or "leave_out" in fixes.get(fix["same_as"], {})):
+            errors.append(f"{SITE_CORRECTIONS}: {key} points to {fix['same_as']}, which is itself taken out")
+        elif key in rows and what & {"leave_out", "same_as"} and (rows[key]["name"] or rows[key]["name_ne"]) == fix["read_as"]:
+            if "leave_out" in what or fix["same_as"] in rows:
+                errors.append(f"{SITE_CORRECTIONS}: {key} is still in the register; run scripts/sync_sacred_sites.py")
+    return errors
+
+
 def check_sacred_sites(parsed: dict[str, Any]) -> list[str]:
     """The rows of the two registers under data/sacred/, and the monastery totals."""
     errors = []
@@ -332,6 +357,7 @@ def check_sacred_sites(parsed: dict[str, Any]) -> list[str]:
         # CONTRIBUTING.md: never publish the exact place of an unguarded shrine.
         if fine := [r["id"] for r in rows if any(round(r[c], 2) != r[c] for c in ("lat", "lon"))]:
             errors.append(f"{rel}: {len(fine)} positions are finer than 0.01 degree, such as {fine[0]}")
+    errors += check_site_corrections(parsed)
     register = parsed.get(MONASTERY_COUNTS)
     if register:
         counts, meta = register["registered"], register["metadata"]

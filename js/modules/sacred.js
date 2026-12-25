@@ -163,7 +163,13 @@ async function renderRegister(root, data) {
     <details class="card mt-1">
       <summary><strong>${escapeHtml(t('Where this comes from, and what to be careful about', 'यो कहाँबाट आयो, र केमा ध्यान दिने'))}</strong></summary>
       <ul class="text-sm mt-1">
-        <li>${escapeHtml(t('Volunteers entered these sites in OpenStreetMap, and a few in Wikidata. This project collects them every week and has not checked them one by one.', 'यी स्थल स्वयंसेवकहरूले ओपनस्ट्रिटम्यापमा र केही विकिडाटामा राखेका हुन्। यस परियोजनाले हरेक हप्ता संकलन गर्छ, एक-एक गरी जाँचेको छैन।'))}</li>
+        <li>${escapeHtml(t('Volunteers entered these sites in OpenStreetMap, and a few in Wikidata. This project collects them every week.', 'यी स्थल स्वयंसेवकहरूले ओपनस्ट्रिटम्यापमा र केही विकिडाटामा राखेका हुन्। यस परियोजनाले हरेक हप्ता संकलन गर्छ।'))}</li>
+        <li>${escapeHtml(
+          t(
+            'On 25 December 2026 the name and map tags of every record were read one by one, and those that were plainly wrong were corrected, joined or left out. Nobody visited the places, and records added since then have not been read.',
+            '२०२६ डिसेम्बर २५ मा हरेक अभिलेखको नाम र नक्साको विवरण एक-एक गरी पढियो, र प्रस्टै गलत भएकालाई सच्याइयो, जोडियो वा हटाइयो। ती ठाउँमा कोही पुगेको होइन, र त्यसपछि थपिएका अभिलेख पढिएका छैनन्।'
+          )
+        )}</li>
         <li>${escapeHtml(t('The kind is read from the map tags and the name. A Hindu place of worship whose name says nothing else is counted as a temple.', 'प्रकार नक्साको विवरण र नामबाट लिइएको हो। नामले अरू केही नभनेको हिन्दू पूजास्थललाई मन्दिर गनिएको छ।'))}</li>
         <li>${escapeHtml(
           t(
@@ -171,7 +177,7 @@ async function renderRegister(root, data) {
             `${formatNumber(sites.filter((s) => s.religionFromName).length)} स्थलमा धर्म उल्लेख थिएन वा नामसँग मिल्दैनथ्यो। तिनमा नाम वा प्रकारबाट लिइयो: स्तूप बौद्ध हो।`
           )
         )}</li>
-        <li>${escapeHtml(t('A few places may appear twice, where two people mapped them under different names. Places of other faiths are not part of this register.', 'दुई जनाले फरक नामले राखेका केही स्थल दुई पटक देखिन सक्छन्। अन्य धर्मका पूजास्थल यस सूचीमा छैनन्।'))}</li>
+        <li>${escapeHtml(t('A few places may still appear twice, where two people mapped them under different names. Places of other faiths are not part of this register.', 'दुई जनाले फरक नामले राखेका केही स्थल अझै दुई पटक देखिन सक्छन्। अन्य धर्मका पूजास्थल यस सूचीमा छैनन्।'))}</li>
       </ul>
     </details>
   `;

@@ -33,6 +33,7 @@ from sync_osm_hiti import ENDPOINTS, build_query, fetch
 
 OUTPUT = REPO_ROOT / "data" / "sacred" / "live_sacred_sites_snapshot.json"
 WIKIDATA = REPO_ROOT / "data" / "archives" / "live_wikidata_snapshot.json"
+CORRECTIONS = REPO_ROOT / "scripts" / "reference" / "sacred_site_corrections.json"
 FIELDS = ["id", "kind", "religion", "religion_from_name", "name", "name_ne", "local_unit", "lat", "lon", "wikidata", "part"]
 MINIMUM = 5000  # fewer means something went wrong; December 2026 had about 10,000
 COORDINATE_DECIMALS = 2  # about 1 km
@@ -77,7 +78,7 @@ LODGING = {"hotel", "guest_house", "hostel", "motel", "apartment", "information"
 GENERIC_NAME = re.compile(
     r"^(?:(?:the|a|small|big|old|new|stone|hindu|buddhist?|local|roadside|\d+|"
     r"temple|temples|mandir|tample|tempal|templ|mandhir|stupa|stupas|chorten|chortens|gumba|gompa|gonpa|gomba|monastery|shrine|vihar|chaitya|"
-    r"mani|wall|area|wheel|wheels|prayer|than|and|"
+    r"mani|wall|area|wheel|wheels|prayer|than|and|gumbaa|gumpa|math|kuti|ashram|kani|gate|place|of|worship|group|buddhist|monast[eè]re|"
     r"मन्दिर|मंदिर|गुम्बा|स्तूप|स्तुप|चैत्य|थान|विहार|बिहार)[\s,/&.-]*)+$",
     re.IGNORECASE,
 )
@@ -88,7 +89,9 @@ _LATIN = re.compile(r"[A-Za-z]")
 def names_of(tags: dict[str, str]) -> tuple[str | None, str | None]:
     """(English or romanised name, Nepali name); None where a name only says "temple"."""
     plain = tags.get("name", "")
-    english = tags.get("name:en") or (plain if _LATIN.search(plain) else "")
+    # The first that is a real name: "name:en" is sometimes only "Temple".
+    latin = [n for n in (tags.get("name:en", ""), plain if _LATIN.search(plain) else "") if n]
+    english = next((n for n in latin if not GENERIC_NAME.match(n.strip())), "")
     nepali = tags.get("name:ne") or (plain if _DEVANAGARI.search(plain) else "")
     if not _DEVANAGARI.search(nepali):
         nepali = ""
@@ -99,7 +102,7 @@ def names_of(tags: dict[str, str]) -> tuple[str | None, str | None]:
 
 
 def _kind_from_tags(tags: dict[str, str]) -> str | None:
-    values = [tags.get(k, "") for k in ("wayside_shrine", "man_made", "place_of_worship", "building", "historic")]
+    values = [tags.get(k, "") for k in ("wayside_shrine", "man_made", "tower:type", "place_of_worship", "building", "historic")]
     if tags.get("amenity") == "monastery":
         values.append("monastery")
     for value in values:
@@ -143,8 +146,14 @@ def describe(tags: dict[str, str]) -> tuple[dict[str, Any] | None, str]:
         return None, "kind_unknown"
     if faith == "buddhist" and kind == "math":
         kind = "monastery"
-    # A gumba or stupa tagged Hindu is a slip of the hand; so is a Bon gompa tagged Buddhist.
-    corrected = (faith == "hindu" and from_name == "buddhist" and named in ("monastery", "stupa")) or (faith == "buddhist" and from_name == "bon")
+    if faith == "hindu" and kind == "monastery" and not text:
+        kind = "math"
+    # A gumba or stupa tagged Hindu is a slip of the hand. So is a Shiva temple tagged Buddhist, or a Bon gompa.
+    corrected = (
+        (faith == "hindu" and from_name == "buddhist" and (named in ("monastery", "stupa") or kind == "stupa"))
+        or (faith == "buddhist" and from_name == "bon")
+        or (faith == "buddhist" and kind in ("temple", "shrine") and from_name == "hindu" and bool(rules.HINDU_CORE.search(text)))
+    )
     religion = from_name if corrected or faith is None else faith
     return {"kind": kind, "religion": religion, "religion_from_name": int(bool(religion) and religion != faith)}, ""
 
@@ -164,6 +173,46 @@ def _metres(a: dict[str, Any], b: dict[str, Any]) -> float:
     dy = (a["_lat"] - b["_lat"]) * 111_320
     dx = (a["_lon"] - b["_lon"]) * 111_320 * math.cos(math.radians(a["_lat"]))
     return math.hypot(dx, dy)
+
+
+def apply_corrections(
+    rows: list[dict[str, Any]], corrections: dict[str, dict[str, Any]], elsewhere: set[str] = frozenset()  # type: ignore[assignment]
+) -> tuple[list[dict[str, Any]], Counter[str], list[str]]:
+    """Make the corrections that came from reading the records one by one.
+
+    A correction holds only while the record has the name that was read; once somebody changes it on
+    the map, the record speaks for itself again. "elsewhere" has the ids of records kept from the last
+    run, so that a second copy of one of them stays out.
+    """
+    by_id = {r["id"]: r for r in rows}
+    read_now = {r["id"]: r["name"] or r["name_ne"] for r in rows}  # before a merge below fills in a missing name
+    done: Counter[str] = Counter()
+    outdated = []
+    gone = set()
+    for key, fix in corrections.items():
+        row = by_id.get(key)
+        if row is None:
+            continue
+        if read_now[key] != fix["read_as"]:
+            outdated.append(key)
+            continue
+        if "leave_out" in fix:
+            gone.add(key)
+            done["left_out"] += 1
+        elif "same_as" in fix:
+            twin = by_id.get(fix["same_as"])
+            if twin is None and fix["same_as"] not in elsewhere:
+                continue  # the other record is no longer there, so this one stands for the place
+            gone.add(key)
+            done["merged"] += 1
+            for field in ("name", "name_ne", "wikidata") if twin else ():
+                twin[field] = twin[field] or row[field]
+        else:
+            row.update({k: fix[k] for k in ("kind", "religion", "name", "name_ne") if k in fix})
+            if "religion" in fix:
+                row["religion_from_name"] = 1  # not what the map says
+            done["changed"] += 1
+    return [r for r in rows if r["id"] not in gone], done, outdated
 
 
 def merge_duplicates(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
@@ -323,10 +372,14 @@ def main(argv: list[str] | None = None) -> int:
     if len(failed) == len(PARTS):
         print("[ERROR] OpenStreetMap: nothing could be collected. The previous register is unchanged.", file=sys.stderr)
         return 1
-    records, merged = merge_duplicates(list(fresh.values()))
+    everything = list(fresh.values()) + wikidata_sites(read_json(WIKIDATA).get("records", []))
+    corrected, by_hand, outdated = apply_corrections(everything, read_json(CORRECTIONS).get("sites", {}), {r[0] for r in kept_rows})
+    if outdated:
+        print(f"Changed on the map since they were read, so no longer corrected: {', '.join(outdated)}", flush=True)
+    records, merged = merge_duplicates([r for r in corrected if r["part"] != "wikidata"])
     # The rows kept for a failed part may already be linked to Wikidata; do not add those sites again.
     linked_before = {r[FIELDS.index("wikidata")] for r in kept_rows} - {None}
-    records, linked = add_wikidata(records, wikidata_sites(read_json(WIKIDATA).get("records", [])), linked_before)
+    records, linked = add_wikidata(records, [r for r in corrected if r["part"] == "wikidata"], linked_before)
     ids = {r["id"] for r in records}
     rows = [to_row(r) for r in records] + [r for r in kept_rows if r[0] not in ids]
     rows.sort(key=lambda r: (r[FIELDS.index("local_unit")], r[1], r[0]))
@@ -342,10 +395,11 @@ def main(argv: list[str] | None = None) -> int:
             "license": "ODbL 1.0",
             "synced_at_utc": min(collected[p] for p in PARTS if p in collected),  # the oldest part, so the age shown is honest
             "parts_collected_utc": collected,
-            "note": "Positions are rounded to 0.01 degree (about 1 km). Kinds come from map tags and names, not from a visit. Not a complete list.",
+            "note": "Positions are rounded to 0.01 degree (about 1 km). Kinds come from map tags and names, not from a visit. Records were read one by one on 25 December 2026, not since. Not a complete list.",
             "kind_counts": {k: kinds[k] for k in rules.KINDS},
             "left_out": dict(sorted(left_out.items())) if not failed else old_meta.get("left_out", {}),
             "duplicates_merged": merged if not failed else old_meta.get("duplicates_merged", 0),
+            "corrected_by_hand": {k: by_hand[k] for k in ("changed", "merged", "left_out")} if not failed else old_meta.get("corrected_by_hand", {}),
             "linked_to_wikidata": linked,
             "fields": FIELDS,
         },

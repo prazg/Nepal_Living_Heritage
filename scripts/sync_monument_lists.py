@@ -40,12 +40,25 @@ PAUSE_S = 10  # the API answers "too many requests" when asked faster
 DISTRICTS = {
     "Chitwan": "Chitawan", "Kapilvastu": "Kapilbastu", "Kavrepalanchok": "Kabhrepalanchok", "Kavre": "Kabhrepalanchok",
     "Makwanpur": "Makawanpur", "Tanahun": "Tanahu", "Tehrathum": "Terhathum", "Parasi": "Nawalparasi",
+    "Metropolis 9, Kathmandu": "Kathmandu", "Metropolis 10, Kathmandu": "Kathmandu",
 }
 MOVABLE = re.compile(
     r"statue|idol|image|murt[hi]|toran|inscription|shil[ae]?patra|silapatra|bell|lion|pillar|pole|drum|door|kalash|jaldroni|sundial|painting|throne|devotee|garud|"
     r"gate|window|archive|fragment|stambha|pith|stone|tap|trident|bhaktini|baahan|bahan",
     re.IGNORECASE,
 )
+# Things that belong to a temple, listed under its name: "Bhatbhateni Temple Lions", "God inside the Narayan Temple".
+PART_OF_ONE = re.compile(
+    r"\b(?:lions|jhallar|shilapatra|inscription|goti house|copper toran|chaitya idol)$|temple (?:sattal|pati)$|^sattal |^trust house|^pati behind|"
+    r"^(?:toran of|gods? (?:at|inside)|open gods|shiva at|murti at|monuments in|shatkon of|narayan satue)\b",
+    re.IGNORECASE,
+)
+# Entries that the rules read wrongly; found by reading all of them on 25 December 2026.
+CORRECTIONS = {
+    "NP-KMC01-64": {"kind": "monastery", "religion": "buddhist"},  # the god house of a vihar
+    "NP-KTMKP-03": {"religion": "mixed"},  # Adinath of Chobhar, worshipped as Lokeshwar and as Shiva
+    "NP-KMC12-30": {"kind": "temple", "religion": None},  # "Chaityakar Temple": a temple in the shape of a chaitya
+}
 BUILDING = re.compile(
     r"home|house|palace|darbar|durbar|fort|gadh|kot\b|pati|pavilion|sat+t?al|falcha|hiti|dhar[ao]|pond|pokhari|well|chok|chwok|chowk|ruin|archaeolog|archeolog|cave|garden|"
     r"dabali|dabu|ghat|school|museum|bridge|tomb|ghar\b|quarter|mandap|chaughar|sarkup|area|surround",
@@ -122,7 +135,7 @@ def plain(value: str) -> str:
 
 def kind_of(name: str) -> str | None:
     """The kind an entry's name states, or None. A deity's name alone is usually an image, not a temple."""
-    if rules.NEVER.search(name) or rules.OTHER_FAITH.search(name):
+    if rules.NEVER.search(name) or rules.OTHER_FAITH.search(name) or PART_OF_ONE.search(name):
         return None
     kind = rules.kind_from_name(name)
     if kind == "shrine":
@@ -140,10 +153,12 @@ def to_record(row: dict[str, str], page: str) -> dict[str, Any] | None:
     district = plain(row.get("district", "")) or page.removeprefix(PREFIX).removesuffix(", Nepal")
     place = ", ".join(dict.fromkeys(p for p in (plain(row.get("location", "")), plain(row.get("address", ""))) if p and p != district))
     link = re.search(r"\[\[([^|\]#]+)", row.get("description", ""))
+    number = plain(row.get("number", ""))
     return {
-        "number": plain(row.get("number", "")), "kind": kind, "religion": rules.religion_from_name(name, kind), "name": name,
+        "number": number, "kind": kind, "religion": rules.religion_from_name(name, kind), "name": name,
         "place": place or None, "district": DISTRICTS.get(district, district), "page": page.removeprefix(PREFIX),
         "article": link.group(1).strip() if link and ":" not in link.group(1) else None,
+        **CORRECTIONS.get(number, {}),
     }
 
 
