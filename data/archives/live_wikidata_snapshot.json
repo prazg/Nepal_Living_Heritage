@@ -1,13 +1,13 @@
 {
   "metadata": {
-    "synced_at_utc": "2026-12-25T16:28:08+00:00",
+    "synced_at_utc": "2026-12-27T08:48:39+00:00",
     "source": "Wikidata",
     "source_url": "https://www.wikidata.org/",
     "endpoint": "https://query.wikidata.org/sparql",
     "license": "CC0 1.0",
     "dropped_outside_nepal": 2,
-    "content_changed_utc": "2026-12-25T16:28:08+00:00",
-    "record_count": 186
+    "content_changed_utc": "2026-12-27T08:48:39+00:00",
+    "record_count": 189
   },
   "records": [
     {"qid": "Q9213", "label": "Lumbini", "label_ne": "लुम्बिनी", "types": ["World Heritage Site", "pilgrimage site"], "district": "Rupandehi", "province": "Lumbini", "lat": 27.4814, "lon": 83.27583, "article": "https://en.wikipedia.org/wiki/Lumbini", "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Lumbini%204.jpg"},
@@ -71,6 +71,7 @@
     {"qid": "Q7461663", "label": "Shahid Gate", "label_ne": "शहिदगेट", "types": ["gate", "monument"], "district": "Kathmandu", "province": "Bagmati", "lat": 27.69944, "lon": 85.315, "article": "https://en.wikipedia.org/wiki/Shahid_Gate", "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Sahid%20gate%20%28Martyrs%20Gate%29.JPG"},
     {"qid": "Q7495631", "label": "Sheshnarayan Temple", "label_ne": "शेषनारायण मन्दिर", "types": ["Hindu temple"], "district": "Kathmandu", "province": "Bagmati", "lat": 27.63, "lon": 85.27, "article": "https://en.wikipedia.org/wiki/Sheshnarayan_Temple", "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Lord%20Bishnu-Shesh%20Narayan.JPG"},
     {"qid": "Q7524492", "label": "Sinja Valley", "label_ne": "सिञ्जा उपत्यका", "types": ["archaeological site"], "district": "Jumla", "province": "Karnali", "lat": 29.32444, "lon": 81.9825, "article": "https://en.wikipedia.org/wiki/Sinja_Valley", "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Narakot%20Sinja%20Valley.JPG"},
+    {"qid": "Q7549962", "label": "Sobha Baghwati", "label_ne": "शोभा भगवती मन्दिर", "types": ["temple"], "district": "Kathmandu", "province": "Bagmati", "lat": 27.71497, "lon": 85.30096, "article": "https://en.wikipedia.org/wiki/Shobha_Bhagawati", "image": null},
     {"qid": "Q7647436", "label": "Suryavinayak Temple", "label_ne": "सूर्यविनायक", "types": ["temple"], "district": "Bhaktapur", "province": "Bagmati", "lat": 27.6563, "lon": 85.4234, "article": "https://en.wikipedia.org/wiki/Suryavinayak_Temple", "image": null},
     {"qid": "Q7699760", "label": "Tengboche Monastery", "label_ne": null, "types": ["Gompa"], "district": "Solukhumbu", "province": "Koshi", "lat": 27.836, "lon": 86.76394, "article": "https://en.wikipedia.org/wiki/Tengboche_Monastery", "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Tengboche%20Buddhist%20Monastery%2C%20Nepal.jpg"},
     {"qid": "Q7797125", "label": "Thrangu Tashi Yangtse Monastery", "label_ne": null, "types": ["Tibetan Buddhist monastery"], "district": "Kabhrepalanchok", "province": "Bagmati", "lat": 27.57111, "lon": 85.5825, "article": "https://en.wikipedia.org/wiki/Thrangu_Tashi_Yangtse_Monastery,_Nepal", "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Thrangu%20Tashi%20Yangtse%20Monastery.jpg"},
@@ -125,6 +126,7 @@
     {"qid": "Q21079429", "label": "Ashok Binayak Temple", "label_ne": "अशोक विनायक", "types": ["temple"], "district": "Dhanusha", "province": "Madhesh", "lat": 26.7286, "lon": 85.9247, "article": "https://en.wikipedia.org/wiki/Ashok_Binayak_Temple", "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Ashok%20Vinayak%20at%20Hanuman-Dhoka%20Durbar%20Square.jpg"},
     {"qid": "Q21092001", "label": "Rajdevi Temple", "label_ne": "राजदेवी मन्दिर, राजविराज", "types": ["temple"], "district": "Saptari", "province": "Madhesh", "lat": 26.54056, "lon": 86.74861, "article": "https://en.wikipedia.org/wiki/Rajdevi_Temple", "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Rajdevi%20Temple%201.jpg"},
     {"qid": "Q21129901", "label": "Karya Binayak Temple", "label_ne": "कार्यविनायक मन्दिर", "types": ["Hindu temple"], "district": "Lalitpur", "province": "Bagmati", "lat": 27.63187, "lon": 85.30237, "article": "https://en.wikipedia.org/wiki/Karyabinayak_Temple", "image": "http://commons.wikimedia.org/wiki/Special:FilePath/KaryaBinayak%20Temple.jpg"},
+    {"qid": "Q23808529", "label": "Nateshwori Temple Bajura", "label_ne": null, "types": ["Hindu temple"], "district": "Bajura", "province": "Sudurpaschim", "lat": 29.35979, "lon": 81.37772, "article": "https://en.wikipedia.org/wiki/Nateshwori_Temple", "image": null},
     {"qid": "Q24934884", "label": "Shambhunath Temple", "label_ne": "शम्भुनाथ मन्दिर", "types": ["Hindu temple"], "district": "Saptari", "province": "Madhesh", "lat": 26.62869, "lon": 86.68587, "article": "https://en.wikipedia.org/wiki/Shambhunath_Temple", "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Sambhunath%20Temple%2CSaptari%20%283%29.JPG"},
     {"qid": "Q24960303", "label": "Nuwakot Palace", "label_ne": "नुवाकोट दरवार", "types": ["building complex", "built structure"], "district": "Nuwakot", "province": "Bagmati", "lat": 27.91376, "lon": 85.16475, "article": "https://en.wikipedia.org/wiki/Nuwakot_Palace", "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Nuwakot%20Palace.jpg"},
     {"qid": "Q25104621", "label": "Kamadhenu Mandir", "label_ne": null, "types": ["Hindu temple"], "district": "Parbat", "province": "Gandaki", "lat": 28.26, "lon": 83.66, "article": "https://en.wikipedia.org/wiki/Kamadhenu_Mandir", "image": null},
@@ -142,6 +144,7 @@
     {"qid": "Q30174256", "label": "Charumati Stupa", "label_ne": "चारुमती विहार", "types": ["stupa"], "district": "Kathmandu", "province": "Bagmati", "lat": 27.71589, "lon": 85.34587, "article": "https://en.wikipedia.org/wiki/Charumati_Stupa", "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Charumati%20bihar.jpg"},
     {"qid": "Q30232689", "label": "Bhaleshwor Mahadev Temple", "label_ne": "भालेश्वर महादेव मन्दिर", "types": ["Hindu temple"], "district": "Makawanpur", "province": "Bagmati", "lat": 27.6661, "lon": 85.2054, "article": "https://en.wikipedia.org/wiki/Bhaleshwor_Mahadev", "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Baleshwor%20Mahadev%20Temple%20at%20Chandragiri%20Hill%2C%20Nepal%2018.jpg"},
     {"qid": "Q30592783", "label": "Shree Siddha Baghnath Baba Dham", "label_ne": null, "types": ["ashram"], "district": "Dang", "province": "Lumbini", "lat": 27.78028, "lon": 82.62639, "article": "https://en.wikipedia.org/wiki/Shree_Siddha_Baghnath_Baba_Dham", "image": null},
+    {"qid": "Q45352042", "label": "Siddhikali Temple", "label_ne": "सिद्धिकाली मन्दिर", "types": ["temple"], "district": "Bhaktapur", "province": "Bagmati", "lat": 27.6808, "lon": 85.3831, "article": "https://en.wikipedia.org/wiki/Siddhikali_Temple", "image": null},
     {"qid": "Q55075091", "label": "Aircraft Museum Kathmandu", "label_ne": null, "types": ["aviation museum"], "district": "Kathmandu", "province": "Bagmati", "lat": 27.694, "lon": 85.35356, "article": "https://en.wikipedia.org/wiki/Aircraft_Museum_Kathmandu", "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Aviation%20Museum%20Kathmandu.jpg"},
     {"qid": "Q55642860", "label": "Aircraft Museum Dhangadhi", "label_ne": null, "types": ["aviation museum"], "district": "Kailali", "province": "Sudurpaschim", "lat": 28.70748, "lon": 80.58838, "article": "https://en.wikipedia.org/wiki/Aircraft_Museum_Dhangadhi", "image": null},
     {"qid": "Q60742955", "label": "Dakneshwori Temple", "label_ne": null, "types": ["Hindu temple"], "district": "Saptari", "province": "Madhesh", "lat": 26.51, "lon": 86.62, "article": "https://en.wikipedia.org/wiki/Dakneshwori_Temple", "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Dakneshwori%20Temple.jpg"},
